@@ -1,0 +1,350 @@
+\documentclass[24pt]{beamer}
+
+%--------------------------------------
+% printable version
+%\documentclass[handout]{beamer}
+%\usepackage{pgfpages}
+%\pgfpagesuselayout{4 on 1}[a4paper,border shrink=5mm,landscape]
+%--------------------------------------
+
+
+\usepackage[T1]{fontenc}	 % For correct hyphenation and T1 encoding
+\usepackage{lmodern} % Default font: latin modern font
+
+\usepackage[utf8]{inputenc}
+\usepackage[english]{babel}
+
+\usepackage{color}
+
+\usepackage{url}
+\usepackage{natbib}
+\usepackage{xcolor}
+\usepackage{hyperref}
+%
+\hypersetup{
+	colorlinks,
+	%	linkcolor={black},citecolor={black}, urlcolor={black}
+	linkcolor={blue!40!black},citecolor={blue!90!black}, urlcolor={blue!40!black}
+}
+
+\usepackage[absolute,showboxes,overlay]{textpos}   
+\textblockorigin{0pt}{0pt} 
+%\TPshowboxestrue                                  % affiche le contour des textblock
+\TPshowboxesfalse                                % n'affiche pas le contour des textblock
+
+\usepackage{movie15}
+
+\usepackage{ulem}
+
+
+% ------ theme --------------------  
+
+%\usetheme{Antibes}
+%\usetheme{Berkeley}
+%%\usetheme{Dresden}  
+%\usetheme{Frankfurt}
+%\usetheme{Boadilla}
+%\usetheme{Pittsburgh}
+
+\usetheme{Singapore}
+
+
+
+\setbeamercolor{normal text}{fg=blue!40!black,bg=white}
+%\setbeamercolor{alerted text}{fg=red}
+%\setbeamercolor{example text}{fg=green!50!black}
+%\setbeamercolor{structure}{fg=black} 
+%\setbeamercolor{palette primary}{parent=normal text,fg=white,bg=green_s!90!black}
+%\setbeamercolor{background canvas}{parent=normal text}
+%\setbeamercolor{titlelike}{parent=structure,bg=blue!70!black,fg=white} 
+
+%\setbeamertemplate{itemize item}{\grandefeuilleverte \hspace*{-0.4em} }
+%\setbeamertemplate{itemize subitem}{\moyennefeuille \hspace*{-0.4em} }
+%\setbeamertemplate{itemize subsubitem}{-}
+%\setbeamertemplate{section in toc}{\grandefeuillebrune \hspace*{0.4em} \inserttocsection }
+%\setbeamertemplate{subsection in toc}{\hspace*{1em} \moyennefeuille \hspace*{0.2em} \inserttocsubsection \\ }
+%\setbeamertemplate{subsubsection in toc}{\hspace*{3em} - \hspace*{-.2em} \inserttocsubsubsection \\ }
+%
+%\setbeamerfont{block title}{size={}}
+
+\useinnertheme{circles}   
+
+% \renewcommand{\labelitemi}{\textgreater}
+% \renewcommand{\FrenchLabelItem}{\textgreater} 
+
+% \setbeamertemplate{tableofcontents item}[triangle]   
+
+% ---------------------------------  
+
+\usepackage[absolute,showboxes,overlay]{textpos}     % déclaration du package
+\textblockorigin{0pt}{0pt}                           %origine des positions (coin gauche) attention, axe y vers le bas !!
+%\TPshowboxestrue                                  % affiche le contour des textblock
+%\TPshowboxesfalse                                % n'affiche pas le contour des textblock
+
+\usepackage{tikz}
+\usetikzlibrary{positioning}
+%\usepackage{multimedia}
+\usepackage{movie15}
+\usepackage{graphicx}
+\usepackage{xcolor}
+\setbeamertemplate{caption}[numbered]
+
+\title[]{High-Dimensional Financial Systems and Conditional	Spillover Test in Volatility Distributions, comments}
+%  \subtitle{subtitle}
+\author{Wassim, Le lann \&  Sessi, Tokpavi \\ comment by \textbf{B. Peeters}}
+
+\institute{18ème Journée d'Économétrie\\
+	Développements Récents de l'Econométrie Appliquée à la Finance}
+
+\setcounter{tocdepth}{1}
+
+
+\setbeamercolor{titlelike}{fg=blue!50!black}
+
+
+%\setbeamercolor*{separation line}{bg=\vskip10pt}
+\setbeamercolor{item projected}{use=item,fg=white,bg=blue!50!black}
+
+
+%\setbeamertemplate{headline}
+%{
+%		\vskip8pt
+%		\insertnavigation{\paperwidth}
+%		\vskip8pt
+%		\rule{\paperwidth}{0.5pt}
+%}
+
+
+%\setbeamercovered{transparent}
+% dé/commenter pour ne pas/ afficher le text en transparent
+
+\usepackage{ulem}
+
+\setbeamercolor{section in head/foot}{fg = white, bg = white}
+
+\makeatletter
+\beamer@compressfalse
+\makeatother
+
+\makeatletter
+\let\beamer@writeslidentry@miniframeson=\beamer@writeslidentry
+\def\beamer@writeslidentry@miniframesoff{%
+	\expandafter\beamer@ifempty\expandafter{\beamer@framestartpage}{}% does not happen normally
+	{%else
+		% removed \addtocontents commands
+		\clearpage\beamer@notesactions%
+	}
+}
+\newcommand*{\miniframeson}{\let\beamer@writeslidentry=\beamer@writeslidentry@miniframeson}
+\newcommand*{\miniframesoff}{\let\beamer@writeslidentry=\beamer@writeslidentry@miniframesoff}
+\makeatother
+
+\definecolor{mygreen}{rgb}{0.,0.7,0.}
+\definecolor{myorange}{rgb}{0.8,0.35,0}
+\definecolor{myred}{rgb}{0.8,0.,0.35}
+
+\newcommand{\bs}[1]{\boldsymbol{#1}}
+
+\begin{document}
+	
+	
+	% ----------- Plan de la présentation ----------------
+	
+	\begin{frame}{ \ }
+	\begin{textblock*}{1em}(0.32\textwidth,2.5em)
+		\includegraphics[scale=0.07]{../../img/UCLouvain_Saint-Louis_-_Bruxelles.png}
+	\end{textblock*}
+	\vspace*{3em}
+	\maketitle
+\end{frame}
+
+
+\begin{frame}{Outline}
+\vspace{-.5em}
+
+\tableofcontents
+\end{frame}
+
+\setbeamercolor{section in head/foot}{fg = black, bg = white}
+%\section{concepts clés}
+
+
+\section[Presentation]{Presentation of the Research}
+
+\begin{frame}{Introduction}
+	Research Question:
+	\begin{itemize}
+		\item How to build a statistic test in order to check for transmission in the distributions of volatility between two assets?
+	\end{itemize}
+
+	\ 
+	
+	Constraints of this problem:
+	\begin{itemize}
+		\item[-] using realized volatility measures
+		\item[-] large financial system including many assets
+		\item[-] control for potential confounding effects from other assets
+	\end{itemize}
+\end{frame}
+
+
+\begin{frame}{Setup}
+	$n_r$+$n_{irr}$+2 assets (4 types):
+	\begin{itemize}
+		\item asset A
+		\item asset B influences asset A
+		\item $n_r$ "relevant assets" influences assets A and B 
+		\item $n_{irr}$ "irrelevant assets" do not affect assets A and B
+	\end{itemize}
+	
+	\
+	
+	Purpose: test whether the integrated volatility of the asset~B Granger-causes in distribution the integrated volatility of the asset~A
+	
+\end{frame}
+
+\begin{frame}{Method I}
+	\begin{description}
+		\item[1.] Based on this setup, the integrated volatility $IV$ and the conditional Granger-causality, generalize the $\mathbb{H}_0$ in Corradi et al. (2012)
+		
+		\
+		
+		\item[2.] Based on $\mathbb{H}_0$ and Tokpavi (2016), reformulate $\mathbb{H}_0$ in order to render it testable: $\mathbb{H}_{0_1}$
+		
+		\
+		
+		\item[3.] Based on Barndorff-Nielsen and Shephard, use a consistent estimate of the integrated volatility (the bipower volatility ): $BV$
+	\end{description}
+\end{frame}
+
+\begin{frame}{Method II}
+	\begin{description}
+		\item[4.] Generalize Corsi et al. (2008) by determining an expression of the conditional quantiles of the $BV$ (realized volatility measure): $Q_t(BV, \theta)$
+		
+		propose a heterogenous autoregressive model with GARCH effect
+		
+		\
+		
+		\item[5.] Based on Medeiros and Mendes (2016, 2017), propose an estimation strategies (Adaptative Lasso): determine $\hat{\theta}$
+		
+		\
+		
+		\item[6.] Based on Bouhaddioui and Roy (2006) and Hong et al. (2009): $\hat{\theta} \Rightarrow Q_t(BV, \hat{\theta}) \oplus \mathbb{H}_{0_1} \Rightarrow \text{asymptotic properties and test statistics} $
+		
+		
+	\end{description}
+\end{frame}
+
+\section[General Comments]{General Comments and Comments on Structure}
+
+\begin{frame}{General Comments}
+	Interesting research question
+	
+	\
+	
+	Overall, this paper is innovative
+	\begin{itemize}
+		\item take into account the relevance or the irrelevant of some transmissions
+		\item use realized volatility measures
+		\item adapted to large financial system
+		\item control for confounding effects fro other assets
+	\end{itemize}
+\end{frame}
+
+\begin{frame}{Comments on structure}
+	Several major missing pieces/parts:
+	\begin{itemize}
+		\item no introduction, nor literature review
+		\item an empty simulation section (even if introduced in the abstract, and the section title presents)
+		\item no empirical application (even if introduced in the abstract)
+	\end{itemize}
+
+	\pause
+
+	The structure of the General framework and the build of the test statistic is clear, convincing and well-organizing
+	
+	even if...
+	\begin{itemize}
+		\item quite complex
+		\item a bit too long: some repetitions and appendix
+		\item could give the general structure (as in these slides in the introduction)
+	\end{itemize} 
+\end{frame}
+
+
+\section[Methodology]{Methodological Comments}
+
+\begin{frame}{General Methodological comments}
+	\begin{itemize}
+		\item connect several researches: a lot of steps are inspired by different literature
+		
+		\
+		
+		\item more details concerning the restrictiveness of assumptions (e.g. assumption 1)  
+		
+		\
+		
+		\item "One can instead use a robust to microstructure noise estimator" (p.7) ? why not directly doing that?
+		
+		\
+		
+		\item Adaptative Lasso: choice of the $\lambda$ "as recommended by Medeiros and Mendes (2016, 2017)"
+	\end{itemize}
+	
+	
+	
+\end{frame}
+
+\begin{frame}{Possibles extensions and questions}
+	\begin{itemize}
+		\item "We will further consider an extension of our approch that takes the whole quadratic volatility as the object of interest"
+		
+		\
+		
+		\item How much this work is flexible to alternative setup ?
+		
+		\
+		
+		\item How much the test is robust and well-adapted if the true setup do not perfectly fit yours ?
+	\end{itemize}
+\end{frame}
+
+\section{Minor notes}
+
+\begin{frame}
+	Some suggestions:
+	\begin{itemize}
+		\item give more details about what is microstructure noise
+		\item \sout{"as already stressed, here"}
+		\item why if "the object of econometric interest is the integrated volatility" (p.3) is an useful extension to "takes the whole quadratic volatility as the object of interest" (footnote 2) ?
+		\item precise the meaning of $\tau_{-}$ (p.3)
+		\item give more intuition about "Granger-cause" before the formal definition
+		\item list your contribution w.r.t. to the existing literature
+	\end{itemize}
+\end{frame}
+
+\begin{frame}
+	\begin{itemize}
+		\item \sout{"They empirically show the relevance of their approach by constructing a measure of connectedness between large U.S. financial institutions which has strong predictive power on macroeconomic downturns"} (p.6)
+		\item "The next section is devoted to ... inference" (p.6) $\Rightarrow$ at the beginning of the section 2
+		\item delete the "example in the absence of jumps and microstructure noise" (p.6-7) or in appendix 
+		\item section 2.2.1 : only one of the two assets seem useful
+		\item section 2.2.2 is maybe too long given that is a quite straightforward reproduction of what is done in Medeiros and Mendes (2016, 2017)
+		\item "tuning or regularization parameter" : mention both but use only one in the paper
+	\end{itemize}
+\end{frame}
+
+\appendix
+\setbeamercolor{section in head/foot}{fg = white, bg = white}
+
+	\begin{frame}
+	\begin{center}
+	Thank you for listening !
+	
+	\end{center}
+	\end{frame}
+
+%\section[Extensions]{Possible Extensions}
+
+
+\end{document}

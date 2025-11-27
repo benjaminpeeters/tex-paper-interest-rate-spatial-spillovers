@@ -1,0 +1,743 @@
+\documentclass[24pt]{beamer}
+
+%--------------------------------------
+% printable version
+%\documentclass[handout]{beamer}
+%\usepackage{pgfpages}
+%\pgfpagesuselayout{4 on 1}[a4paper,border shrink=5mm,landscape]
+%--------------------------------------
+
+
+\usepackage[T1]{fontenc}	 % For correct hyphenation and T1 encoding
+\usepackage{lmodern} % Default font: latin modern font
+
+\usepackage[utf8]{inputenc}
+\usepackage[english]{babel}
+
+\usepackage{color}
+
+\usepackage{url}
+\usepackage{natbib}
+\usepackage{xcolor}
+\usepackage{hyperref}
+%
+\hypersetup{
+	colorlinks,
+%	linkcolor={black},citecolor={black}, urlcolor={black}
+	linkcolor={blue!40!black},citecolor={blue!90!black}, urlcolor={blue!40!black}
+}
+
+\usepackage[absolute,showboxes,overlay]{textpos}   
+\textblockorigin{0pt}{0pt} 
+%\TPshowboxestrue                                  % affiche le contour des textblock
+\TPshowboxesfalse                                % n'affiche pas le contour des textblock
+  
+\usepackage{movie15}
+
+\usepackage{ulem}
+
+
+% ------ theme --------------------  
+
+%\usetheme{Antibes}
+%\usetheme{Berkeley}
+%%\usetheme{Dresden}  
+%\usetheme{Frankfurt}
+%\usetheme{Boadilla}
+%\usetheme{Pittsburgh}
+
+\usetheme{Singapore}
+
+  
+
+\setbeamercolor{normal text}{fg=blue!40!black,bg=white}
+%\setbeamercolor{alerted text}{fg=red}
+%\setbeamercolor{example text}{fg=green!50!black}
+%\setbeamercolor{structure}{fg=black} 
+%\setbeamercolor{palette primary}{parent=normal text,fg=white,bg=green_s!90!black}
+%\setbeamercolor{background canvas}{parent=normal text}
+%\setbeamercolor{titlelike}{parent=structure,bg=blue!70!black,fg=white} 
+
+%\setbeamertemplate{itemize item}{\grandefeuilleverte \hspace*{-0.4em} }
+%\setbeamertemplate{itemize subitem}{\moyennefeuille \hspace*{-0.4em} }
+%\setbeamertemplate{itemize subsubitem}{-}
+%\setbeamertemplate{section in toc}{\grandefeuillebrune \hspace*{0.4em} \inserttocsection }
+%\setbeamertemplate{subsection in toc}{\hspace*{1em} \moyennefeuille \hspace*{0.2em} \inserttocsubsection \\ }
+%\setbeamertemplate{subsubsection in toc}{\hspace*{3em} - \hspace*{-.2em} \inserttocsubsubsection \\ }
+%
+%\setbeamerfont{block title}{size={}}
+   
+\useinnertheme{circles}   
+
+% \renewcommand{\labelitemi}{\textgreater}
+% \renewcommand{\FrenchLabelItem}{\textgreater} 
+   
+% \setbeamertemplate{tableofcontents item}[triangle]   
+   
+% ---------------------------------  
+  
+  \usepackage[absolute,showboxes,overlay]{textpos}     % déclaration du package
+	\textblockorigin{0pt}{0pt}                           %origine des positions (coin gauche) attention, axe y vers le bas !!
+%\TPshowboxestrue                                  % affiche le contour des textblock
+%\TPshowboxesfalse                                % n'affiche pas le contour des textblock
+
+  \usepackage{tikz}
+  \usetikzlibrary{positioning}
+  %\usepackage{multimedia}
+  \usepackage{movie15}
+  \usepackage{graphicx}
+  \usepackage{xcolor}
+  \setbeamertemplate{caption}[numbered]
+  
+  \title[]{The role of economic integration in monetary policy spillovers}
+%  \subtitle{subtitle}
+  \author{A. Girard\footnote{UCLouvain -- Saint-Louis -- Bruxelles}, J.-Y. Gnabo\footnote{UNamur} \& \textbf{\underline{B. Peeters}}\footnote{UCLouvain -- Saint-Louis -- Bruxelles}}
+  \institute{18ème Journée d'Économétrie\\
+  	Développements Récents de l'Econométrie Appliquée à la Finance}
+
+\setcounter{tocdepth}{1}
+
+
+\setbeamercolor{titlelike}{fg=blue!50!black}
+
+
+%\setbeamercolor*{separation line}{bg=\vskip10pt}
+\setbeamercolor{item projected}{use=item,fg=white,bg=blue!50!black}
+
+
+%\setbeamertemplate{headline}
+%{
+%		\vskip8pt
+%		\insertnavigation{\paperwidth}
+%		\vskip8pt
+%		\rule{\paperwidth}{0.5pt}
+%}
+
+
+%\setbeamercovered{transparent}
+% dé/commenter pour ne pas/ afficher le text en transparent
+
+\setbeamercolor{section in head/foot}{fg = white, bg = white}
+
+\makeatletter
+\beamer@compressfalse
+\makeatother
+
+\makeatletter
+\let\beamer@writeslidentry@miniframeson=\beamer@writeslidentry
+\def\beamer@writeslidentry@miniframesoff{%
+	\expandafter\beamer@ifempty\expandafter{\beamer@framestartpage}{}% does not happen normally
+	{%else
+		% removed \addtocontents commands
+		\clearpage\beamer@notesactions%
+	}
+}
+\newcommand*{\miniframeson}{\let\beamer@writeslidentry=\beamer@writeslidentry@miniframeson}
+\newcommand*{\miniframesoff}{\let\beamer@writeslidentry=\beamer@writeslidentry@miniframesoff}
+\makeatother
+
+\definecolor{mygreen}{rgb}{0.,0.7,0.}
+\definecolor{myorange}{rgb}{0.8,0.35,0}
+\definecolor{myred}{rgb}{0.8,0.,0.35}
+
+\newcommand{\bs}[1]{\boldsymbol{#1}}
+
+\begin{document}
+
+
+% ----------- Plan de la présentation ----------------
+
+  	\begin{frame}{ \ }
+		\begin{textblock*}{1em}(0.32\textwidth,2.5em)
+			\includegraphics[scale=0.07]{../img/UCLouvain_Saint-Louis_-_Bruxelles.png}
+		\end{textblock*}
+		\vspace*{3em}
+		\maketitle
+	\end{frame}
+ 	
+ 	
+	\begin{frame}{Outline}
+		\vspace{-.5em}
+		
+		\tableofcontents
+	\end{frame}
+
+\setbeamercolor{section in head/foot}{fg = black, bg = white}
+%\section{concepts clés}
+
+\section{Introduction}
+
+	\begin{frame}{Motivation}
+		\begin{center}
+			\vspace*{-2.7em}
+			\hspace*{-1.9em}
+			\includegraphics[scale=0.22]{../img/interestCommonTrends.png}
+		\end{center}
+		\vspace*{-1.2em}
+		\begin{itemize}
+			\pause \item common trends: are monetary policies independent?
+			\pause \item policy implications
+		\end{itemize}
+	\end{frame}
+	
+
+	\begin{frame}{Theoretical debate}
+%	\begin{enumerate}
+%		\item \textbf{Theoretical debate} \\ \ \\ \
+		\begin{minipage}{0.64\textwidth}
+			Mundell's trilemma \\
+			\cite{mundell1963}
+		\end{minipage} 
+		\begin{minipage}{0.03\textwidth}
+			\hspace*{0.01\textwidth}  
+		\end{minipage} 
+		\begin{minipage}{0.3\textwidth}
+			\onslide<3-> Rey's dilemma \\ 
+			\cite{rey2015}
+		\end{minipage}
+		\begin{center}
+%			\vspace*{-1em}
+			\hspace*{-2.5em}
+			\begin{tikzpicture}[scale=0.75]
+			\onslide<1->
+			\draw[line width=2pt] (0,0) -- (4.5,0) ;
+			\draw[line width=2pt] (0,0) -- (2.25,4) ;
+			\draw[line width=2pt] (2.25,4) -- (4.5,0) ;
+			\draw (2.4,4.1) node[above]{Free capital flow} ;
+			\draw (-0.75,-0.05) node[below right]{Fixed} ;
+			\draw (-0.75,-0.55) node[below right]{exchange rate} ;
+			\draw (4.25,-0.05) node[below right]{Monetary policy} ;
+			\draw (4.25,-0.55) node[below right]{autonomy} ;
+			\draw (1.125,2) node[above left]{A} ;
+			\draw (3.375,2) node[above right]{B} ;
+			\draw (2.25,0) node[below]{C} ;
+			%--------------------
+			\onslide<2->
+			\draw[red, line width=4pt, ->] (4.5,2.7) -- (11.5,2.7);
+			\draw (8,3) node[above]{Financial Globalization} ;
+				\draw (8,2.10) node{\tiny (decrease in capital controls, international} ;
+				\draw (8,1.7) node{\tiny  banking, increase of FDIs and capital flows, etc.)} ;
+			%--------------------
+			%			\draw (-.2,-1.8) node[right]{Possible positions: A, B or C} ;
+			%			\draw (-.2,-2.3) node[right]{Trade-off between:} ;
+			%			\draw (-.2,-2.8) node[right]{- free capital flow} ;
+			%			\draw (-.2,-3.3) node[right]{- fixed exchange rate} ;
+			%			\draw (-.2,-3.8) node[right]{- monetary policy autonomy} ;
+			%			\draw[dotted] (-0.5,-4.1) -- (5.5,-4.1) -- (5.5, -1.4) -- (-0.5, -1.4) -- (-0.5,-4.1);
+			%------------------------------------------
+			\onslide<3->
+			\draw[line width=2pt, <->] (12.5,0) -- (12.5,4);
+			\draw (12.7,3.8) node[right]{A} ;
+			\draw (12.7,0.2) node[right]{B} ;
+			\draw (12.5,4.55) node[above]{Free capital flow} ;
+			\draw (12.5,4.05) node[above]{Monetary policy dependence} ;
+			\draw (12.5,-0.05) node[below]{Control capital flow} ;
+			\draw (12.5,-0.55) node[below]{Monetary policy autonomy} ;
+			%--------------------
+			%			\draw (9.5,-1.8) node[right]{Possible positions: A or B} ;
+			%			\draw (9.5,-2.3) node[right]{Trade-off between:} ;
+			%			\draw (9.5,-2.8) node[right]{- free capital flow} ;
+			%			\draw (9.5,-3.3) node[right]{- monetary policy autonomy} ;
+			%			\draw (9.5,-3.8) node[right]{Regardless the foreign exchange} ;
+			%			\draw (9.5,-4.3) node[right]{rate regime} ;
+			%			\draw[dotted] (9.3,-4.6) -- (16,-4.6) -- (16, -1.4) -- (9.3, -1.4) -- (9.3,-4.6);
+			%--------------------
+			%			\draw (2.75,-4.65) node[below]{Mundell's trilemma} ;
+			%			\draw (12,-4.65) node[below]{Rey's dilemma} ;
+			\end{tikzpicture}
+		\end{center}
+%	\end{enumerate}
+	\end{frame}
+
+	
+	\begin{frame}{Empirical Evidence from the Literature}
+	3 main issues: \ \\ \
+	\begin{enumerate}
+		\item \textbf{Monetary autonomy thanks to floating exchange rate} \\ \ \\ \
+		\begin{minipage}{0.4\textwidth}
+			Mundell's trilemma \\
+			{\scriptsize
+				\cite{obstfeld2015}, \cite{disyatat2017}, \cite{bekaert2017}}
+			\ \\ \
+		\end{minipage} 
+		\begin{minipage}{0.03\textwidth}
+			\hspace*{0.01\textwidth}  
+		\end{minipage} 
+		\begin{minipage}{0.4\textwidth}
+			Rey's dilemma \\ 
+			{\scriptsize 
+				\cite{rey2015}, \cite{passari2015}, \cite{rey2016}}
+			\ \\ \
+		\end{minipage}
+		
+		\pause
+		\item \textbf{Nature of interdependencies} \\ \ \\ \
+		\begin{minipage}{0.4\textwidth}
+			Spillovers \\
+			{\scriptsize
+				\cite{rey2015}, \cite{rey2016}}
+			\ \\ \
+		\end{minipage} 
+		\begin{minipage}{0.03\textwidth}
+			\hspace*{0.01\textwidth}  
+		\end{minipage} 
+		\begin{minipage}{0.4\textwidth}
+			Domestic factors \\ 
+			{\scriptsize 
+				\cite{disyatat2017} }
+			\ \\ \
+		\end{minipage}
+
+	\end{enumerate}
+	\end{frame}
+
+
+	\begin{frame}{Empirical Evidence from the Literature}
+		\begin{enumerate}
+			\item \textbf{Monetary autonomy thanks to floating exchange rate} 
+			\item \textbf{Nature of interdependencies} 
+			
+			\item \textbf{Macroeconomic interdependencies} \\ \ \\ \
+			\begin{minipage}{0.4\textwidth}
+				\onslide<2-> 
+				core-countries-centered approach \\
+				{\scriptsize
+					\cite{obstfeld2015}, \cite{aizenman2016}, \cite{rey2016}}
+			\end{minipage} 
+			\begin{minipage}{0.03\textwidth}
+				\hspace*{0.01\textwidth}  
+			\end{minipage} 
+			\begin{minipage}{0.4\textwidth}
+				\onslide<3->
+				network/spatial approach \\ 
+				{\scriptsize
+					\cite{montecino2018international}}
+			\end{minipage}
+		\end{enumerate}
+		\begin{center}
+			%			\vspace*{-1em}
+%			\hspace*{-2.5em}
+			\begin{tikzpicture}[scale=0.75, every node/.style={scale=.75}]
+			\onslide<2->
+			\node[draw=black, fill=black!20] (USA) {USA};
+			\node[draw=black, fill=black!20, text width=2em] (euro) [above right=3em of USA] {Euro};
+			\node[draw=black, fill=black!20] (MEX) [left=3em of USA] {MEX};
+			\node[draw=black, fill=black!20] (JAP) [above left=3em of USA] {JAP};
+			\node[draw=black, fill=black!20] (CAN) [below left=3em of USA] {CAN};
+			\node[draw=black, fill=black!20] (BRA) [below=3em of USA] {BRA};
+			\node[draw=black, fill=black!20] (CHN) [above=3em of USA] {CHN};
+			\node[draw=black, fill=black!20] (IND) [below right=3em of USA] {IND};
+			\node[draw=black, fill=black!20] (GBR) [right=3em of USA] {GBR};
+			\draw[->,>=stealth] (USA) edge (euro);
+			\draw[->,>=stealth] (USA) edge (GBR);
+			\draw[->,>=stealth] (USA) edge (JAP);
+			\draw[->,>=stealth] (USA) edge (CAN);
+			\draw[->,>=stealth] (USA) edge (CHN);
+			\draw[->,>=stealth] (USA) edge (BRA);
+			\draw[->,>=stealth] (USA) edge (IND);
+			\draw[->,>=stealth] (USA) edge (MEX);
+			%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+			\onslide<3->
+			\node[draw=white, fill=white, text width=2em] (core2) [right=13em of USA] {};
+			\node[draw=black, fill=black!20, text width=2em] (euro2) [above right=3.5em of core2] {Euro};
+			\node[draw=black, fill=black!20] (MEX2) [left=3.5em of core2] {MEX};
+			\node[draw=black, fill=black!20] (JAP2) [above left=3.5em of core2] {JAP};
+			\node[draw=black, fill=black!20] (BRA2) [below left=3.5em of core2] {BRA};
+			\node[draw=black, fill=black!20] (CAN2) [below=3.5em of core2] {CAN};
+			\node[draw=black, fill=black!20] (USA2) [above=3.5em of core2] {USA};
+			\node[draw=black, fill=black!20] (IND2) [below right=3.5em of core2] {IND};
+			\node[draw=black, fill=black!20] (GBR2) [right=3.5em of core2] {GBR};
+			\draw[<->,>=stealth, very thick] (USA2) edge (euro2);
+			\draw[<->,>=stealth, very thick] (GBR2) edge (euro2);
+			\draw[<->,>=stealth, very thick] (USA2) edge (GBR2);
+			\draw[->,>=stealth] (GBR2) edge (CAN2);
+			\draw[->,>=stealth] (euro2) edge (CAN2);
+			\draw[->,>=stealth] (GBR2) edge (IND2);
+			\draw[<->,>=stealth, very thick] (USA2) edge (JAP2);
+			\draw[<->,>=stealth] (GBR2) edge (JAP2);
+			\draw[->,>=stealth, thick] (USA2) edge (CAN2);
+			\draw[->,>=stealth] (JAP2) edge (CAN2);
+			\draw[->,>=stealth] (USA2) edge (BRA2);
+			\draw[->,>=stealth] (euro2) edge (BRA2);
+			\draw[<->,>=stealth, thick] (MEX2) edge (BRA2);
+			\draw[->,>=stealth] (USA2) edge (IND2);
+			\draw[->,>=stealth] (USA2) edge (MEX2);
+			\draw[<->,>=stealth, dashed] (JAP2) edge (MEX2);
+			\draw[<->,>=stealth, dashed] (CAN2) edge (MEX2);
+			\draw[->,>=stealth, dashed] (GBR2) edge (BRA2);
+			\end{tikzpicture}
+		\end{center}
+	\end{frame}
+
+
+
+	\begin{frame}{Contribution}
+%		\begin{description}
+%			\item[Research Questions] \ \\ \
+			\textbf{Research Questions}
+			\begin{itemize}
+				\item Does financial globalization accentuate monetary policy interdependencies?
+			\end{itemize}
+			\textbf{Contribution: We aim to address these 3 main issues at once}
+			\begin{enumerate}
+				\item Floating exchange rate $ \Rightarrow$ autonomous monetary policy?
+				\item Monetary spillovers vs domestic factor convergence?
+				\item Multilateral or core-centered spillovers? 
+			\end{enumerate}
+			\pause \textbf{This Contribution}
+			\begin{itemize}
+				\item First paper to assess Rey's hypothesis 
+				\item New methodology: time-varying score-driven and local-kernel spatial regressions
+			\end{itemize}
+%		\end{description}
+	\end{frame}
+
+
+
+\section{Methodology}
+
+
+	\begin{frame}{Empirical Strategy}
+		\textbf{Two econometric techniques}
+		\begin{itemize}
+			\item Score-Driven Spatial Regression (inspired by Blasquez) \\ 
+			$\Rightarrow$ parsimonious but oversmooth and complex \\ \ \\
+			\item Local-Kernel Spatial Regression \\ 
+			$\Rightarrow$ simple and robust
+			
+		\end{itemize}
+		\vspace*{2em}
+		\pause 
+		\textbf{Main characteristics}
+		\begin{itemize}
+			\item spatial ($=$ network) estimations
+			\item time-varying spatial correlation
+		\end{itemize} \ \\ \ \\ \
+%		\pause \textbf{Further developments}
+%		\begin{itemize}
+%			\item fixed vs floating exchange rate
+%			\item time-varying regressors
+%		\end{itemize}
+		
+	\end{frame}
+
+
+	\begin{frame}{Basics of Spatial Panel Regressions}
+		\textbf{Spatial lag model}
+		\[ {\Large \bs{y_t = \textcolor{myorange}{\rho} \textcolor{mygreen}{W y_t} + X_t \beta  + e_t}} \]
+		values of the dependent variable in neighboring locations $\bs{\textcolor{mygreen}{W y_t}}$ are included as an extra explanatory  variable
+		\pause
+		\begin{center}
+			aim: $\bs{\textcolor{myorange}{\rho}} \Rightarrow $ spatial autocorrelation coefficient
+		\end{center}
+		\ \\ \
+		$\textcolor{myorange}{\bs{\rho}} \in [-1,1] $:
+		\begin{itemize}
+			\item if $\textcolor{myorange}{\bs{\rho}} \approx 0$ then there is no spillovers towards $\bs{W}$ (but potentially strong commonalities)
+			\item if $\textcolor{myorange}{\bs{\rho}} \gtrsim 0.5$ then there are strong spillovers towards $\bs{W}$
+		\end{itemize}
+		\pause
+		spatial weights matrix $\bs{W}$ could be geographic, but also economic  
+	\end{frame} 
+
+	\begin{frame}{Score-Driven Spatial Regressions I (SDSR)}
+			\[ {\Large \bs{ y_t = \textcolor{myorange}{\rho_t} W_t y_t + X_t \textcolor{cyan}{\beta_t}  + e_t}} \]
+		where
+			\[ \bs{\textcolor{myorange}{\rho_t} =  \omega^\rho + A^\rho \frac{\partial l_{t-1}}{\partial \textcolor{myorange}{\rho_{t-1}}} + B^\rho \textcolor{myorange}{\rho_{t-1}}} \]
+			\[ \bs{\textcolor{cyan}{\beta_t} =  \omega^\beta + A^\beta \frac{\partial l_{t-1}}{\partial \textcolor{cyan}{\beta_{t-1}}} + B^\beta \textcolor{cyan}{\beta_{t-1}} }\]
+		\pause
+		\ \\ \
+		Estimation procedure (maximum likelihood): \vspace*{-1em}
+		\[ \bs{\hat{\kappa}_{ML} = \arg\max_\kappa \sum_{t=1}^{T} l_t(\kappa) } \]
+		where $ \bs{ \kappa = \{\textcolor{myorange}{\rho_0}, \textcolor{myorange}{\omega^\rho}, \textcolor{myorange}{A^\rho}, \textcolor{myorange}{B^\rho}, \textcolor{cyan}{\beta_0}, \textcolor{cyan}{\omega^\beta}, \textcolor{cyan}{A^\beta}, \textcolor{cyan}{B^\beta} \} } $
+	\end{frame} 
+
+	\begin{frame}[label=sdsr]{Score-Driven Spatial Regressions II (SDSR)}
+		\[ {\Large \bs{y_t^{\textcolor{mygreen}{*}} = \textcolor{myorange}{\rho_t} W_t y_t^{\textcolor{mygreen}{*}} + X_t \textcolor{cyan}{\beta_t}  + \textcolor{myred}{e_t}}} \]
+		\[\textcolor{mygreen}{y^*_t =  y_t - \alpha_t} ~~~~~~~~~~~~~  \textcolor{myred}{e_t \sim \mathcal{N} (e_t; \sigma_t I_n)}\]
+		\ \\ \ \\ \ \pause
+		Estimation procedure:
+			\[ \bs{ \hat{\kappa}_{ML} = \arg\max_\kappa \sum_{t=1}^{T} l_t(\kappa)}  \]
+		where \begin{align*}
+		 \bs{ \kappa = \{
+			\textcolor{myorange}{\rho_0}, \textcolor{myorange}{\omega^\rho}, 
+			\textcolor{myorange}{A^\rho}, \textcolor{myorange}{B^\rho}, }
+			& \ \bs{\textcolor{cyan}{\beta_0}, \textcolor{cyan}{\omega^\beta}, 
+			\textcolor{cyan}{A^\beta}, \textcolor{cyan}{B^\beta}, }  \\
+			& \bs{\textcolor{mygreen}{\alpha_0}, \textcolor{mygreen}{\omega^\alpha},
+			\textcolor{mygreen}{A^\alpha}, \textcolor{mygreen}{B^\alpha},
+			\textcolor{myred}{\sigma_0}, \textcolor{myred}{\omega^\sigma}, 
+			\textcolor{myred}{A^\sigma}, \textcolor{myred}{B^\sigma} \} }
+		\end{align*}
+		\ \\ \ \\ \
+		\hyperlink{timeVaryingTrendVariance}{\beamerbutton{time-varying trend and variance}}
+	\end{frame} 
+
+
+
+	\begin{frame}[label=lksr]{Local-Kernel Spatial Regressions (LKSR)}
+		\[ \{ \hat{\rho}_{\textcolor{myred}{t}}, \hat{\beta}_{\textcolor{myred}{t}}, \hat{\alpha}_{\textcolor{myred}{t}}, \hat{\sigma}_{\textcolor{myred}{t}} \}   = \arg\max_{\rho, \beta, \alpha, \sigma} \sum_{\textcolor{mygreen}{i}} l(\rho, \beta, \alpha, \sigma | y_{\textcolor{mygreen}{i}}, x_{\textcolor{mygreen}{i}}) K_h\left( \textcolor{myred}{t}-\textcolor{mygreen}{i} \right) ~~~~ \forall \, \textcolor{myred}{t}  \]
+		with \\ \ \\
+		\begin{itemize}
+			\item[-] normalization : $ \sum_{i} K_h(i) = 1 $
+			\item[-] scale : bandwidth $h$
+			\item[-] symmetry : $ K_h(-x)  =  K_h(x)  ~~~~  \forall \, x$ 
+		\end{itemize}
+		\ \\ \ \\
+		$h$ is determined by cross-validation process \hyperlink{cv}{\beamerbutton{cv}}
+	\end{frame} 
+
+
+
+
+	
+	\begin{frame}{Comparison}
+%	\begin{itemize}
+%		\item simplest formulation: $y_t = \rho W y_t + e_t,  ~~ e_t \sim \mathcal{N} (e_t; \sigma I_n) $ \\ \ \\
+%		\begin{center}
+%			\begin{tabular}{ccc}
+%				\hline 
+%				& Score-Driven S.R. & Local-Kernel S.R. \\ 
+%				\hline \hline
+%				parsimony & +++ (4p.) & - (1p $\times$ T/L + var.) \\ 
+%				\hline 
+%				complexity & - - (4p.) & - - - (1p. + var.) \\ 
+%				\hline 
+%				biases sources & oversmoothing &  \\ 
+%				\hline 
+%			\end{tabular} 
+%		\end{center}
+%		\pause  
+%		\ \\
+%		\item with structural changes: 
+		\vspace*{-2em}
+		\[ \Large \bs{y^*_t = \rho W y^*_t + e_t,  ~~ e_t \sim \mathcal{N} (0; \sigma_t I_n) } \]
+		\ \\ \
+		\begin{center}
+			\begin{tabular}{ccc}
+				\hline 
+				& Score-Driven S.R. & Local-Kernel S.R. \\ 
+				\hline \hline
+				parsimony & ++ (12p) & - - - (3p $\times$ T) \\ 
+				\hline 
+				complexity & ++ (12p) & - (3p) \\ 
+				\hline 
+				error sources & convergence issues & overfitting \\ 
+				 & outliers & outliers \\ 
+				 &  oversmoothing &  \\ 
+				 & structural changes &  \\ 
+				\hline 
+				inference & by iterations (1 ref) & complex (no ref) \\ 
+				\hline 
+			\end{tabular} 
+		\end{center}
+		\ \\ \ \\ \
+		based on simulations $\Rightarrow$ best signal reconstruction with LKSR
+%	\end{itemize}
+	\end{frame} 
+
+%	\begin{frame}{Comparison}
+%	\begin{itemize}
+%		\item with regressors: $y^*_t = \rho W y^*_t + \beta_t X_t +  e_t,  ~~ e_t \sim \mathcal{N} (e_t; \sigma_t I_n) $ \\ \ \\
+%		\begin{center}
+%			\begin{tabular}{ccc}
+%				\hline 
+%				& Score-Driven S.R. & Local-Kernel S.R. \\ 
+%				\hline \hline
+%				parsimony & +++ & - \\ 
+%				\hline 
+%				complexity &  &  \\ 
+%				\hline 
+%				biases sources &  &  \\ 
+%				\hline 
+%			\end{tabular} 
+%		\end{center}
+%	\end{itemize}
+%	\end{frame}	
+
+
+\section{Data}
+
+	\begin{frame}{Data}
+	\textbf{Two samples}
+		\begin{itemize}
+		\item[-] set 1: 19 countries, from 1987 to 2018
+		\item[-] set 2: 33 countries, from 1996 to 2018
+		\end{itemize}
+		\pause 
+		$\mathbf{y}$
+		\begin{itemize}
+			\item[-] monthly monetary policy interest rates %: BIS, OECD, Central Banks
+		\end{itemize}		
+		\pause
+		$\mathbf{W}$ 
+		\begin{itemize}
+			\item[-] International trade: Comtrade dataset (similar result with an older NBER dataset) 
+%			\item[-] Capital flows (ongoing): locational banking BIS, Felipa
+			\item[-] normalization with eigenvalues
+		\end{itemize}
+		\pause
+		$\mathbf{X}$ (if any)
+		\begin{itemize}
+			\item[-] inflation %: macrobond
+		\end{itemize}
+	\end{frame}	
+
+	\begin{frame}[label=similarityGraph]{Similarity between time-varying trade matrices \hyperlink{matrixSimiIndicators}{\beamerbutton{Indicators}}}
+		\begin{center}
+			\vspace*{-1.9em}
+			\hspace*{-2.1em}
+			\includegraphics[scale=0.22]{../img/comtradeMatricesCorrelationIndexes.png}
+		\end{center}
+	\end{frame} 
+	
+\section{Preliminary Results}
+
+
+	\begin{frame}{Interconnection overtime I (set 1: 19 countries)}
+	\vspace*{-1.5em}
+		\begin{center}
+			\hspace*{-2em}
+			\includegraphics[scale=0.21]{../img/SET2-lastResults2.png}
+		\end{center}
+	\end{frame} 
+
+	\begin{frame}{Interconnection overtime II (set 2: 33 countries)}
+	\vspace*{-1.5em}
+		\begin{center}
+			\hspace*{-2em}
+			\includegraphics[scale=0.21]{../img/SET1-lastResults2.png}
+		\end{center}
+	\end{frame} 
+
+
+
+
+
+%\section{Work in Progress}
+
+
+\section{Conclusion}
+
+
+	\begin{frame}{Take home messages}
+		\begin{enumerate}
+			\item \textbf{Monetary autonomy thanks to floating exchange rate} 
+			\begin{itemize}
+			\item[-] Empirical evidence of strong complementarities
+			\item[-] On-going: fixed vs floating exch. rate / capital control
+			\end{itemize}
+			\pause 
+			\item \textbf{Nature of interdependencies} 
+			\begin{itemize}
+				\item[-] Increase in significance of a common trend and spillovers
+				\item[-] On-going: add regressors (inflation, etc.)
+			\end{itemize}	
+			\pause 	
+			\item \textbf{Macroeconomic interdependencies} 
+			\begin{itemize}
+				\item Spatial approach allow to catch strong effect
+				\item On-going: formally compare network and core-countries approaches: \\ 
+				$y_t = \rho_t \left( \alpha_t W_{core} + \left[ 1-\alpha_t \right] W_{spatial} \right) y_t + \dots $
+			\end{itemize}
+		\end{enumerate}
+		\pause 
+		\textbf{Contribution}
+		\begin{itemize}
+			\item formal empirical test of Rey's hypothesis
+			\item new methodology
+		\end{itemize}
+	\end{frame}
+
+%	\begin{frame}{Take home messages}
+%		\begin{itemize}
+%			\item Empirical evidence of strong complementarities 
+%			\begin{itemize}
+%				\item[-] if the ECB increases its policy rate, there are large probabilities that the Fed, the BoE and the BoJ do the same
+%			\end{itemize}
+%			\item Strong spatial effect
+%			\item Usefulness of local kernel spatial regressions (LKSR)
+%			\item Evidence that capital controls increase policy autonomy; Exchange rate policies does it less efficiently
+%		\end{itemize}
+%		\ \\ \
+%		\pause
+%		On-going research:
+%		\begin{itemize}
+%			\item financial flows matrices 
+%			\item 
+%			\item time-varying regressors
+%		\end{itemize}
+%	\end{frame}
+
+\appendix
+\setbeamercolor{section in head/foot}{fg = white, bg = white}
+
+	\begin{frame}
+		\begin{center}
+		Thank you very much for listening !
+		
+		\vspace*{3em}
+		
+		Do you have questions and suggestions ?
+		\end{center}
+	\end{frame}
+
+
+
+	\begin{frame}[allowframebreaks]
+		\scriptsize
+%		\cite{*}
+		%\addcontentsline{toc}{section}{References}
+		\bibliographystyle{../te}
+		\bibliography{../bibliographie} 
+	\end{frame}
+
+\setbeamercolor{section in head/foot}{fg = white, bg = white}
+\section*{ \ }
+
+	\begin{frame}{Appendix}
+		....
+	\end{frame}
+
+	\begin{frame}[label=cv]
+		Supplemental content.
+		Back to \hyperlink{lksr}{\beamerbutton{lksr}}.
+	\end{frame}
+
+	\begin{frame}[label=timeVaryingTrendVariance]{Why time-varying trend and variance are important?}
+		\begin{description}
+			\item[trend] $ y_t = \textcolor{mygreen}{\alpha_t} +  y^*_t $ :
+			\begin{align*}
+			y_t &= \rho W y_t + e_t \\
+			\textcolor{mygreen}{\alpha_t} + y^*_t &= \rho W \left(\textcolor{mygreen}{\alpha_t} + y^*_t \right) + e_t \\
+			\textcolor{mygreen}{\alpha_t} + y^*_t &= \rho \left(\textcolor{mygreen}{\alpha_t} + W y^*_t \right) + e_t ~~~~~~ \textrm{if row-norm.} \\
+			\textcolor{mygreen}{\alpha_t} &\simeq \rho \,
+			\textcolor{mygreen}{\alpha_t}  + e_t ~~~~~~~~~~ \textrm{ if } \alpha_t \gg y^*_t 
+			\end{align*}
+			if $ \alpha_t \gg y^*_t $ then $ \rho \longrightarrow 1  $ \\ \ \\
+			\pause
+			\item[variance] $ \sigma^2_t $ :
+			\[  \sigma^{TRUE}_t > \hat{\sigma}_t ~~~~ \Rightarrow ~~~~ \rho^{TRUE}_t < \hat{\rho}_t  \]
+			so, if $\sigma^{TRUE}_t$ widely varies, some periods will be overestimated, others will be underestimated
+		\end{description}
+		Back to \hyperlink{sdsr}{\beamerbutton{sdsr}}
+	\end{frame}
+
+	\begin{frame}[label=matrixSimiIndicators]{Four indicators to compare matrices}
+		\begin{description}
+			\item[NMI] Normalised Mutual Information
+				\[ I_{NMI} = ... \]
+			\item[SSIM] Structural similarity index 
+				\[ I_{SSIM} = \dfrac{ \left( 2 \mu_1 \mu_2  + c_1 \right) \left( 2 \sigma_{1,2} + c_2 \right) }{ \left( \mu_1^2 + \mu_2^2 + c_1 \right) \left( \sigma^2_{1} + \sigma^2_{2} + c_2 \right) } \]
+			\item[multiNorm] mean correlation between products with a white noise vector
+				\[ I_{multiNorm} = \mathbb{E}\{ corr( W_1. u, W_2. u ) \} ~~~~~ \text{with} ~~~~ u \sim \mathcal{N} (0; 1) \]
+			\item[SumSquared] normalised sum of squared differences
+				\[ I_{SumSquared} = 1 - \dfrac{ \sum_{ij} \left( W_{1,ij} - W_{2,ij} \right)^2  }{ \sum_{ij} W_{1,ij}^2  + \sum_{ij} W_{2,ij}^2} \]	
+		\end{description}
+		
+		Back to \hyperlink{similarityGraph}{\beamerbutton{similarityGraph}}
+	\end{frame}
+
+
+
+\end{document}

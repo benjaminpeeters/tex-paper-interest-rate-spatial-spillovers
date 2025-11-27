@@ -1,0 +1,2148 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.0 Transitional//EN">
+<html>
+<head>
+	<meta http-equiv="content-type" content="text/html; charset=utf-8"/>
+	<title>Monetary policy response or economic integration: what drives international monetary policy spillovers ?</title>
+	<meta name="generator" content="LibreOffice 6.0.7.3 (Linux)"/>
+	<meta name="author" content="Jean-Yves Gnabo"/>
+	<meta name="created" content="00:00:00"/>
+	<meta name="changed" content="2022-03-07T18:07:01.697240687"/>
+	<meta http-equiv="Content-Style-Type" content="text/css">
+	<style type="text/css">
+		h2.cjk { font-family: "AR PL SungtiL GB" }
+		h2.ctl { font-family: "Lohit Devanagari" }
+	</style>
+</head>
+<body lang="fr-BE" dir="ltr">
+<div id="header" dir="ltr">
+	<h1>Monetary policy response or economic integration: what drives
+	international monetary policy spillovers ?</h1>
+	<h2 class="western"><a name="fnref1"></a>Benjamin Peeters<a href="#fn1"><sup>1</sup></a></h2>
+	<h2 class="western"><a name="fnref2"></a>Alexandre Girard<a href="#fn2"><sup>2</sup></a></h2>
+	<h2 class="western"><a name="fnref3"></a>Jean-Yves Gnabo<a href="#fn3"><sup>3</sup></a></h2>
+</div>
+<p><em>JEL classification</em>: C14, C23, E43, E58, F36, F38, F41,
+F65</p>
+<p><strong>Keywords</strong>: economic integration, monetary policy
+autonomy, interest rates comovement, international spillovers,
+spatial regression, kernel regression</p>
+<h1><a name="sec_intro"></a>Introduction</h1>
+<p><a name="fnref4"></a>In this study, we empirically document
+international monetary policy spillovers during the last four
+decades. This topic has drawn much attention from the academic
+literature amid raising concerns that fast growing economic
+integration (“globalisation”) would eventually jeopardize
+monetary policy independence . From a policy perspective, a critical
+question about international transmission of monetary policy over the
+past decades is whether the changes observed are driven by the
+evolution of the economic relationship between countries or by
+changes in how these countries react to foreign factors.
+Surprisingly, this issue has received little attention so far in the
+empirical literature (Crespo Cuaresma et al. 2019 see).<a href="#fn4"><sup>4</sup></a>
+Going beyond the estimation of time-varying spillovers by separating
+both drivers is not trivial and requires to overcome critical
+hurdles. This issue is the main purpose of the paper. We tackle it by
+developing an original empirical strategy. In a nutshell, we first
+estimate a time-varying spatial regression model based on local
+kernel techniques. Second, relying on weak assumptions on our spatial
+interaction matrix, we use its eigenvalue to recover the dynamics of
+both components - economic integration and policy sensitiveness to
+peers - across time. Using this framework, we explore various
+questions on international transmission of monetary policy such as
+the international influence of the .</p>
+<p>Overall, the main questions we address can be expressed as
+follows: How did monetary spillovers evolved over nearly half a
+century? Are changes driven by changes in economic relationship
+between countries? Are they driven by changes in how central bankers
+react to the policy of their peers? If both, which one is dominant?
+Are international spillovers US-centered? Or, are we in a multipolar
+system in which each country contributed to the international
+transmission of the monetary policy? And did it vary across time?</p>
+<p><a name="fnref5"></a>Recent evidences from the academic literature
+on international monetary spillover show that these effects are
+sizeable . The US is generally found to play a central role although
+impacted by the and subject to major spillbacks from its own policies
+(Breitenlechner et al. 2021; Antonakakis, Gabauer, and Gupta 2019).
+The authors suggest a rising level of interdependencies rooted in
+financial and trade globalization. Overall, existing studies on
+international monetary policy spillovers can be classified into three
+approaches; base-country studies, bilateral VAR studies, or
+multipolar studies.<a href="#fn5"><sup>5</sup></a> Base-country
+studies examine the pass-through of interest rates in a “base
+country&quot; on foreign interest rates . Most “bilateral&quot; VAR
+and Global VAR studies investigate the impact of monetary policy
+shocks in a key central bank (usually the or a small set of
+influential central banks like the or the ) on international
+macroeconomic conditions . More recently, studies have adopted a
+multipolar modeling of the monetary spillovers using GVAR techniques
+or spatial econometrics . Yet, we have a poor understanding of the
+evolution over time of these spillovers. This is partially because
+the task is “computationally challenging&quot; . Few evidence
+support that “the strength of spillovers has weakened in the
+aftermath of the global financial crisis&quot; , while another
+research argues the opposite , supporting the need for further
+assessments.</p>
+<p>To our knowledge, this paper is the first attempt to (i) evaluate
+evolution of the spillovers over the last four decades, (ii) propose
+a method to disentangle the role of economic integration from the
+sensibility to peers’ monetary policy, and (iii) assess the
+evolution of the influence in a multipolar framework. We therefore
+contribute to the literature by providing a set of new evidence.
+Firstly, our estimates support that the spillovers are sizable and
+indicate that they considerably increased during the 1980s and the
+aftermath of the . Secondly, our estimation results show that
+economic integration plays a growing role as a determinant of
+monetary policy spillovers over the last four decades. Thirdly, we
+document the major influence of the on other central banks
+(especially during the 2000s). Yet, since the the influence of the
+Fed has declined and central bank monetary policy decisions tend to
+be even more multipolar than unipolar (or US-centered).</p>
+<p>The remainder of the paper is structured as follows.
+Section&nbsp;[sec:framework] describes the data and our empirical
+identification strategy. The main empirical results on the evolution
+of the monetary spillovers are presented and discussed in
+Section&nbsp;[sec:results]. Section&nbsp;[subsec:unipolarVsMultipolar]
+discusses the monetary singularity and influence of the on other
+monetary areas. Finally, Section&nbsp;[sec:summary] summarizes the
+empirical results and Section&nbsp;[sec:conclusion] concludes.</p>
+<h1><a name="sec:framework"></a>Data and Methodology</h1>
+<p><a name="fnref6"></a>This section describes the data and the
+empirical identification strategy developed to measure time-varying
+spillovers of monetary policy rates.<a href="#fn6"><sup>6</sup></a></p>
+<h2 class="western"><a name="subsec:data"></a>Measure of Monetary
+Policy</h2>
+<p><a name="fnref7"></a><a name="fnref8"></a><a name="fnref9"></a>To
+assess international monetary policy spillovers, we rely on
+observations for a large cross-section of monetary policy rates at a
+monthly frequency over a long period. Because of data availability,
+and to confirm the robustness of the results, we apply the
+econometric techniques to seven samples. In the baseline scenario,
+the sample, called Set&nbsp;1, consists of monetary policy rates for
+29 monetary areas observed over the longer time span; between 1982
+and 2021.<a href="#fn7"><sup>7</sup></a> The dataset is primarily
+composed of data collected by the . To expand the time span of the
+samples, we supplement these data with information gathered from the
+, Macrobond, Datastream, and Central Banks as well as specific data
+for the shadow rates. Relying on similar sources, six other samples,
+from Set&nbsp;2 to Set&nbsp;7, extend the cross-sectional dimension
+to include up to 75 monetary areas, covering at least a period of
+twenty years (from 2001 to 2021).<a href="#fn8"><sup>8</sup></a> In
+these samples, Eurozone countries are treated as a unique entity,
+reflecting that these countries have shared a common monetary policy
+set by the since 1999. Before 1999, the Eurozone countries are
+represented by German monetary policy rates as this country played
+the role of anchor, or base, country for most of the period since
+1973.<a href="#fn9"><sup>9</sup></a></p>
+<p><a name="fnref10"></a>For a large part of the samples,
+conventional short-term monetary policy rates ensure an appropriate
+representation of the monetary policy inclination of central banks
+and monetary authorities. However, the 2007-9 and the more recent
+COVID-19 crisis showed that nominal policy rates can be constrained
+by the zero lower bound and therefore do not account for recent
+monetary policy accommodations implemented through unconventional
+measures. To alleviate these shortcomings and take into account
+unconventional monetary policies, the samples are completed with the
+estimates of shadow rates in advanced economies constrained by the
+zero lower bound.<a href="#fn10"><sup>10</sup></a></p>
+<h2 class="western"><a name="subsec:baselineModel"></a>Baseline
+econometric model</h2>
+<p>Spatial econometrics offers relevant tools to capture spillovers
+through spatial dependencies, which arise when values (interest
+rates) at one location (a monetary area) depend on the values of
+variables observed in nearby location (e.g., through economic
+connections). These econometric techniques have been introduced in
+the financial literature to capture international risk spillovers ,
+bank credit risk commonalities or monetary spillovers . Furthermore,
+states that spatial dependence parameters measured by spatial
+regressions are more structural and better suited estimates to assess
+whether spillover strength has changed over time. Based on their
+argument, we rely on a spatial econometric model to assess the
+magnitude of international spillovers for monetary policy.</p>
+<p><a name="fnref11"></a><a name="fnref12"></a>The of the workhorse
+spatial panel sample of <em>n</em> observations
+<em>y</em><em><sub>it</sub></em>, &nbsp;<em>i</em> = 1, …, <em>n</em>, ∀&nbsp;<em>t</em> ∈ {1, …, <em>T</em>}
+is the following spatial autoregressive process:
+<br/>
+<em>y</em><em><sub>t</sub></em> = <em>ρWy</em><em><sub>t</sub></em> + <em>Z</em><sup>−1</sup><em>α</em><strong>1</strong><em><sub>n</sub></em> + <em>ε</em><em><sub>t</sub></em>, &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<em>ε</em><em><sub>t</sub></em> ∼ 𝒩(0, <em>σ</em><sup>2</sup><em>I</em><em><sub>n</sub></em>),&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;∀<em>t</em> ∈ {1, …, <em>T</em>}<br/>
+where
+<em>y</em><em><sub>t</sub></em> = (<em>y</em><sub>1</sub><em><sub>t</sub></em>,…,<em>y</em><em><sub>nt</sub></em>)′
+denotes the vector of <em>n</em> cross-sectional observations at time
+<em>t</em>. These entries are monthly measures of monetary policy
+rates (see Subsection&nbsp;[subsec:data]). The <em>spatial weighting
+matrix</em> <em>W</em> is an <em>n</em> × <em>n</em> matrix
+modeling interdependencies between monetary areas during the overall
+period. It captures the proximity between the different locations,
+that is the relative influences of peers. <em>ρ</em> is the unknown
+<em>cross-sectional spatial dependence parameter</em> and <em>α</em>
+is the unknown scalar intercept. The strength or intensity of
+monetary policy spillovers across monetary areas is measured by the
+estimated spatial dependence parameter, or spatial correlation,&nbsp;<em>ρ̂</em>.
+This estimate captures how much a central bank adjusts its decision
+to its neighbors. <strong>1</strong><em><sub>n</sub></em> is an
+<em>n</em> × 1-vector of ones.<a href="#fn11"><sup>11</sup></a>
+<em>ε</em><em><sub>t</sub></em> is an <em>n</em> × 1
+disturbance normally-distributed vector with mean zero and unknown
+variance <em>σ</em><sup>2</sup>. As commonly assumed in spatial
+analysis, we consider that the inverse matrix <em>Z</em> = (<em>I</em><em><sub>n</sub></em>−<em>ρW</em>)<sup>−1</sup>
+exists, with <em>I</em><em><sub>n</sub></em> denoting the <em>n</em> × <em>n</em>
+identity matrix. For the model to be stable, the value of <em>ρ</em>
+should be such as <em>ρ</em> ∈ [−1;1].<a href="#fn12"><sup>12</sup></a></p>
+<p><a name="fnref13"></a><a name="fnref14"></a>The spatial weighting
+matrix <em>W</em>, also called the transmission channel matrix, is a
+function of geographic, political and/or economic distances, which
+<em>exogenously</em> defines a neighborhood or interaction structure
+between the entries <em>y</em><em><sub>t</sub></em>.<a href="#fn13"><sup>13</sup></a>
+The <em>spatial lag</em> <em>Wy</em><em><sub>t</sub></em> is defined
+as the vector of the <em>W</em>-weighted means of the observations
+<em>y</em><em><sub>t</sub></em>. For instance, the <em>i</em>-th
+value of the spatial lag represents the following linear combination
+constructed from observations that neighbor the country <em>i</em>:
+∑<sub>∀&nbsp;</sub><em><sub>j</sub></em><sub> ≠ </sub><em><sub>i</sub></em><em>w</em><em><sub>ij</sub></em><em>y</em><em><sub>jt</sub></em>,
+where <em>w</em><em><sub>ij</sub></em> refers to elements composing
+<em>W</em>. Then each observation <em>y</em><em><sub>it</sub></em>,
+for <em>i</em> = 1, ..., <em>n</em>, of the vector <em>y</em><em><sub>t</sub></em>
+depends on the other observations <em>y</em><em><sub>jt</sub></em>, &nbsp;∀&nbsp;<em>j</em> ≠ <em>i</em>
+towards multiple transmission channels defined by the spatial
+weighting matrix&nbsp;<em>W</em>. In our context, Equation&nbsp;[eq:SAR]
+posits that domestic monetary policy rates are function of the
+monetary policy rates of their peers through a network, modeled by
+the given structure of the transmission channel matrix <em>W</em>.
+Domestic monetary policy rates ultimately depends on both the
+exogenous determinants of their peers and their idiosyncratic
+errors.<a href="#fn14"><sup>14</sup></a> The relative influence of a
+central bank on its neighbors varies according to its proximity
+through the spatial weighting matrix <em>W</em>, resulting that some
+central banks have more influence than others on the monetary policy
+rates of their peers.</p>
+<p><a name="fnref15"></a>Even though elements composing the
+disturbance vector <em>ε</em><em><sub>t</sub></em> are independently
+distributed with the following diagonal covariance matrix <em>Σ</em> = <em>σ</em><sup>2</sup><em>I</em><em><sub>n</sub></em>,
+the reduced form term <em>ϵ</em><em><sub>t</sub></em> = <em>Zε</em><em><sub>t</sub></em>
+has a covariance structure <em>ZΣZ</em><em><sup>T</sup></em>. This
+relaxes the independence assumption of the non-spatial baseline
+econometric models and introduces heteroskedasticity and
+cross-correlations among idiosyncratic monetary policies. Since the
+covariance structure is determined by the (exogenously supposed)
+spatial weighting matrix <em>W</em>, we can decompose the estimated
+covariance matrix into a network component <em>Ẑ</em> and an error
+component <em>Σ̂</em>. The structure of Equation&nbsp;[eq:SAR],
+notably this covariance structure of <em>ϵ</em><em><sub>t</sub></em>,
+leads to an endogeneity issue and causes the ordinary least squares
+(OLS) estimator to be inconsistent . As an alternative, the
+parameters can be estimated by the Maximum Likelihood method (ML),
+Quasi-ML (QML) or Generalized Method of Moments (GMM).<a href="#fn15"><sup>15</sup></a>
+As commonly performed in the spatial econometric literature , we rely
+on a maximum-likelihood-based estimation procedure
+(Subsection&nbsp;[subsec:lksr] details the estimation procedure).</p>
+<h2 class="western"><a name="subsec:dynamicIdentificationIssues"></a>Dynamic
+Monetary Spillovers</h2>
+<p>The baseline model detailed in Section&nbsp;[subsec:baselineModel]
+is static in the sense that monetary spillovers, captured by <em>ρ</em>,
+as well as the spatial weighting matrix <em>W</em>, are assumed to be
+time-invariant. As explained above, such an assumption however seems
+very unlikely considering the time span and existing evidence from
+the literature . To allow estimates to vary over time in our model,
+we theoretically consider a modified version of the based on
+Equation&nbsp;[eq:SAR], in which both the new spatial dependence
+parameter <em>ρ</em><em><sub>t</sub></em> and the spatial weighting
+matrix <em>W</em><em><sub>t</sub></em> can change with time. The
+dynamic model can be written as the following :
+<br/>
+<em>y</em><em><sub>t</sub></em> = <em>ρ</em><em><sub>t</sub></em><em>W</em><em><sub>t</sub></em><em>y</em><em><sub>t</sub></em> + <em>Z</em><em><sub>t</sub></em><sup>−1</sup><em>α</em><em><sub>t</sub></em><strong>1</strong><em><sub>n</sub></em> + <em>ε</em><em><sub>t</sub></em>, &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<em>ε</em><em><sub>t</sub></em> ∼ 𝒩(0, <em>σ</em><em><sub>t</sub></em><sup>2</sup><em>I</em><em><sub>n</sub></em>),&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;∀<em>t</em> ∈ {1, …, <em>T</em>}<br/>
+where
+<em>Z</em><em><sub>t</sub></em><sup>−1</sup> = (<em>I</em><em><sub>n</sub></em>−<em>ρ</em><em><sub>t</sub></em><em>W</em><em><sub>t</sub></em>)<sup>−1</sup>
+and <em>ρ</em><em><sub>t</sub></em>, <em>α</em><em><sub>t</sub></em>
+and <em>σ</em><em><sub>t</sub></em> are time-varying estimates. For
+each period&nbsp;<em>t</em>, they share the same dimensions with
+their equivalent presented in Equation&nbsp;[eq:SAR]. To be fully
+dynamic, we complete the model by enabling the common trend, or
+intercept, and the variance to be time-varying.</p>
+<p>Not only this time-varying model is suited to assess international
+monetary policy spillovers over time, but it also enables us to
+distinguish between two components at the origin of the spillovers;
+the scale factor – a measure of the economic integration, the links
+and connectedness between peers – from the sensitivity – that is
+the reactivity of central banks to other central banks’ policies at
+a similar level of integration. Yet, while offering an appealing
+setup to assess the evolution of monetary spillovers, this model
+comes with a couple of challenges regarding the estimation procedure
+and the identification strategy of parameters. The first difficulty
+lies in the normalization of the time-varying spatial weighting
+matrix <em>W</em><em><sub>t</sub></em>. The second challenge relates
+to the potential endogeneity bias induced by the dynamics of <em>W</em><em><sub>t</sub></em>.
+Before explaining further our identification strategy in
+Subsection&nbsp;[subsubsec:idStrategy], we detail the estimation of
+the time-varying spatial weighting matrix and these two challenges in
+depth.</p>
+<h2 class="western"><a name="subsec:matrix"></a>The Spatial Weighting
+Matrix</h2>
+<p><a name="fnref16"></a><a name="fnref17"></a>The network structure
+connecting monetary areas must be specified <em>a priori</em> to
+build the spatial weighting matrix <em>W</em><em><sub>t</sub></em>.
+In our dynamic framework, we need a bilateral peer structure with a
+few features: it must approximate the long-term nature of the peer
+structure, evolve over time to capture medium-term changes, capture
+economic interdependencies and include a sufficiently large set of
+countries over a long period of time to enable the identification.
+Two clear strategies are the use of measures of international trade
+or capital flows. In this paper, we compute the spatial weighting
+matrix <em>W</em><em><sub>t</sub></em> with data on gross bilateral
+international trade positions at an annual frequency, obtained from
+the international trade statistics Comtrade dataset (see
+Appendix&nbsp;[subsec:increasingIntegration] for more information on
+the evolution of international trade flows and the transmission
+channel matrix over the period). Several advantages arise from the
+use of international trade relative to capital flows. Firstly, it is
+a common pattern that trade flows are more stable and move more
+slowly than financial flows. Therefore trade flows are more likely to
+characterize more appropriately the structural nature of the
+interaction network. This is very valuable for our identification
+strategy that relies on the absence of short-term fluctuations of the
+transmission channel matrix in order (i) to properly identify the
+scale factor and (ii) to avoid endogenous biases (see below).
+Secondly, the Comtrade dataset includes a large set of countries over
+a long period of time enabling to build a spatial weighting matrix <em>W</em><em><sub>t</sub></em>
+to estimate a relevant spatial coefficient <em>ρ</em><em><sub>t</sub></em>
+that captures the heterogeneity of monetary areas on a large
+sample.<a href="#fn16"><sup>16</sup></a> Obtaining bilateral
+financial connections of a large set of countries is usually offset
+by the lack of data as well as of transparency due to the critical
+nature of data. Alternative measures of economic proximity, such as
+bilateral financial or flows were considered without being as
+reliable.<a href="#fn17"><sup>17</sup></a> Thirdly, financial
+connections could be blurred by the existence of financial hubs, tax
+havens or offshore centers (e.g. Singapore, Switzerland, the Cayman
+Islands) that could alter the significance of our results. Fourthly,
+international trade is a largely-used proxy to capture economic
+integration and build interaction network . Therefore, we posit that
+exploiting the international trade bilateral flows data is therefore
+relevant to assess the degree of economic integration, and hence
+built an indicator of spatial monetary policy spillovers.</p>
+<p><a name="fnref18"></a>In our dynamic framework, the normalization
+strategy of the spatial weighting matix is central.<a href="#fn18"><sup>18</sup></a>
+It is necessary in every spatial technique to normalize the spatial
+weighting matrix (if not explicitly, implicitly made in the
+literature) and the choice of normalization can have major impacts on
+the estimates of the spatial correlation <em>ρ̂</em><em><sub>t</sub></em>.
+In particular, some inappropriate techniques can artificially create
+inter-temporal distortions of the spatial weighting matrix.
+Importantly, our identification strategy relies on a class of
+normalization: the unique-scaling-factor normalizations.</p>
+<p><a name="fnref19"></a>Two common practices exist in the current
+spatial econometric literature to determine an appropriate
+normalization. The first consists in taking a <em>row-normalized</em>
+spatial weighting matrix <em>W</em><em><sub>t</sub></em><em><sup>r</sup></em>
+such that $\sum_{j=1}^n w^r_{t,ij} = 1, ~ \forall ~ i \in \{1, \dots,
+n\} $. In other words, the sum of row connections will be equal to
+one at each period of time, for each country. The second approach,
+which is called the <em>spectral radius normalization</em>, is part
+of unique-scaling-factor normalization strategies which consist in
+dividing the unnormalized spatial weighting matrix <em>W</em><em><sub>t</sub></em><sup>*</sup>
+(defined by international trade flows) by a scale scalar, which
+corresponds to the larger eigenvalue (in absolute terms) of the
+matrix <em>W</em><em><sub>t</sub></em><sup>*</sup>. More
+specifically, the normalized spatial weighting matrix is defined by
+<em>W</em><em><sub>t</sub></em> = <em>W</em><em><sub>t</sub></em><sup>*</sup>/<em>s</em><em><sub>t</sub></em>
+where <em>s</em><em><sub>t</sub></em> = max{∣<em>ν</em><em><sub>t</sub></em><sub>1</sub> ∣ ,…, ∣ <em>ν</em><em><sub>tn</sub></em> ∣ },
+and <em>ν</em><em><sub>t</sub></em><sub>1</sub>, …, <em>ν</em><em><sub>tn</sub></em>
+denote the eigenvalues of <em>W</em><em><sub>t</sub></em><sup>*</sup>.<a href="#fn19"><sup>19</sup></a></p>
+<p><a name="fnref20"></a><a name="fnref21"></a><a name="fnref22"></a><a name="fnref23"></a>
+We adopt the spectral radius normalization rather than the
+row-normalization for three main reasons. The motivation for the
+row-normalization is that it ensures that ∑<em><sub>ij</sub></em><em>ŵ</em><em><sub>tij</sub></em><em><sup>r</sup></em> = <em>n</em>
+at every period. Moreover, as the spectral radius normalization, the
+row-normalization has the advantage that <em>W</em><em><sub>t</sub></em><em><sup>r</sup></em>
+is such that <em>I</em><em><sub>n</sub></em> − <em>ρ</em><em><sub>t</sub></em><em>W</em><em><sub>t</sub></em>
+is nonsingular for all values of <em>ρ</em><em><sub>t</sub></em> in
+the interval [−1;1]. Nevertheless, this normalization strategy
+suffers from two main drawbacks: (i) it creates distortions in the
+“structure&quot; (or shape) of the transmission channel matrix; and
+(ii) these distortions are likely to be different for every time
+period. Firstly, the row-normalized matrix relies on different
+normalizing factors for each row. Hence, there exists no
+corresponding re-scaling factor for the spatial dependence parameter.
+We do not have the important property that <em>W</em><em><sub>t</sub></em><em><sup>r</sup></em> ∝ <em>W</em><em><sub>t</sub></em><sup>*</sup>,
+contrary to the spectral radius normalization where <em>W</em><em><sub>t</sub></em> ∝ <em>W</em><em><sub>t</sub></em><sup>*</sup>.
+Consequently, we cannot based the estimation on the assumption that
+<em>W</em><em><sub>t</sub></em><em><sup>r</sup></em> represents the
+structure of the matrix <em>W</em><em><sub>t</sub></em><sup>*</sup>.
+Then the model would not correspond to the assumed .<a href="#fn20"><sup>20</sup></a>
+Unless theoretical issues suggest a row-normalized spatial weighting
+matrix, resulting on the definition of an alternative , which is not
+the case in this analysis, the approach will in general lead to a
+misspecified model and blur the estimation of <em>ρ</em><em><sub>t</sub></em>.<a href="#fn21"><sup>21</sup></a>
+Secondly, if this deformation effect generated by the
+row-normalization could be tractable for time-invariant spatial
+weighting matrices, it is no longer the case in a dynamic framework.
+As <em>ρ</em><em><sub>t</sub></em> is a unique scalar while <em>W</em><em><sub>t</sub></em><em><sup>r</sup></em>
+depends on <em>n</em> row-normalization factors <em>at each period of
+time</em>, the estimation of the spatial dependence parameter <em>ρ</em><em><sub>t</sub></em>
+would be distorted if the weight between different rows evolve over
+time and that the evolution is hidden by the row-normalization. In
+other words, the spatial dependence parameter <em>ρ</em><em><sub>t</sub></em>
+would not be able to properly capture the strength of the spatial
+interaction, as it will be affected by a time-varying normalization,
+which affects not only the scale but also the structure of the
+network.<a href="#fn22"><sup>22</sup></a> A third argument in favor
+of the spectral radius normalization is that it enables the novel
+identification strategy introduced in
+Subsection&nbsp;[subsubsec:idStrategy].<a href="#fn23"><sup>23</sup></a>
+Such strategy is designed to disentangle two effects captured by the
+estimate of spatial dependence parameter&nbsp;<em>ρ</em><em><sub>t</sub></em>.
+For these reasons, this normalization procedure is preferred.</p>
+<p><a name="fnref24"></a><a name="fnref25"></a>An additional issue in
+a dynamic framework is the emergence of a potential endogeneity bias
+induced by changes overtime of the spatial weighting matrix <em>W</em><em><sub>t</sub></em>.
+Two main causes could generate such biases: a potential feedback loop
+(<em>Δy</em><em><sub>t</sub></em> → <em>ΔW</em><em><sub>t</sub></em> → <em>Δy</em><em><sub>t</sub></em><sub> + 1</sub>)
+or potential reverse causality (<em>ΔW</em><em><sub>t</sub></em> → <em>Δy</em><em><sub>t</sub></em>).
+Such biases would arise if, for instance, the monetary policy rates
+affect trade connections contemporaneously. Fortunately, the
+consequences on our estimations of <em>ρ̂</em><em><sub>t</sub></em>
+must be limited. Even though we can notice differences when
+considering longer-run series of several decades, it is a stylised
+fact that trade relationships across countries display remarkable
+inertia across years (particularly when compared to financial flows
+or interest rates). More generally, the structure of the interaction
+network (represented by the trade-based spatial weighting matrix <em>W</em><em><sub>t</sub></em>)
+must change more slowly than the entries (i.e., the policy rates).
+Assuming that the spatial weighting matrix <em>W</em><em><sub>t</sub></em>
+evolves smoothly and gradually over a year should therefore be a
+reasonable assumption. This supports the exogeneity assumption
+required by spatial regressions.<a href="#fn24"><sup>24</sup></a>
+Indeed, if the dependence across policy rates is changing at a higher
+frequency than <em>W</em><em><sub>t</sub></em>, our estimation
+procedure should better identify the dependencies in central bank
+decisions stemming from the strength of the spillovers, <em>ρ</em><em><sub>t</sub></em>,
+than from the changes in the structure of economic integration, <em>W</em><em><sub>t</sub></em>.<a href="#fn25"><sup>25</sup></a></p>
+<h2 class="western"><a name="subsubsec:idStrategy"></a>Identification
+Strategy</h2>
+<p>Based on the spectral radius normalization, the normalized spatial
+weighting matrix <em>W</em><em><sub>t</sub></em> used in the
+estimation procedure of <em>ρ</em><em><sub>t</sub></em> in
+Equation&nbsp;[eq:DGPdynamic] is defined by <em>W</em><em><sub>t</sub></em> = <em>W</em><em><sub>t</sub></em><sup>*</sup>/<em>s</em><em><sub>t</sub></em>
+where <em>s</em><em><sub>t</sub></em> denotes the maximum of all
+eigenvalues (in absolute value) of the unnormalized spatial weighting
+matrix <em>W</em><em><sub>t</sub></em><sup>*</sup>. We hereafter call
+this amount <em>s</em><em><sub>t</sub></em> the <em>scale factor</em>
+as changes of this scalar closely follow the evolution of the scale
+of international trade flows. It can thus be used as a convenient and
+synthetic estimate of the global economic integration. Using the
+scale factor, we can rewrite Equation [eq:timevaryingSAR] as follows:
+<br/>
+<em>y</em><em><sub>t</sub></em> = <em>ρ</em><em><sub>t</sub></em><em>W</em><em><sub>t</sub></em><em>y</em><em><sub>t</sub></em> + <em>Z</em><em><sub>t</sub></em><sup>−1</sup><em>α</em><em><sub>t</sub></em><strong>1</strong><em><sub>n</sub></em> + <em>ε</em><em><sub>t</sub></em> = <em>θ</em><em><sub>t</sub></em><em>W</em><em><sub>t</sub></em><sup>*</sup><em>y</em><em><sub>t</sub></em> + <em>Z</em><em><sub>t</sub></em><sup>−1</sup><em>α</em><em><sub>t</sub></em><strong>1</strong><em><sub>n</sub></em> + <em>ε</em><em><sub>t</sub></em><br/>
+where
+<em>θ</em><em><sub>t</sub></em> is called the <em>sensitivity</em>,
+symbolizing the intensity of the spillovers divided by the scale
+factor; that is <em>θ</em><em><sub>t</sub></em> = <em>ρ</em><em><sub>t</sub></em>/<em>s</em><em><sub>t</sub></em>.
+The spatial dependence parameter <em>ρ</em><em><sub>t</sub></em> can
+be interpreted as a measure of the strength, or the intensity, of
+international monetary policy spillovers over time. By contrast, the
+sensitivity <em>θ</em><em><sub>t</sub></em> is a measure of the
+strength of the monetary interdependencies conditional to a specific
+level of economic integration. It represents how much a central bank
+adjusts its decision to its neighbors for constant flows of goods,
+services and capital; that is the sensitivity of monetary authorities
+in the implementation of their monetary policy to the stances of
+their peers. This decomposition is fruitful as it enables to
+distinguish international monetary policy spillovers that can arise
+from two main sources; a change in economic integration that alters
+the exposure to international factors and disturbance from other
+countries (the scale factor <em>s</em><em><sub>t</sub></em>), and a
+variation in the monetary policy strategy or reactivity to other
+central banks’ decisions for a given level of economic integration
+(the sensitivity&nbsp;<em>θ</em><em><sub>t</sub></em>).</p>
+<h2 class="western"><a name="subsec:lksr"></a>Estimation Procedure</h2>
+<p>To estimate the dynamics of <em>ρ</em><em><sub>t</sub></em>, <em>α</em><em><sub>t</sub></em>
+and <em>σ</em><em><sub>t</sub></em><sup>2</sup> in
+Equation&nbsp;[eq:timevaryingSAR], we propose a novel approach based
+on a semi-parametric local-kernel framework: the . The methodology,
+which has not been applied to spatial model yet, is an adaptation of
+the local-kernel regression framework that has a few good properties;
+it is robust, converges easily and provides good estimation
+performances – for example, when it is compared to the , discussed
+in Appendix&nbsp;[app:subsubsec:sdsr].</p>
+<p>Local-kernel regressions perform in a local manner; meaning that
+the value of an estimated coefficient at a location or time is only
+influenced by the information within a narrow neighborhood of that
+position. The main advantage of the methodology lies in its ability
+to reduce the probability of model overfitting . It has become very
+popular in economics and finance to improve forecasting performance,
+particularly in presence of structural changes in data . In addition,
+local-kernel regressions are particularly suitable to estimate
+time-varying parameters.</p>
+<p><a name="fnref26"></a><a name="fnref27"></a>Based on the
+principles of local-kernel regressions, we develop a semi-parametric
+time-varying local-kernel spatial regression; the . For every period
+<em>t</em>, we estimate a spatial dependence coefficient <em>ρ̂</em><em><sub>t</sub></em>,
+an intercept coefficient <em>α̂</em><em><sub>t</sub></em> and a
+variance coefficient <em>σ̂</em><em><sub>t</sub></em> using a
+specific kernel-weighted subsample. The global estimation process
+behind the is given by the following optimization procedure:<a href="#fn26"><sup>26</sup></a>
+<br/>
+$$\label{eq:LKSR} \{ \hat{\rho}_{t}, \hat{\alpha}_{t},
+\hat{\sigma}_{t} \} = \arg\max_{\rho, \alpha, \sigma} \sum_{\tau = t
+-h/2}^{t + h/2} l(\rho, \alpha, \sigma | y_{\tau}) K_h\left( t-\tau
+\right) ~~~~ \forall \, t \in \left\lbrace t-h/2\,;\,
+t+h/2\right\rbrace$$<br/>
+where <em>K</em><em><sub>h</sub></em>(⋅)=<em>K</em>(⋅/<em>h</em>)
+is the kernel function and is, as usually, chosen to be a smooth
+unimodal and symmetric function with a peak at 0. We impose an
+additional normalization condition such that ∑<em><sub>x</sub></em><em>K</em>(<em>x</em>)=1.
+The log-likelihood function <em>l</em> for the defined by
+Equation&nbsp;[eq:DGPdynamic], that is in the case of a
+Normal-distributed disturbance vector <em>ε</em><em><sub>t</sub></em>,
+is given by:<a href="#fn27"><sup>27</sup></a> <br/>
+$$\begin{gathered}
+\label{eq:loglikLKSR} ~~~~~~~~ l(\rho, \alpha, \sigma | y_t) \equiv
+\log p\left( y_t \mid \rho, \alpha, \sigma \right) \\ = \log \mid I_n
+- \rho W_\tau \mid - \dfrac{1}{2} \varepsilon_\tau^T \Sigma^{-1}
+\varepsilon_\tau - \frac{1}{2} \log \mid \Sigma \mid - \dfrac{n}{2}
+\log\left(2 \pi \right). ~~~~~~~~ $$</p>
+<p><a name="fnref28"></a>The estimation procedure is influenced by a
+few metaparameters; among them are the window length, or bandwidth, <em>h</em>
+and the shape of the kernel function <em>K</em>. As it depends less
+on the shape of the kernel than on the value of its bandwidth, we
+opted for a standard kernel shape, the Epanechnikov kernel, and
+developed an optimization procedure to select the most appropriate
+bandwidth. The optimal bandwidth is hence the result of a well-known
+trade-off between the bias and the variance. In empirical
+applications of this paper, the bandwidth used equals <em>h</em> = 5,
+which is determined by a cross-validation procedure.<a href="#fn28"><sup>28</sup></a></p>
+<p><a name="fnref29"></a><a name="fnref30"></a><a name="fnref31"></a><a name="fnref32"></a>
+Simulations were performed to confirm the robustness and
+appropriateness of the methodology. For the sake of conciseness, we
+only report estimations for our main scenarios in the core of the
+paper (e.g., using the same benchmark specification - same kernel
+function, same dataset, etc.). Yet it is worth mentioning that
+several simulation results reinforce our confidence on the approach.
+Regarding the estimation procedure (based on Monte Carlo experiments
+and real data), we tested different setups. Firstly, we tested the
+influence of the modelling of the intercept <em>α</em><em><sub>t</sub></em>
+and variance <em>ε</em><em><sub>t</sub></em>. Based on simulations
+and a theoretical analysis, we document that enabling the intercept
+and the variance to be time-varying is a crucial aspect because major
+biases may occur in the time-varying estimation procedure of <em>ρ</em><em><sub>t</sub></em>
+in the absence of these time-varying intercept and variance
+estimates.<a href="#fn29"><sup>29</sup></a> We can mention that the
+approach is able to efficiently capture the common intercept and the
+standard deviation of monetary policy interest rates over our
+different samples and simulated data. The cross-sectional variance,
+as well as the common factor of interest rates, have a major
+decreasing trend during the period matching the trends exhibited by
+conventional descriptive statistics. Secondly, our estimates suggest
+that changes in trade connections are very slow in comparison with
+the frequency of the changes of the observations <em>y</em><em><sub>it</sub></em>.<a href="#fn30"><sup>30</sup></a>
+This supports the exogeneity assumption and confirms that any
+potential endogeneity bias would be at most very small. Moreover, a
+common technique in spatial regression to avoid endogeneity bias
+caused by potential feedback loop or reverse causality is to use a
+lagged spatial weighting matrix . In this case, the spatial weighting
+matrix cannot cause any transformation of the observations for a
+clear time reason. We simulated our models based on some different
+lags (from one month to two years). In all cases, our results are
+very robust. Thirdly, we tested a few metaparameters. We used
+different kernel functions and simulations display very similar
+results. We assessed the impact of changing the bandwidth. As
+expected, small values of <em>h</em> lead to spiky and volatile
+estimates, while larger <em>h</em> values lead to oversmoothing.
+Overall, our core results are not affected by reasonable changes in
+the bandwidth. We checked if a restriction on the number of
+connections by countries could affect the results and found that the
+results are very robust to variations of this metaparameter.<a href="#fn31"><sup>31</sup></a>
+Fourthly, we compared the to the Generalized Autoregressive
+Score-Driven framework developed by and . Our estimates on simulated
+data and on real data confirm the fruitfulness of the approach and
+the robustness of the empirical results obtained by the method.<a href="#fn32"><sup>32</sup></a></p>
+<p>Overall, our estimation procedure relies on three key theoretical
+hypotheses. A composite monetary policy indicator that equals
+short-term nominal monetary policy rates during conventional periods
+and shadow rates when monetary policy rates are constrained by the
+zero lower bound is an accurate measure of central banks’ general
+monetary policy stances. A spatial weighting matrix built with
+bilateral international trade flow data and unique-scaling-factor
+normalizations representing adequately the structural connections
+between economies through which monetary policy spillovers operate.
+The time-varying spatial autoregressive process models adequately
+these spillovers between monetary policy stances. Assuming that these
+hypotheses hold, the procedure enables us to obtain relevant
+estimates of the spatial dependence parameter <em>ρ̂</em><em><sub>t</sub></em>
+of the time-varying spatial autoregressive model introduced by
+Equation&nbsp;[eq:DGPdynamic], that is the evolution of international
+monetary policy rate spillovers. Combining the dynamic aspect of
+bilateral trade flow data and the spectral radius normalization, we
+propose to disentangle the origin of these spillovers between the
+role of economic integration, the scale factor <em>s</em><em><sub>t</sub></em>,
+and the sensitivity to peers’ interventions <em>θ</em><em><sub>t</sub></em>.
+Based on the existing literature, our Monte Carlo experiments, as
+well as our diverse estimates on real data, the procedure seems
+promising in providing accurate estimates.</p>
+<h1><a name="sec:results"></a>Assessment of International Monetary
+Spillovers</h1>
+<p>This section details the core empirical results of this paper. We
+first introduce our main results on the estimates of the spatial
+dependence parameter <em>ρ̂</em><em><sub>t</sub></em>, the scale
+factor <em>ŝ</em><em><sub>t</sub></em> and the sensitivity <em>θ̂</em><em><sub>t</sub></em>.
+We secondly turn to a discussion of these results. We end up with two
+key robustness checks.</p>
+<h2 class="western"><a name="subsubsec:baselineSample"></a>Results</h2>
+<p><a name="fnref33"></a>The estimations by the procedure of the
+spatial dependence parameter, the scale factor and the sensitivity
+for the baseline sample are reported in
+Figure&nbsp;[fig:resultsDataset19]. The left panel displays the value
+of the estimated spatial dependence parameter <em>ρ̂</em><em><sub>t</sub></em>,
+which captures the intensity of international monetary policy
+spillovers over time. The top-right and down-right panels
+respectively present the estimates of the scale factor <em>ŝ</em><em><sub>t</sub></em>,
+indicating the level of economic integration, and of the sensitivity
+<em>θ̂</em><em><sub>t</sub></em>, which assess the central banks’
+reactivity or responsiveness to their peers’ monetary policy for
+the given level of integration. The black dotted lines are smoothed
+linear estimations highlighting longer-run trends for <em>ρ̂</em><em><sub>t</sub></em>
+and <em>θ̂</em><em><sub>t</sub></em> to help reading the figure.<a href="#fn33"><sup>33</sup></a></p>
+<p><img src="%5CFigPath/new/main2.png" name="Image1" alt="Spatial dependence parameter, scale factor and sensitivity – baseline dataset" align="bottom" width="75" height="38" border="0"/>
+
+</p>
+<p>Spatial dependence parameter, scale factor and sensitivity –
+baseline dataset</p>
+<p><a name="fnref34"></a>One of the most remarkable feature revealed
+is the considerable increase in the intensity of international
+monetary policy spillovers; the estimations for the spatial
+dependence parameter, <em>ρ̂</em><em><sub>t</sub></em>, evolves
+from around 0.1–0.3 in the early 1980s to around 0.7 in the 2010s.
+In line with the recent literature, the spillovers are sizable for
+the recent decades . In addition, we observe that they markedly
+increased in the 1980s, the early 1990s, and after the . Yet the also
+captures a salient subperiod for which we observe a decrease in the
+monetary-spillovers strengths; between the early 1990s and around the
+peak of the in 2008, the estimate <em>ρ̂</em><em><sub>t</sub></em>
+drops from around 0.6 to around 0.45. Overall, the fall is
+particularly noticeable around the . The period between the early
+1990s and early 2000s can be regarded as a period characterized by a
+fairly stable intensity of international monetary policy
+spillovers.<a href="#fn34"><sup>34</sup></a></p>
+<p>As aforementioned in Subsection&nbsp;[subsubsec:idStrategy], our
+identification strategy enables to disentangle monetary policy
+spillovers induced by the intensification of globalization (the scale
+factor&nbsp;<em>s</em><em><sub>t</sub></em>) from peers effects; that
+is the sensitiveness of monetary policy decisions in response to the
+policies of other central banks at a given integration level (the
+sensitivity&nbsp;<em>θ</em><em><sub>t</sub></em>).
+Figure&nbsp;[fig:resultsDataset19] shows that the global trend of the
+scale factor estimates for these last forty years is toward an
+increasing economic integration and a quasi-monotonically increase in
+<em>ŝ</em><em><sub>t</sub></em>. The scale factor has become more
+volatile in the last 20 years and the trade integration dropped few
+times; the scale factor reduced slightly after the dot-com bubble
+crisis, plunged substantially after and fell twice in recent years.
+Yet, these drops did not alter the overall increasing pattern,
+reflecting a general trend of globalization of economic exchanges.</p>
+<p>Regarding the sensitivity to foreign monetary policies, we observe
+three salient distinct periods. The estimate considerably rises
+during the 1980s. It is the addition of this surge in the sensitivity
+($\nicefrac{\partial \theta_t}{\partial t} &gt; 0$) with a steady
+rise in the economic integration ($\nicefrac{\partial s_t}{\partial
+t} &gt; 0$) that generated a boom in the intensity of international
+monetary policy spillovers ($\nicefrac{\partial \rho_t}{\partial t} &gt;
+0$). Between 1990 and the , this sensitivity of central banks
+decreased steadily to reach in the late 2000s a level comparable to
+its initial value in 1982. During this period, the increasing
+economic integration ($\nicefrac{\partial s_t}{\partial t} &gt; 0$)
+is compensated by the reducing sensitivity of central banks’
+monetary policies ($\nicefrac{\partial \theta_t}{\partial t} &lt;
+0$), such that the strength of international monetary policy
+spillovers is fairly stable or slightly decreasing
+($\nicefrac{\partial \rho_t}{\partial t} \leqslant 0$); meaning that
+the trend toward more economic integration through trade is not
+always associated with an increasing sensitivity to other central
+banks’ monetary policies, nor rising international monetary policy
+spillovers. Since the , the estimations are marked by the resurgence
+of a increasing trend in the spillovers and the sensitivity estimate
+stops falling and fluctuates around a flat trend. By 2008, a
+continuous, but more volatile, integration process
+($\nicefrac{\partial s_t}{\partial t} &gt; 0$) added to a sensitivity
+varying around a flat trend ($\nicefrac{\partial \theta_t}{\partial
+t} \gtrsim 0$) generates an upswing in international monetary
+spillovers ($\nicefrac{\partial \rho_t}{\partial t} &gt; 0$).</p>
+<h2 class="western"><a name="subsubsec:spilloversDiscussion"></a>Discussion</h2>
+<p>The existence of large international monetary policy spillovers
+during the recent decades suggests that one potentially important
+channel for the transmission of shocks worldwide is the endogenous
+reactions to the monetary policies of central banks in neighboring
+economies. These spillovers can represent significant threats to the
+achievement of domestic objectives of monetary policy authorities.
+Likewise, the estimates of the spatial dependence parameter <em>ρ̂</em><em><sub>t</sub></em>
+indicate that central banks’ interest rates have become more
+aligned with their peers. The results therefore suggest that
+countries have partially lost their monetary policy autonomy through
+rising trade interconnections, in line with the hypothesis that
+monetary spillovers can largely be ascribed to the economic
+integration . Furthermore, from a longer-term perspective, the return
+in the late 2000s of the sensitivity <em>θ̂</em><em><sub>t</sub></em>
+to its level of the early 1980s confirms the hypothesis that the
+fundamental driver of international monetary policy spillovers is the
+economic integration between countries. Accordingly, the spillovers
+exceed their long-term trend in the 1980s and early 1990s and
+subsequently return to their long-term trend between the mid-1990s
+and 2008 due to a transitory surge and decrease in the sensitivity (a
+∩-shape). On this basis, a few recent developments in monetary
+policy strategy (e.g., inflation-targeting) can be viewed as a set of
+reactions by central bankers to alleviate the impact of the economic
+integration on their ability to deal with domestic factors (see
+details below). Overall, in a context of global economic integration
+characterizing the period, a rise (respectively a decline) in
+international monetary policy spillovers is caused by an increase
+(resp. a decrease) in the sensitivity of central banks to their
+peers’ monetary policy and/or an accentuation (resp. a slowdown) of
+economic integration. A large literature has studied the causes of
+global and regional economic integration; trade and financial
+agreements decreasing the cost of crossing borders , technological
+innovations decreasing transport costs or easing long-distance
+organization of production such telecommunication innovations , the
+development of multinational enterprises , etc. Conversely, during
+the period 1982-2021, at a global scale, financial crises seem to be
+the most common drivers of short-term contractions in financial and
+trade flows.</p>
+<p><a name="fnref35"></a><a name="fnref36"></a><a name="fnref37"></a>On
+the basis of the estimations, international monetary policy
+spillovers decreased before the dot-com bubble crisis of the early
+2000s and increased afterwards. This pattern is reiterated a few
+years later; the spillovers decreased before 2008 and then notably
+increased after the . The two crises seem to have each produced a
+V-shaped evolution of international monetary policy spillovers.<a href="#fn35"><sup>35</sup></a>
+This suggests that during the period before the bursting of the
+bubbles countries had more diverging monetary policies relative to
+their trade partners while subsequently they were more likely to
+react further to their peers’ monetary policies. An illustration of
+this dynamic is the rise by the of its policy rate (the main
+refinancing rate) in July 2008 when the and the had already
+drastically decreased their monetary policy rates.<a href="#fn36"><sup>36</sup></a>
+After the Lehman bankruptcy in September 2008, the joined a
+coordinated rate reduction on 8 October 2008. Regarding this V-shape
+pattern, it is worth noting that the recent COVID-19 crisis does not
+seem to have created a disruptive change in international monetary
+policy spillovers. On the contrary, the spillovers exhibit a
+moderately smooth and stable pattern in early 2020. A possible
+explanation is that the COVID-19 crisis was not a financial crisis
+spreading financial distress through economic partners but more a
+abrupt and disruptive common shock that affected countries regardless
+of their economic links. Given that the spillovers stayed very high
+in early 2020, another possibility is that the COVID-19 crisis may
+not have increased the spillovers because they were already very high
+(this is supported by our alternative estimations in
+Subsection&nbsp;[subsec:robustness]).<a href="#fn37"><sup>37</sup></a></p>
+<p><a name="fnref38"></a><a name="fnref39"></a><a name="fnref40"></a>Before
+discussing the dynamic of the sensitivity in its historical context,
+we formulate here a few general conjectures on the plausible drivers
+of the responsiveness of central banks.<a href="#fn38"><sup>38</sup></a>
+We conjecture that the three main drivers that have markedly affected
+the global sensitivity <em>θ</em><em><sub>t</sub></em> are (i) the
+monetary policy strategies, (ii) the telecommunication systems, and
+(iii) the general development of the financial and economic
+globalization. Firstly, monetary policies are likely to be very
+influential to the sensitivity. Monetary agreements between central
+banks can increase their reactivity to the monetary policy of their
+peers. Changes in monetary policy strategy, such as reserve
+accumulation and inflation-targeting as well as central bank
+communication can also alter their responsiveness to external
+macroeconomic conditions. For example, some evidence suggest that an
+inflation-targeting strategy helped some countries to have a smaller
+inflation response to oil-price and exchange-rate shocks, and
+strengthen their monetary policy independence and autonomy .<a href="#fn39"><sup>39</sup></a>
+More generally, empirical research has lent support to the view that
+the more a foreign exchange rate regime is flexible, the greater the
+monetary independence and the more that monetary area is isolated
+from external monetary interventions or disturbances . The increase
+in central bank foreign reserves, called hereafter reserve
+accumulation, has been developed by a few central banks of emerging
+countries to be less sensitive to external factors, notably by
+self-isolating from currency crises and being more able to finance
+trade during sudden stop episodes .<a href="#fn40"><sup>40</sup></a>
+Moreover, reserve accumulation has also led to a decrease in interest
+rates of core economies and semiperiphery economies . Therefore it
+has decreased the overall debt pressure and has given more room for
+manoeuvre to countries and central banks around the world. These two
+factors imply that reserve accumulation is likely to have decreased
+the sensitivity factor. Secondly, technological innovations are
+probable influential drivers of the sensitivity. Technological
+changes, such as the internet and telecommunication systems have
+considerably increased the connections between financial markets
+worldwide. It has enhanced the contagion risk of economic shocks and
+then is likely to have risen the reactivity of central banks to their
+peers, that is the sensitivity. Internet and mobile
+telecommunications has also increased the speed at which information
+gets disseminated around the world. Some evidence suggest that these
+technologies have increased comovements between financial markets and
+more fluctuations and specific allocation attentions , both having
+led to more financial spillovers for no change in material economic
+flows. Thirdly, it is also reasonable that a few elements of the
+dynamic of the financial and trade globalization itself, summarized
+as economic integration and estimated by the scale factor, have
+played a key role in changes of the sensitivity. In its simplest
+formulation, this last point consists to say that the sensitivity can
+be viewed as function of the scale factor. Indeed, non-linear and
+threshold effects caused by the historical dynamic of the economic
+integration may have affected the behaviour of central banks, in a
+context where monetary policy interventions are embedded in the set
+of macroeconomic policies and political context.</p>
+<p><a name="fnref41"></a><a name="fnref42"></a>Why has the
+sensitivity evolved in this way? For the first period (the 1980s and
+early 1990s), three fundamental and intertwined factors can be
+regarded as major reasons for the surging sensitivity; the ending of
+strategies by semi-periphery countries, the financial openness of
+core countries and the development and spread of telecommunication
+innovations. Firstly, most countries that adopted policies in the
+post-WWII era had abandoned this strategy by the late 1980s, reducing
+government intervention, becoming participants in the and opening
+their financial sectors to international financial flows .<a href="#fn41"><sup>41</sup></a>
+This change towards export-oriented strategies contributed to a rise
+in the willingness of semi-periphery countries to attract
+international financial flows as economic development strategy.
+Therefore, this pushed countries to adopt monetary policies that
+accommodate international investors, potentially leading to more
+sensitivity to foreign shocks. Secondly, the development of the
+Euromarkets and the loosening of capital control policies by core
+countries created conditions to the development of large
+international private financial flows during the 1970s and 1980s. For
+a similar level of economic integration measured by trade
+connections, the amount of private financial flows capable to change
+their investment locations worldwide increased considerably during
+these decades. This has led to major changes in the international
+monetary system in the 1970s. As the process continued during the
+1980s, more and more pressure was put on central banks by private
+investors and we can conjecture that this was a reason for the surge
+in the sensitivity.<a href="#fn42"><sup>42</sup></a> Thirdly, the
+growth of global telecommunications networks has dramatically reduced
+the costs and difficulties of transferring funds abroad. As
+above-mentioned, the literature provides support for this
+interpretation. In that period, these three dynamics were sometimes
+reinforcing each other. As an illustration, the “Big Bang” in
+October 1986 was not only important as an opening up of the London
+Stock Exchange to foreign securities firms (second point), but also a
+set of huge investments in information technologies (third point) to
+modernize the City of London (followed by main financial markets and
+institutions).</p>
+<p><a name="fnref43"></a>The decrease in the sensitivity to peers in
+the second phase can be attributed to institutional changes and
+monetary policy strategies by central banks during the period;
+notably, the rising influence of inflation-targeting strategy, the
+increase in reserve accumulation to self-insurance against adverse
+foreign shocks, and the ascendant in central banks’ instrument
+independence.<a href="#fn43"><sup>43</sup></a> These changes in
+monetary policies alleviate the impact of the economic integration
+and the financial liberalization of the previous decades in terms of
+international monetary policy spillovers. Based on the results, they
+led to a temporary decrease in the monetary spillovers. Yet, in
+themselves, they were not sufficient to enable a complete monetary
+autonomy in a context of rising economic interdependencies; the
+spillovers stayed high and resumed rising under the pressure of the
+increasing economic integration. Interestingly, this interpretation
+enables to unify the view of those arguing that floating exchange
+rate regimes enable more domestic monetary autonomy , and that the
+Mundell’s trilemma outperforms a
+capital-control-vs-monetary-autonomy dilemma, with those defending
+the crucial role of reserve accumulation as factor that decrease the
+exposure to international shocks , with finally those regarding
+economic globalization has having led to a loss of monetary autonomy
+and morphed the trilemma into a dilemma . These changes in monetary
+policy strategies by central banks can then be regarded as a set of
+endogenous adjustments by central banks to the adverse rising
+sensitivity of the 1980s and to the continuous economic integration
+that caused a surge in international monetary policy spillovers.
+Lastly, the ending of the effects of these major changes
+characterizing this learning-by-doing and/or adjustment process by
+central banks can have led to a flat trend in the sensitivity during
+the 2010s. We can also conjecture that the last period has been
+marked by rising monetary cooperation after the that has led to a
+rising reactivity of central banks to their peers’ monetary
+condition, counterbalancing the continuous effect of the adjustment
+monetary policy strategies by central banks. This effect can be one
+of the reasons for the stabilization and slight rise in the
+sensitivity in the 2010s, relative to the declining trend of the
+1990s and early 2000s.</p>
+<h2 class="western"><a name="subsec:robustness"></a>Robustness
+Analysis</h2>
+<p><a name="fnref44"></a>This section briefly discusses two series of
+important robustness exercises; the assessment of a potential sample
+bias and the impact of the inclusion of China. These additional
+outcomes suggest that the results exhibited by
+Figure&nbsp;[fig:resultsDataset19] are robust.<a href="#fn44"><sup>44</sup></a></p>
+<p><a name="fnref45"></a>Results concerning the increasing
+sensitivity in response to international monetary policy spillovers
+are robust to sample specifications. To test the existence of a
+sample bias in our core results as well as to provide additional
+details on geographic characteristics, we define six additional
+samples, called Set&nbsp;2 to Set&nbsp;7 (Set&nbsp;1 being the
+baseline sample). These samples include additional countries and are
+the results of a trade-off between data availability and an attempt
+to aggregate different sets of countries based on geography
+proximity. Samples are such that countries in Set&nbsp;<em>N</em> are
+included in Set&nbsp;<em>N</em> − 1 and then that the time span
+of Set&nbsp;<em>N</em> is shorter than Set&nbsp;<em>N</em> − 1.
+What matters the most is that: (i) Set&nbsp;3 is an extension of
+Set&nbsp;2 including six Asian countries; (ii) Set&nbsp;4 includes
+seven countries from the Eastern bloc (therefore it follows the
+collapse of the ); (iii) Set&nbsp;5 incorporates a few Latin American
+and countries; and Set&nbsp;7 includes 75 and starts in 2001.<a href="#fn45"><sup>45</sup></a></p>
+<p><img src="%5CFigPath/new/superposition-SETI-VII-nOpt5_2.png" name="Image2" alt="Spatial dependence parameter and sensitivity for different sets of countries" align="bottom" width="75" height="38" border="0"/>
+
+</p>
+<p>Spatial dependence parameter and sensitivity for different sets of
+countries</p>
+<p>Figure&nbsp;[fig:resultsDataset33] displays the estimation results
+over these seven samples, which are in line with previous
+interpretations and tend to confirm that the spillovers are sizable
+and substantially increased over the last four decades. Overall, the
+increasing and decreasing trends of the estimates happen during the
+same periods in all samples, with the exception of only a few shocks.
+The sensitivity factor decreased during the 1990s and early 2000s,
+reaching a low peak around 2007-8. The sensitivity rose in the
+aftermath of the and has subsequently become stable, varying around a
+flat trend. In general, these shorter-sample-based results suggest
+that the baseline scenario results are robust and that monetary areas
+have partially lost their monetary policy autonomy through their
+economic integration.</p>
+<p><a name="fnref46"></a>Six distinctions between these simulations
+and the baseline results are worth discussing:<a href="#fn46"><sup>46</sup></a></p>
+<ol>
+	<li/>
+<p>The baseline results display a fall in the intensity of
+	international monetary spillovers in the end of 1994 and beginning
+	of 1995. When the sample is expanded to include more countries
+	(Set&nbsp;2 and&nbsp;3), we observe that this drop is not as large.
+	One likely explanation could be that the Mexican and Lebanese
+	interest rates peaked to very high levels at that time (and to a
+	least extent, in Algeria and Ghana). The inclusion of other
+	countries in the sample “dilute” this effect and the drop
+	becomes less severe.</p>
+	<li/>
+<p>The inclusion of countries from the Eastern bloc in Set&nbsp;4
+	leads to a large decrease in the measure of the intensity of
+	monetary spillovers intensity in 1994 and 1995. This is due to the
+	fact that during the “transition to capitalism” these countries
+	experienced large financial disruptions and their interest rates
+	were extremely high. This implies that their interest rates were
+	less affected by their connections with their neighbors and more by
+	their geopolitical and economic transformations. This particularly
+	concerns Uzbekistan, Ukraine, Kazakhstan, Belarus and Russia.</p>
+	<li/>
+<p>Large fluctuations appear in the early 2000s when we
+	include Latin American and countries. These are due to very large
+	interest rates in Argentina and Turkey during the period that act as
+	outliers in our data for the period.</p>
+	<li/>
+<p><a name="fnref47"></a>The fall in the intensity of
+	international monetary policy spillovers between 2003 and 2008 is
+	lower when the sample become larger. This may suggest that the
+	impacts of the growing subprime bubble in the were particularly
+	large on core economies’ monetary policies that are included in
+	Set&nbsp;1. This change is particularly marked with the inclusion of
+	Asian countries in the sample. We can conjecture that these
+	countries followed more closely the monetary policies after the
+	Southeast Asian crises and that the monetary spillovers of the were
+	large.<a href="#fn47"><sup>47</sup></a></p>
+	<li/>
+<p>Figure&nbsp;[fig:resultsDataset33] exhibits a drop in
+	international monetary policy spillovers in around 2018 when Set&nbsp;5,
+	6 and&nbsp;7 are included. As for point&nbsp;3, this is likely
+	caused by the large interest rates in Latin American and countries.
+	Indeed, Argentina, Yemen, Egypt, Ethiopia and Turkey all rose their
+	interest rates around 2018 leading to this change in the estimate.
+	We can note that this difference between tge estimates of <em>ρ̂</em><em><sub>t</sub></em>
+	for Set&nbsp;5, 6 and&nbsp;7 declines in 2020 as many of those
+	countries decrease their monetary policy rates in reaction to the
+	beginning of the COVID-19 crisis.</p>
+	<li/>
+<p>Overall, the intensity of international monetary policy
+	spillovers is sightly higher when the sample is larger, indicating
+	that these spillovers are sizeable and that the baseline estimates
+	do not seem to overestimate <em>ρ̂</em><em><sub>t</sub></em>.</p>
+</ol>
+<p>&nbsp;</p>
+<p><a name="fnref48"></a><a name="fnref49"></a><a name="fnref50"></a>A
+major point of interest is the inclusion of China in the sample.
+China is a major trade player that may alter the evolution of our
+results. Indeed, the share of China in international trade
+significantly increased in the last twenty years, accounting for
+nearly&nbsp;15% these days. However, a few elements urge caution.
+Firstly, China is absent from most samples of papers working on
+monetary policy rules.<a href="#fn48"><sup>48</sup></a> The main
+explanations lie in the quality and time spans of data on Chinese
+interest rates and, beyond that, the fact that the behavior of China
+is very specific. Secondly, Chinese monetary policy may not be
+compared to other countries’ monetary policies. Chinese monetary
+policy rate decisions are not solely reflected in official rates. We
+suggest in this paper a methodology to unveil general patterns
+regarding the mutual influence of monetary policy across countries.
+Estimating a spatial model assumes that all countries are driven by
+the same model. This assumption is however doubtful for China.<a href="#fn49"><sup>49</sup></a>
+Thirdly, the currency inconvertibility makes their monetary policies
+very singular, but may also blur the links between finance and trade
+spheres. After the 1960s, a wide majority of industrialized countries
+progressively removed their capital controls and adopted floating
+exchange rate regimes.<a href="#fn50"><sup>50</sup></a> However,
+China still implements stringent control measures to maintain the
+renminbi non-convertible. China is certainly a trade giant but its
+impact on international finance is much more moderate. A direct
+inclusion of China could therefore overestimate the weight of this
+country in the sample. Fourthly, we did not find relevant data for
+China before the early 1990s. Thus, including China in the sample
+would lead to the loss of around 10&nbsp;years of data in the
+baseline results.</p>
+<p><img src="%5CFigPath/new/robustnessChinaSET4&VInOpt5.png" name="Image3" alt="Estimates with China and Hong Kong interest rates" align="bottom" width="75" height="38" border="0"/>
+
+</p>
+<p>Estimates with China and Hong Kong interest rates</p>
+<p><a name="fnref51"></a><a name="fnref52"></a>For all these reasons,
+China is not included in our baseline scenario. Yet given the
+importance of the country, we have re-assessed our results by
+estimating our model on an extended samples including China or
+Hong-Kong interest rates.<a href="#fn51"><sup>51</sup></a> As
+reported in Figure&nbsp;[fig:resultsChina_interestRateChina], we
+observe that the main features of Figure&nbsp;[fig:resultsDataset19]
+still hold.<a href="#fn52"><sup>52</sup></a></p>
+<p>Regarding the data used, we have two additional sets of evidence
+on the robustness of the strategy. Firstly, we tested the use of
+alternative measures of monetary policy rates. For example, we tried
+different shadow rate measures and the outcome was similar to the
+core results. We also tried alternative representations of the
+Eurozone (e.g., a GDP-weighted average of interest rates of France,
+Germany, Italy and Spain) without finding any significant difference
+in the results. Secondly, we assessed the impact of the modelling
+choices of the transmission channel matrix <em>W</em><em><sub>t</sub></em>.
+We tested the use of an alternative dataset on international trade.
+Similar results were found on the overlapped periods with an older
+dataset covering a shorter sample. Likewise, we used different
+matrices based on the Comtrade dataset (e.g., only export flows) and
+found similar patterns. We also considered different spatial
+weighting matrices based on data on gross bilateral bank financial
+positions, obtained from the locational banking dataset from the and
+on bilateral flows provided by . Based on a likelihood comparison,
+our results indicate that trade connections better fit the data than
+the flows provided by the Kubelec and Sá dataset (see
+Appendix&nbsp;[app:alternativeMatrices]). Moreover, the pattern of
+international monetary policy spillovers captured is similar to the
+pattern with trade connections when we compare on the overlapping
+data. The trade-based matrix also performed better than a few
+geographic-based matrices (e.g., distances between capitals).</p>
+<h1><a name="subsec:unipolarVsMultipolar"></a>Unipolar vs Multipolar
+Spillovers</h1>
+<p>Now, we further explore the international spillovers in monetary
+policy by documenting the unipolar versus multipolar spillovers
+debate. This section then introduces a statistical test based on the
+estimation procedure (see Subsection&nbsp;[subsec:lksr]) and on the
+construction of the spatial weighting matrix <em>W</em><em><sub>t</sub></em>
+to assess the multipolar hypothesis. Overall, several assessments
+confirm that monetary spillovers are the result of global
+interdependencies and are better represented by a multipolar
+approach. After, we exhibit some evidence suggesting that the
+influence of monetary policy on international monetary policy
+spillovers was particularly important during the decade 2000-10 but
+has declined afterwards. Lastly, we discuss some robustness analyses.</p>
+<h2 class="western"><a name="subsubsec:identificationTwoMatrices"></a>
+Unipolar vs. Multipolar Debate and Identification</h2>
+<p><a name="fnref53"></a><a name="fnref54"></a>So far two dominant
+empirical approaches have been used to study international monetary
+spillovers. On the one side, many significant empirical researches on
+monetary spillovers based their methodology on an <em>unipolar
+approach</em>; meaning that each country’s monetary policy is
+influenced by the monetary policy of another country.<a href="#fn53"><sup>53</sup></a>
+In this framework, each country is usually influenced by a base
+country defined “<em>as the country that a home country’s
+monetary policy is most closely linked with</em>” . In most cases,
+base countries are the or the Eurozone.<a href="#fn54"><sup>54</sup></a>
+An extreme position consists to take only one country as the only
+source of international monetary spillovers. In this scenario,
+researchers commonly consider the as the global and unique source of
+international monetary spillovers . We call this modeling the
+<em>US-centered unipolar approach</em>. On the other side, recent
+studies have highlighted the importance of the <em>multipolar
+hypothesis</em>, which asserts that monetary spillovers are the
+result of global interdependencies and are better represented by a
+multipolar approach . This <em>mutlipolar approach</em>, also called
+network or spatial approach, models international monetary policy
+spillovers as resulting from a complex network of economic
+connections (e.g., international trade); meaning that a country’s
+monetary policy is affected by a combination of multiple monetary
+policies from different countries (e.g., trade partners). This method
+is schematically represented and distinguished from the two main
+alternative unipolar approaches (US-centered and base-country
+approaches) in Figure&nbsp;[fig:schematicUnipolarMultipolar].</p>
+<p>(core) ; (euro) [above right=3em of core] EMU; (MEX) [left=3em of
+core] MEX; (JPN) [above left=3em of core] JPN; (CAN) [below left=3em
+of core] CAN; (BRA) [below=3em of core] BRA; (USA) [above=3em of
+core] USA; (CHE) [below right=3em of core] CHE; (GBR) [right=3em of
+core] ALG; (USA) edge (euro); (USA) edge (GBR); (USA) edge (JPN);
+(USA) edge (CAN); (USA) edge (BRA); (USA) edge (CHE); (USA) edge
+(MEX); (core2) [right=13em of core] ; (euro2) [above right=3.5em of
+core2] EMU; (MEX2) [left=3.5em of core2] MEX; (JPN2) [above
+left=3.5em of core2] JPN; (BRA2) [below left=3.5em of core2] BRA;
+(CAN2) [below=3.5em of core2] CAN; (USA2) [above=3.5em of core2] USA;
+(CHE2) [below right=3.5em of core2] CHE; (GBR2) [right=3.5em of
+core2] ALG; (GBR2) edge (euro2); (USA2) edge (JPN2); (USA2) edge
+(CAN2); (USA2) edge (BRA2); (euro2) edge (CHE2); (USA2) edge (MEX2);
+(core3) [right=13em of core2] ; (euro3) [above right=3.5em of core3]
+EMU; (MEX3) [left=3.5em of core3] MEX; (JPN3) [above left=3.5em of
+core3] JPN; (BRA3) [below left=3.5em of core3] BRA; (CAN3)
+[below=3.5em of core3] CAN; (USA3) [above=3.5em of core3] USA; (CHE3)
+[below right=3.5em of core3] CHE; (GBR3) [right=3.5em of core3] ALG;
+(USA3) edge (euro3); (GBR3) edge (euro3); (USA3) edge (GBR3); (GBR3)
+edge (CAN3); (euro3) edge (CHE3); (GBR3) edge (CHE3); (USA3) edge
+(JPN3); (CHE3) edge (JPN3); (euro3) edge (JPN3); (USA3) edge (CAN3);
+(JPN3) edge (CAN3); (USA3) edge (BRA3); (euro3) edge (BRA3); (MEX3)
+edge (BRA3); (USA3) edge (CHE3); (USA3) edge (MEX3); (JPN3) edge
+(MEX3); (CAN3) edge (MEX3); (GBR3) edge (BRA3);</p>
+<p>To evaluate the mulipolar hypothesis, we consider the defined by
+Equation&nbsp;[eq:DGPdynamic] with a spatial weighting matrix <em>W</em><em><sub>t</sub></em><em><sup>γ</sup></em>
+substituting <em>W</em><em><sub>t</sub></em>. <em>W</em><em><sub>t</sub></em><em><sup>γ</sup></em>
+is defined as the linear combination of two matrices, <em>W</em><em><sub>t</sub></em><sup>1</sup>
+and <em>W</em><em><sub>t</sub></em><sup>2</sup>. The relative weight
+is represented by an estimate <em>γ</em> such that
+<em>W</em><em><sub>t</sub></em><em><sup>γ</sup></em> = <em>γW</em><em><sub>t</sub></em><sup>1</sup> + (1 − <em>γ</em>)<em>W</em><em><sub>t</sub></em><sup>2</sup>
+with <em>γ</em> ∈ {0, 1}. The sum of the elements of <em>W</em><em><sub>t</sub></em><sup>1</sup>
+equals the sum of the elements of <em>W</em><em><sub>t</sub></em><sup>2</sup>
+such that the spatial dependence parameter <em>ρ</em><em><sub>t</sub></em>
+still captures the intensity of the monetary spillovers over time. To
+determine the optimal parameter <em>γ</em>, we perform a
+log-likelihood comparison of models defined by
+Equation&nbsp;[eq:timevaryingSAR] with different spatial weighting
+matrices <em>W</em><em><sub>t</sub></em><em><sup>γ</sup></em>.
+Accordingly, the estimate <em>γ̂</em> is obtained from the
+maximization of the following log-likelihood function:
+<br/>
+$$\begin{aligned} \hat{\gamma} = \arg\max_{\gamma} L(\gamma)
+~~~~~ \text{where} ~~~~~ L(\gamma) &amp;= \sum^T_{t=1} \log \left[
+p(y_t \mid W^\gamma_t ; \rho_t, \beta_t, \alpha_t, \sigma_t) \right]
+\label{eq:loglikGamma} \\ W^\gamma_t &amp;= \gamma W^1_t + (1-\gamma)
+W^2_t\end{aligned}$$<br/>
+where the function <em>p</em> is such that
+<em>p</em>(<em>y</em><em><sub>t</sub></em> ∣ <em>W</em><em><sub>t</sub></em><em><sup>γ</sup></em>; <em>ρ</em><em><sub>t</sub></em>, <em>β</em><em><sub>t</sub></em>, <em>α</em><em><sub>t</sub></em>, <em>σ</em><em><sub>t</sub></em>)=<em>p</em>(<em>y</em><em><sub>t</sub></em> ∣ <em>ρ</em><em><sub>t</sub></em>, <em>β</em><em><sub>t</sub></em>, <em>α</em><em><sub>t</sub></em>, <em>σ</em><em><sub>t</sub></em>)
+and can be directly derived from Equation&nbsp;[eq:loglikLKSR]. We
+therefore have a statistical test enabling to compare two spatial
+weighting matrices and providing an estimate of the relative weight
+between those matrices that better fit the data.</p>
+<p>Based on this method, we can test the multipolar hypothesis. <em>W</em><em><sub>t</sub></em><sup>1</sup>
+and <em>W</em><em><sub>t</sub></em><sup>2</sup> represent two
+different spatial weighting matrices modelling different transmission
+channels of monetary policy spillovers. With no loss of generality,
+the unipolar approach can be viewed as a particular case of a more
+general spatial weighting matrix where the matrix considered is such
+that each of its rows contains at most only one strictly positive
+value (other values are zeros). We can therefore redefine the
+unipolar approach in our spatial framework by building an appropriate
+“unipolar-based” spatial weighting matrix <em>W</em><em><sub>t</sub></em><sup>1</sup>.
+We can then estimate the relative weight <em>γ</em> between <em>W</em><em><sub>t</sub></em><sup>1</sup>
+and the above-introduced trade-based spatial weighting matrix, <em>W</em><em><sub>t</sub></em><sup>2</sup>,
+and test if data are better represented by unipolar or multipolar
+monetary spillovers. If the estimate weight of the unipolar-based
+matrix is high (<em>γ</em> close to 1), it confirms the hypothesis
+that the spillovers tend to be unipolar as <em>W</em><em><sub>t</sub></em><em><sup>γ</sup></em> ≈ <em>W</em><em><sub>t</sub></em><sup>1</sup>.
+Conversely, if the relative weight of the unipolar-based matrix is
+low (<em>γ</em> close to 0), the multipolar hypothesis is more
+representative of the data. In other words, the lower <em>γ</em> is
+estimated the greater our confidence is on the multipolar hypothesis.</p>
+<h2 class="western"><a name="subsubsec:singularityeUS"></a>The
+Multipolar hypothesis and influence of the US</h2>
+<p><a name="fnref55"></a>We denote by <em>W</em><em><sub>t</sub></em><sup>multi</sup>
+the time-varying international trade spatial weighting matrix defined
+and used previously to build a indicator of international monetary
+spillovers (see Subsections&nbsp;[subsec:matrix]). This matrix
+represents a situation of multipolar transmission channels. On the
+unipolar side, <em>W</em><em><sub>t</sub></em><em><sup>US</sup></em>
+represents a spatial weighting matrix, in which the influences the
+rest of world, while no other countries affect the American monetary
+policy.<a href="#fn55"><sup>55</sup></a> The spatial weighting matrix
+<em>W</em><em><sub>t</sub></em><em><sup>γ</sup></em> is then defined
+as a linear combination of these two matrices, such that if <em>γ</em>
+takes a value close to 0 (resp. 1), the multipolar (resp. US-centered
+unipolar) approach seems to be a better representation of monetary
+policy spillovers’ transmission channels; that is
+<em>W</em><em><sub>t</sub></em><em><sup>γ</sup></em> = <em>γW</em><em><sub>t</sub></em><em><sup>US</sup></em> + (1 − <em>γ</em>)<em>W</em><em><sub>t</sub></em><sup>multi</sup>.</p>
+<p><img src="%5CFigPath/new/USvsMultiAll-MatrixUSA_2-by001_2.png" name="Image4" alt="US-centered vs multipolar approaches; confirmation of the multipolar hypothesis." align="bottom" width="75" height="38" border="0"/>
+
+</p>
+<p>US-centered vs multipolar approaches; confirmation of the
+multipolar hypothesis.</p>
+<p>1 Goodness of fit comparison via log-likelihood values <em>L</em>(<em>γ</em>)
+for the different samples and boxplot of <em>γ̂</em> for the
+different samples; 7 samples; from 1982 to 2021;
+<em>W</em><em><sub>t</sub></em><em><sup>γ</sup></em> = <em>γW</em><em><sub>t</sub></em><em><sup>US</sup></em> + (1 − <em>γ</em>)<em>W</em><em><sub>t</sub></em><sup>multi</sup>;
+increment for the gamma grid of 0.01.</p>
+<p>Figure&nbsp;[fig:loglikUSvsMultiAll] reports the values taken by
+the log-likelihood <em>L</em>(<em>γ</em>), defined by
+Equation&nbsp;[eq:loglikGamma], viewed as a function of <em>γ</em>
+for the different samples (see Subsection&nbsp;[subsec:robustness]).
+The log-likelihood curves are concave and monotonically decreasing
+once <em>γ</em> is higher than values around 0.1. It is then
+reasonable to consider that <em>γ</em> ≈ 0.1. More
+specifically, we observe that <em>γ̂</em> ∈ [0.06 ; 0.13],
+depending on the sample considered. In each case we have that
+<em>L</em>(<em>γ</em> = 0)&gt;<em>L</em>(<em>γ</em> = 1).
+These results support the multipolar hypothesis and then the
+implementation of spatial techniques to measure international
+monetary policy spillovers.</p>
+<p><a name="fnref56"></a><a name="fnref57"></a><a name="fnref58"></a>In
+addition to test the multipolar hypothesis, we want to examine
+whether the influence of the varies over time. To assess it, we
+decompose the period from 1982 to 2021 into seven sub-periods of
+around 5 years and 7 months each and reproduce the same estimation
+procedure for those subperiods.<a href="#fn56"><sup>56</sup></a> This
+decomposition in subperiods enables us to assess the evolution of the
+monetary singularity over key historical events. The first and third
+subperiods cover many financial crises in emerging economies (e.g.,
+the debt crisis, including Mexico in 1982, the tequila crisis in
+1994, the Asian crisis in 1997-8, the Russian crisis in 1998). The
+dot-com bubble is included in the fourth subperiod. The fifth
+subperiod spans from the development of the housing bubble to the
+direct aftermath of the 2007-2009 . The end of the last subperiod
+covers the beginning of the COVID-19 crisis. The estimates of <em>γ</em><em><sub>t</sub></em>
+and <em>ρ</em><em><sub>t</sub></em> for each samples and subperiods
+are reported respectively in Figure&nbsp;[fig:USvsMultiSubperiods].(a)
+and (b).<a href="#fn57"><sup>57</sup></a> We observe that the
+estimates <em>ρ̂</em><em><sub>t</sub></em> are very close to the
+above displayed in Figure&nbsp;[fig:resultsDataset33], that is for
+<em>γ</em> = 0. This confirms that these estimates are robust
+and properly capture the intensity of international monetary
+spillovers.<a href="#fn58"><sup>58</sup></a></p>
+<p>Estimates of the relative weight of monetary policy, also called
+the singularity of the , <em>γ̂</em>, varies over time; taking
+values between 0 and 0.4. During the three first periods <em>γ̂</em>
+is very small and close to 0. It rose importantly around the turn of
+the millenium and even more with the . It seems that the was more
+prevalent in the 2000s than in the 1990s. The low level of <em>γ̂</em>
+in the 1980s and 1990s can be ascribed to financial crises in
+emerging economies that lead them to adopt monetary policies closer
+to few of their emerging trade partners and more distinct from the
+relative to the next decade (for example, during the South East Asian
+financial crisis in 1997-8). Likewise, the rise in importance of the
+economy during the subperiods from 1998 and 2004 can be due to the
+relative financial stability worldwide. The development of the
+dot-com and housing bubble in the and the importance of the as
+liquidity provider in the aftermath of the may also have been factors
+increasing the significance of the monetary policy between 1998 and
+2010. The two most recent subperiods indicate a decrease in the
+values of <em>γ̂</em>. This suggests that the singularity of the in
+term of monetary policy influence on their neighborhood has
+diminished overtime after the .</p>
+<p><img src="%5CFigPath/new/USvsMultiRhoAndMu_6.png" name="Image5" alt="Rise and decline in the singularity and influence on monetary spillovers." align="bottom" width="75" height="38" border="0"/>
+
+</p>
+<p>Rise and decline in the singularity and influence on monetary
+spillovers.</p>
+<p>1 Estimates of the singularity, <em>γ</em><em><sub>t</sub></em>,
+and influence, <em>μ</em><em><sub>t</sub></em>, on international
+monetary spillovers on the top-left and bottom-left panels
+respectively. The top-right panel displays the spatial dependence
+parameter <em>ρ</em><em><sub>t</sub></em>. The bottom-right panel
+exhibit the estimates of the share of international monetary policy
+spillovers due to the , <em>μ</em><em><sub>t</sub></em>/<em>ρ</em><em><sub>t</sub></em>.
+Details on estimation: from 1982 to 2021;
+<em>W</em><em><sub>t</sub></em><em><sup>γ</sup></em> = <em>γW</em><em><sub>t</sub></em><sup>US</sup> + (1 − <em>γ</em>)<em>W</em><em><sub>t</sub></em><sup>multi</sup>;
+seven samples; seven subperiods; increment values for <em>γ</em> of
+0.01.</p>
+<p><a name="fnref59"></a><a name="fnref60"></a><a name="fnref61"></a>Importantly,
+a small (resp. smaller) value of <em>γ</em> does not necessarily
+indicate a low level (resp. a loss) of <em>absolute</em> influence of
+the monetary policy. Rather, it means a low level (resp. a loss) of
+global influence of the <em>relative</em> to other countries (and
+mainly those having important trade connections), relative to their
+trade influence. In other terms, <em>γ</em> is an indicator of the
+monetary singularity, in a sense that a high <em>γ</em> signals a
+higher influence of the monetary policy on others than its influence
+measured by international trade, and not of the global influence of
+the . To better understand this distinction, we define an indicator,
+noted <em>μ</em><em><sub>t</sub></em>, that assesses the direct
+global absolute influence of a change in monetary policy interest
+rates, <em>Δy</em><em><sub>t</sub></em><em><sup>US</sup></em>, on
+other interest rates, ∑<sub>∀</sub><em><sub>j</sub></em><sub> ≠ </sub><em><sub>jUS</sub></em><em>Δy</em><em><sub>t</sub></em><em><sup>j</sup></em>,
+by the following expression:<a href="#fn59"><sup>59</sup></a>
+<br/>
+$$\label{eq:muDef} \mu_t~=~\rho_t \dfrac{\left( \gamma_t
+\sum_{\forall i,j} w^{US}_{t; i,j} + (1-\gamma_t) \sum_{i = 1,
+j=j_{US}}^{n} w^{\text{multi}}_{t; i,j} \right)}{\sum_{\forall i,j}
+w^{\text{multi}}_{t; i,j}}.$$<br/>
+Based on this equation, the ratio
+<em>μ</em><em><sub>t</sub></em>/<em>ρ</em><em><sub>t</sub></em>
+represents the share of the international monetary spillovers due to
+the monetary policy.<a href="#fn60"><sup>60</sup></a> Consistently,
+the intensity of international monetary spillovers, <em>ρ</em><em><sub>t</sub></em>,
+acts as an upper-bound level for the intensity of international
+monetary spillovers caused by the , <em>μ</em><em><sub>t</sub></em>;
+<em>μ</em><em><sub>t</sub></em> ≤ <em>ρ</em><em><sub>t</sub></em>.
+Accordingly, the influence of the can increase because either or both
+of the intensity of monetary spillovers rise, $\frac{\partial
+\rho_t}{\partial t} &gt; 0 $, and/or the share of those spillovers
+due to the rise, $\frac{\partial (\mu_t/\rho_t)}{\partial t} &gt; 0
+$.<a href="#fn61"><sup>61</sup></a></p>
+<p>Estimates <em>μ̂</em><em><sub>t</sub></em> and ratios <em>μ̂</em><em><sub>t</sub></em>/<em>ρ̂</em><em><sub>t</sub></em>
+are exhibited in Figure&nbsp;[fig:USvsMultiSubperiods], respectively
+in Charts&nbsp;(c) and&nbsp;(d). We see that while <em>γ̂</em><em><sub>t</sub></em>
+is very close and quite stable during the period 1980-2000, the
+influence of the monetary policy on other countries steadily and
+strongly increased over that period. This is due to a stable share of
+the spillovers ascribed to the , the ratio <em>μ</em><em><sub>t</sub></em>/<em>ρ</em><em><sub>t</sub></em>,
+of around 25&nbsp;% along that two decades, and a massive rise in the
+overall intensity of international monetary spillovers, with an
+increase from 0.1 to around 0.6 of <em>ρ̂</em><em><sub>t</sub></em>.
+Later, the singularity of the , measured by <em>γ̂</em><em><sub>t</sub></em>
+was very high and the share of spillovers due to the peaked to 50&nbsp;%
+around 2008. This suggests that the monetary influence of the , <em>μ̂</em><em><sub>t</sub></em>,
+rose despite a small decline in international monetary spillovers,
+<em>ρ̂</em><em><sub>t</sub></em>, over that period between
+1995/2000 and 2008. After 2010, we observe a opposite trend with a
+rise in international monetary spillovers, <em>ρ̂</em><em><sub>t</sub></em>,
+but a decrease in the influence of the monetary policy, <em>μ̂</em><em><sub>t</sub></em>.
+Empirical results for this last period indicate that this has been
+caused by a decline in the singularity of and the share of spillovers
+caused by the , respectively approximated by <em>γ̂</em><em><sub>t</sub></em>
+and&nbsp;<em>μ̂</em><em><sub>t</sub></em>/<em>ρ̂</em><em><sub>t</sub></em>.</p>
+<h2 class="western"><a name="robustness-analysis"></a>Robustness
+Analysis</h2>
+<p><a name="fnref62"></a><a name="fnref63"></a>In order to provide
+some additional evidence confirming the multipolar hypothesis and the
+increasing multipolarity of international monetary spillovers after
+2008, we tested three additional alternative matrices <em>W</em><em><sub>t</sub></em><sup>1</sup>
+against <em>W</em><em><sub>t</sub></em><sup>2</sup> = <em>W</em><em><sub>t</sub></em><sup>multi</sup>
+as developed in Subsection&nbsp;[subsubsec:identificationTwoMatrices].
+These three scenarios hinged on the dominance of few major monetary
+actors (notably, the and the ). The first is the base-country model
+discussed in the introduction of the section and schematized in
+Figure&nbsp;[fig:schematicUnipolarMultipolar]. A second scenario
+consists on modeling the , the , the and the as the four main
+monetary policy institutions that influence other monetary policies.
+The third last scenario is to suppose that core countries influence
+others; semi-periphery and periphery countries.<a href="#fn62"><sup>62</sup></a>
+The main features hold in these different configurations confirming
+our results, in particularly the multipolar hypothesis. Moreover, it
+indicates that not only the but also other major western monetary
+institutions had had a rising influence on foreign monetary policies
+between 1995-2010 while their influence has decreased after the .<a href="#fn63"><sup>63</sup></a></p>
+<p><a name="fnref64"></a><a name="fnref65"></a>Three additional sets
+of robustness checks were performed to corroborate the results, and
+in particular the multipolar hypothesis. Firstly, as for the main
+results on international monetary spillovers estimates of
+Subsection&nbsp;[subsubsec:baselineSample], we use seven samples
+composed of different sets of countries covering different periods.
+Both Figures&nbsp;[fig:loglikUSvsMultiAll]
+and&nbsp;[fig:USvsMultiSubperiods] exhibited results for these
+samples. Similarly, all other assessments were tested with these
+seven samples. In all tested specifications, results are robust and
+close to each other. Secondly, we estimated <em>γ</em><em><sub>t</sub></em>
+based on additional sets of subperiodization than the seven
+subperiods introduced in Subsection&nbsp;[subsubsec:singularityeUS].
+On the one hand, longer subperiods enable to assess <em>γ</em><em><sub>t</sub></em>
+with less variations between the estimates (for example, between
+different samples) but provide less detailed temporal information. On
+the other hand, shorter subperiods improve the temporal accuracy but
+imply larger fluctuations of the estimates <em>γ̂</em> and more
+sensitivity to changes in the samples. The seven samples used as
+benchmark is a trade-off between these two directions. In our
+different simulations, trends exhibited by
+Figures&nbsp;[fig:loglikUSvsMultiAll] and&nbsp;[fig:USvsMultiSubperiods]
+are robust to changes in the subperiodization. Thirdly, an
+alternative measure of “unipolarity&quot; is the metaparamter <em>k</em>
+which indicate the number of nearest neighbors that are allowed to
+influence each country.<a href="#fn64"><sup>64</sup></a> Indeed, on
+the one hand, <em>k</em> = 1 implies that each country is
+impacted by the interest rate of only one other country. This is a
+specific case of unipolar approach. On the other hand, <em>k</em> = <em>n</em>
+or <em>k</em> ≫ 1 indicates a high level of multipolarity.
+Based on a log-likelihood maximization, the results suggest that the
+optimal value of <em>k</em> is 15 and that the log-likelihood drop
+quickly when <em>k</em> is below 13. This confirms the multipolar
+hypothesis.<a href="#fn65"><sup>65</sup></a></p>
+<h1><a name="sec:summary"></a>Summary of Empirical Results</h1>
+<table cellpadding="2" cellspacing="2">
+	<thead>
+		<tr>
+			<th style="border: none; padding: 0in">
+				<p align="left">Effects</p>
+			</th>
+			<th style="border: none; padding: 0in">
+				<p align="center">Symbols</p>
+			</th>
+			<th style="border: none; padding: 0in">
+				<p align="center">around 1980–1995/2000</p>
+			</th>
+			<th style="border: none; padding: 0in">
+				<p align="center">around 1995/2000–2010</p>
+			</th>
+			<th style="border: none; padding: 0in">
+				<p align="center">&nbsp;&nbsp;&nbsp; around 2010–2021 &nbsp;&nbsp;&nbsp;</p>
+			</th>
+		</tr>
+	</thead>
+	<tbody>
+		<tr>
+			<td style="border: none; padding: 0in"></td>
+			<td style="border: none; padding: 0in">
+				<p align="center"><em>ρ</em><em><sub>t</sub></em></p>
+			</td>
+			<td style="border: none; padding: 0in">
+				<p align="center">from 0.1 to 0.6</p>
+			</td>
+			<td style="border: none; padding: 0in">
+				<p align="center">around 0.6</p>
+			</td>
+			<td style="border: none; padding: 0in">
+				<p align="center">around 0.7</p>
+			</td>
+		</tr>
+		<tr>
+			<td style="border: none; padding: 0in"></td>
+			<td style="border: none; padding: 0in">
+				<p align="center">$\frac{\partial \rho_t}{\partial t}$</p>
+			</td>
+			<td style="border: none; padding: 0in">
+				<p align="center">+++</p>
+			</td>
+			<td style="border: none; padding: 0in">
+				<p align="center">0&nbsp;/&nbsp;–</p>
+			</td>
+			<td style="border: none; padding: 0in">
+				<p align="center">++</p>
+			</td>
+		</tr>
+		<tr>
+			<td style="border: none; padding: 0in"></td>
+			<td style="border: none; padding: 0in">
+				<p align="center"><em>s</em><em><sub>t</sub></em></p>
+			</td>
+			<td style="border: none; padding: 0in">
+				<p align="center">large integration</p>
+			</td>
+			<td style="border: none; padding: 0in">
+				<p align="center">large integration</p>
+			</td>
+			<td style="border: none; padding: 0in">
+				<p align="center">integration, + volatile</p>
+			</td>
+		</tr>
+		<tr>
+			<td style="border: none; padding: 0in"></td>
+			<td style="border: none; padding: 0in">
+				<p align="center">$\frac{\partial s_t}{\partial t}$</p>
+			</td>
+			<td style="border: none; padding: 0in">
+				<p align="center">++</p>
+			</td>
+			<td style="border: none; padding: 0in">
+				<p align="center">++</p>
+			</td>
+			<td style="border: none; padding: 0in">
+				<p align="center">+</p>
+			</td>
+		</tr>
+		<tr>
+			<td style="border: none; padding: 0in"></td>
+			<td style="border: none; padding: 0in">
+				<p align="center"><em>θ</em><em><sub>t</sub></em></p>
+			</td>
+			<td style="border: none; padding: 0in">
+				<p align="center">∩-shape</p>
+			</td>
+			<td style="border: none; padding: 0in">
+				<p align="center">declining</p>
+			</td>
+			<td style="border: none; padding: 0in">
+				<p align="center">stable/small rise</p>
+			</td>
+		</tr>
+		<tr>
+			<td style="border: none; padding: 0in"></td>
+			<td style="border: none; padding: 0in">
+				<p align="center">$\frac{\partial\theta_t}{\partial t}$</p>
+			</td>
+			<td style="border: none; padding: 0in">
+				<p align="center">+++ ⇒ – –</p>
+			</td>
+			<td style="border: none; padding: 0in">
+				<p align="center">– –</p>
+			</td>
+			<td style="border: none; padding: 0in">
+				<p align="center">0&nbsp;/&nbsp;+</p>
+			</td>
+		</tr>
+		<tr>
+			<td style="border: none; padding: 0in"></td>
+			<td style="border: none; padding: 0in">
+				<p align="center"><em>γ</em><em><sub>t</sub></em></p>
+			</td>
+			<td style="border: none; padding: 0in">
+				<p align="center">very low, close to 0</p>
+			</td>
+			<td style="border: none; padding: 0in">
+				<p align="center">medium, around 0.2-0.3</p>
+			</td>
+			<td style="border: none; padding: 0in">
+				<p align="center">low, around 0.1</p>
+			</td>
+		</tr>
+		<tr>
+			<td style="border: none; padding: 0in"></td>
+			<td style="border: none; padding: 0in">
+				<p align="center">$\frac{\partial\gamma_t}{\partial t}$</p>
+			</td>
+			<td style="border: none; padding: 0in">
+				<p align="center">0&nbsp;/&nbsp;+</p>
+			</td>
+			<td style="border: none; padding: 0in">
+				<p align="center">++</p>
+			</td>
+			<td style="border: none; padding: 0in">
+				<p align="center">– –</p>
+			</td>
+		</tr>
+		<tr>
+			<td style="border: none; padding: 0in"></td>
+			<td style="border: none; padding: 0in">
+				<p align="center"><em>μ</em><em><sub>t</sub></em></p>
+			</td>
+			<td style="border: none; padding: 0in">
+				<p align="center">low, from 0.05 to 0.15</p>
+			</td>
+			<td style="border: none; padding: 0in">
+				<p align="center">large, around 0.25</p>
+			</td>
+			<td style="border: none; padding: 0in">
+				<p align="center">medium, around 0.15-0.2</p>
+			</td>
+		</tr>
+		<tr>
+			<td style="border: none; padding: 0in"></td>
+			<td style="border: none; padding: 0in">
+				<p align="center">$\frac{\partial\mu_t}{\partial t}$</p>
+			</td>
+			<td style="border: none; padding: 0in">
+				<p align="center">++</p>
+			</td>
+			<td style="border: none; padding: 0in">
+				<p align="center">++</p>
+			</td>
+			<td style="border: none; padding: 0in">
+				<p align="center">– –</p>
+			</td>
+		</tr>
+		<tr>
+			<td style="border: none; padding: 0in">
+				<p align="left">share of spillovers due to the US</p>
+			</td>
+			<td style="border: none; padding: 0in">
+				<p align="center"><em>μ</em><em><sub>t</sub></em>/<em>ρ</em><em><sub>t</sub></em></p>
+			</td>
+			<td style="border: none; padding: 0in">
+				<p align="center">around 25/30&nbsp;%</p>
+			</td>
+			<td style="border: none; padding: 0in">
+				<p align="center">around 40/50&nbsp;%</p>
+			</td>
+			<td style="border: none; padding: 0in">
+				<p align="center">around 20/30&nbsp;%</p>
+			</td>
+		</tr>
+		<tr>
+			<td style="border: none; padding: 0in"></td>
+			<td style="border: none; padding: 0in">
+				<p align="center">low to medium spillovers</p>
+			</td>
+			<td style="border: none; padding: 0in">
+				<p align="center">large and stable spillovers</p>
+			</td>
+			<td style="border: none; padding: 0in">
+				<p align="center">large and rising spillovers</p>
+			</td>
+			<td style="border: none; padding: 0in"></td>
+		</tr>
+		<tr>
+			<td style="border: none; padding: 0in"></td>
+			<td style="border: none; padding: 0in">
+				<p align="center">large rise in spillovers</p>
+			</td>
+			<td style="border: none; padding: 0in">
+				<p align="center">decline in sensitivity</p>
+			</td>
+			<td style="border: none; padding: 0in">
+				<p align="center">slow rise in sensitivity</p>
+			</td>
+			<td style="border: none; padding: 0in"></td>
+		</tr>
+		<tr>
+			<td style="border: none; padding: 0in"></td>
+			<td style="border: none; padding: 0in">
+				<p align="center">rise then decline in sensitivity</p>
+			</td>
+			<td style="border: none; padding: 0in">
+				<p align="center">very large and rising &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</p>
+			</td>
+			<td style="border: none; padding: 0in">
+				<p align="center">declining importance &nbsp;&nbsp;&nbsp;&nbsp;</p>
+			</td>
+			<td style="border: none; padding: 0in"></td>
+		</tr>
+		<tr>
+			<td style="border: none; padding: 0in"></td>
+			<td style="border: none; padding: 0in">
+				<p align="center">large importance of the</p>
+			</td>
+			<td style="border: none; padding: 0in">
+				<p align="center">&nbsp;&nbsp;&nbsp;&nbsp; importance of the</p>
+			</td>
+			<td style="border: none; padding: 0in">
+				<p align="center">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+				of the</p>
+			</td>
+			<td style="border: none; padding: 0in"></td>
+		</tr>
+	</tbody>
+</table>
+<p>A summary of our main empirical results is reported in
+Table&nbsp;[tab:summaryEmpiricalResults]. We see that changes in
+international monetary spillovers and US monetary influence can be
+approximately outlined by different trends during three main periods.</p>
+<p>The first period includes transformations in the 1980s and early
+1990s. At the beginning of the 1980s, international monetary
+spillovers seem to have been weak (<em>ρ̂</em><em><sub>t</sub></em><sub> = 1982</sub> ≈ 0.1),
+yet the decade is marked by large economic integration (<em>ŝ</em><em><sub>t</sub></em>
+doubled). Moreover, between 1982 and around 1987, this period of
+economic globalization is characterized by a large rise in
+sensitivity of central banks to foreign monetary policies (<em>θ̂</em><em><sub>t</sub></em>
+was multiplied by four). While the globalization process continued,
+and even accelerated in the 1990s, the monetary policy sensitivity to
+peers had started to decline around the end of the 1980s. The
+combination of these factors led to a massive rise in international
+monetary policy spillovers in the 1980s. By the beginning of the
+1990s, the declining sensitivity was compensated by rising economic
+integration, such that monetary spillovers peaked in 1992-1993 (at
+that time, <em>ρ̂</em> reached a local maximum value of around
+0.6). During the whole period, the influence of the was quite stable
+and large. The accounted for around a quarter of all monetary
+spillovers.</p>
+<p><a name="fnref66"></a>The second period spans from the mid-1990s
+to around 2010, namely from the disruptive financial crises in
+emerging countries in the 1990s to the aftermath of the . This period
+is characterized by two main trends: the continuous decline in
+sensitivity of central banks’ policies to their peers (<em>θ̂</em><em><sub>t</sub></em>
+dropped by a factor four between the late 1980s and the mid-2000s)
+and the enhancement of the monetary policy influence of the . The
+first result could be ascribed to different changes in monetary
+policies around the world (rising importance of more flexible parity
+regimes and inflation-targeting monetary policies in the 1990s as
+well as other transformations such as the beginning of accumulation
+of reserve by few emerging economies after having experienced
+financial crises). These changes can be regarded as a general
+learning-by-doing process that central banks went through during the
+period. The overall impact was that the decline in sensitivity
+overtook the economic integration process. It resulted in a fall in
+international monetary spillovers, up to the . The second result, the
+growth of influence is primarily due to transformation in
+transmission channels;<a href="#fn66"><sup>66</sup></a> The monetary
+singularity of the , estimated by <em>γ̂</em><em><sub>t</sub></em>,
+rose from almost zero to around 0.3 while its influence, assessed by
+<em>μ</em><em><sub>t</sub></em>, increased from 0.15 to 0.3. This
+led to a rise in US monetary influence during a period of declining
+spillovers and stable share in international trade. Given the
+subsequent drop after the and the centrality of the , we can
+conjecture that this trend was due to the large financial flows
+triggered by the boom and the bursting of the subprime bubble in the
+.</p>
+<p><a name="fnref67"></a>Our results indicate that the last decade
+represents the last period of changes in international monetary
+policy interdependencies and is characterized by spillovers of very
+high intensity (<em>ρ̂</em><em><sub>t</sub></em> ≈ 0.7) and a
+fall in the influence of interest rates (<em>μ̂</em><em><sub>t</sub></em>
+dropped from around 0.25 to 0.15). The return to growth of monetary
+spillovers is primarily caused by the halt in the decline in the
+sensitivity to peers of central banks (<em>θ̂</em><em><sub>t</sub></em>
+rose in the aftermath of the and has maintained its value since).
+Following the same reasoning that before, this may due to the fact
+that the economic integration has continued (despite some disruptions
+and more volatility since the ) while central banks had already
+integrated major institutional transformations required to alleviate
+the domestic impacts of globalization during the previous periods. We
+can also conjecture that the change in the trend of the sensitivity
+is due to the rising coordination of monetary policies by major
+monetary policy institutions. The decrease of the influence over time
+is very large but should not mask the continuous global importance of
+the (our estimates imply that around 20 to 30&nbsp;% of international
+spillovers are due to the US).<a href="#fn67"><sup>67</sup></a></p>
+<h1><a name="sec:conclusion"></a>Conclusion</h1>
+<p>We propose a new model for estimating time-varying spatial
+dependence coefficient <em>ρ</em><em><sub>t</sub></em> in panel
+datasets based on spatial regressions and semi-paramatric local
+kernel models: the procedure. The spatial weighting matrix <em>W</em><em><sub>t</sub></em>
+used to model transmission channel is time-varying and based on
+international trade flows. Based on approach, this paper documents
+the existence of sizeable international monetary policy spillovers
+across monetary areas that rose considerably over the last four
+decades. The magnitude of these spillovers suggests that they can
+represent significant threats to the achievement of domestic
+objectives of monetary policy authorities. The results therefore
+suggest that countries have partially lost their monetary policy
+autonomy through economic integration.</p>
+<p>We show that it is possible to disentangle international monetary
+policy spillovers induced by the intensification of globalization
+(the scale factor,&nbsp;<em>s</em><em><sub>t</sub></em>) from peers
+effects, i.e. sensitivity of monetary policy decisions in response to
+other central banks’ policies at a given integration level (the
+sensitivity factor,&nbsp;<em>θ</em><em><sub>t</sub></em>). The
+sensitivity to foreign monetary policies massively rose during the
+1980s. Between 1990 and the , this sensitivity slightly decreased to
+reach a flat trend close to its initial value of the early 1980s. In
+addition, we find that international monetary policy spillovers are
+better modeled by multipolar interconnections than by a dependence to
+the monetary policy. Overall, the results support the existence of a
+multipolar, rather than unipolar, system of central bank decisions.
+Yet we also show that interest rate was a major source of monetary
+spillovers during the 2000s. Since the onward, however, the influence
+of the has declined.</p>
+<p><br/>
+<br/>
+
+</p>
+<ol>
+	<li/>
+<p><a name="fn1"></a>CEREC - Center for Research in Economics
+	- UCLouvain - Saint-Louis - Bruxelles (Brussels, Belgium) &amp;
+	Fonds de la Recherche Scientifique (FNRS, Belgium). Correspondence
+	should be addressed to <a href="mailto:benjaminpeeters@protonmail.com">benjaminpeeters@protonmail.com</a>.<a href="#fnref1">↩</a></p>
+	<li/>
+<p><a name="fn2"></a>CEREC - Center for Research in Economics
+	- UCLouvain - Saint-Louis - Bruxelles (Brussels, Belgium).<a href="#fnref2">↩</a></p>
+	<li/>
+<p><a name="fn3"></a>CeReFiM - Center for Research in Finance
+	and Management - Université de Namur (Namur, Belgium).<a href="#fnref3">↩</a></p>
+	<li/>
+<p><a name="fn4"></a>In their study on monetary spillovers,
+	(Crespo Cuaresma et al. 2019) stress that they leave open the
+	question of the forces driving the spillovers (i.e. economic
+	integration, policy sensitiveness).<a href="#fnref4">↩</a></p>
+	<li/>
+<p><a name="fn5"></a>See for a more in-depth discussion on the
+	importance of the multipolar approach and the comparison between
+	these categories.<a href="#fnref5">↩</a></p>
+	<li/>
+<p><a name="fn6"></a>Details on the construction of the
+	dataset, every country and each sample are reported in
+	Appendix&nbsp;[app:countriesSet]. The online appendix is available
+	at <a href="www.benjaminpeeters.com/research/a/appendix-pgg">www.benjaminpeeters.com/research/a/appendix-pgg</a>.
+	The dataset is also available online at
+	<a href="www.benjaminpeeters.com/research/d/data-pgg">www.benjaminpeeters.com/research/d/data-pgg</a>.
+	A R package containing the codes for the estimation procedures
+	discussed in this section are also available online at
+	<a href="www.benjaminpeeters.com/research/c/code-pgg">www.benjaminpeeters.com/research/c/code-pgg</a>
+	or on Github at <a href="github.com/benjaminpeeters/TVSR">github.com/benjaminpeeters/TVSR</a>.<a href="#fnref6">↩</a></p>
+	<li/>
+<p><a name="fn7"></a>The monetary areas included in this
+	sample are: Algeria, Australia, Bangladesh, Belize, Canada, Denmark,
+	Ecuador, Eurozone, Gambia, Ghana, Guyana, India, Iran, Jamaica,
+	Japan, Jordan, Lebanon, Malaysia, Mauritania, Mexico, Nepal, New
+	Zealand, Norway, Sierra Leone, South Africa, Sweden, Switzerland,
+	the and the . Except for the Eurozone, all monetary areas are
+	countries.<a href="#fnref7">↩</a></p>
+	<li/>
+<p><a name="fn8"></a>See Subsection&nbsp;[subsec:robustness]
+	for additional information about these other samples.<a href="#fnref8">↩</a></p>
+	<li/>
+<p><a name="fn9"></a>One of the main reference to discuss of
+	European monetary construction is . See also that considers Germany
+	as a relevant proxy for Eurozone countries before January 1999.<a href="#fnref9">↩</a></p>
+	<li/>
+<p><a name="fn10"></a>Details about the definition and the
+	computation of shadow policy rates can be found in and . The
+	benchmark shadow rates used in this paper are those defined by Leo
+	Krippner and LJK Limited (<a href="https://www.ljkmfa.com/">https://www.ljkmfa.com/</a>)
+	for the , the Eurozone, Japan, the , Switzerland, Canada, Australia
+	and New Zealand). Alternative shadow rates were tested and the
+	results are similar than those exhibited in this paper.<a href="#fnref10">↩</a></p>
+	<li/>
+<p><a name="fn11"></a>In order to highlight that <em>ρ</em><em><sub>t</sub></em>
+	captures spatial dependence around the intercept, we can rewrite
+	Equation&nbsp;[eq:SAR] as follows <em>y</em><em><sub>t</sub></em><sup>*</sup> = <em>ρWy</em><em><sub>t</sub></em><sup>*</sup> + <em>ε</em><em><sub>t</sub></em>,
+	where <em>y</em><em><sub>t</sub></em><sup>*</sup> = <em>y</em><em><sub>t</sub></em> − <em>α</em><strong>1</strong><em><sub>n</sub></em>.<a href="#fnref11">↩</a></p>
+	<li/>
+<p><a name="fn12"></a>This is necessary for the shocks on <em>ε</em><em><sub>t</sub></em>
+	to die out over spatial contagions; meaning that <em>I</em><em><sub>n</sub></em> − <em>ρW</em>
+	is non-singular (see below details on the normalization of <em>W</em><em><sub>t</sub></em>
+	and Equation&nbsp;[eq:decompositionEq1] for more intuition).<a href="#fnref12">↩</a></p>
+	<li/>
+<p><a name="fn13"></a>We delay further details on the spatial
+	weighting matrix to Section&nbsp;[subsec:dynamicIdentificationIssues]
+	to introduce these elements in a time-varying framework.<a href="#fnref13">↩</a></p>
+	<li/>
+<p><a name="fn14"></a>This is shown by the following
+	decomposition of Equation&nbsp;[eq:SAR]:
+	<br/>
+$$\label{eq:decompositionEq1} y_t = \rho W y_t + Z^{-1}\alpha
+	\mathbf{1}_n + \varepsilon_t = \lim_{j \rightarrow \infty}
+	\sum_{i=1}^{j} \left[\rho W\right]^i \left(Z^{-1} \alpha
+	\mathbf{1}_n + \varepsilon_t \right) = \lim_{j \rightarrow \infty}
+	\sum_{i=1}^{j} \left[\rho W\right]^i \varepsilon_t + \alpha k(\rho
+	W), $$<br/>
+with $k(\rho W) = \lim_{j \rightarrow \infty}
+	\sum_{i=1}^{j} \left[\rho W\right]^i Z^{-1} \mathbf{1}_n$.<a href="#fnref14">↩</a></p>
+	<li/>
+<p><a name="fn15"></a>The interested reader may find useful to
+	consult and for two detailed discussions of the parameters’
+	estimation. Besides, provide a survey on the panel-data spatial-lag
+	models and estimation techniques.<a href="#fnref15">↩</a></p>
+	<li/>
+<p><a name="fn16"></a>Using this dataset to build the spatial
+	weighting matrix, the main limitation in term of data availability
+	comes from the interest rates.<a href="#fnref16">↩</a></p>
+	<li/>
+<p><a name="fn17"></a>For example, data obtained from the
+	locational banking dataset from the (an important alternative
+	option) depend on the willingness of financial institutions to
+	provide these data and the agreements of the institutions with the .
+	Moreover, this dataset contains a large number missing observation
+	for the countries and periods analyzed.<a href="#fnref17">↩</a></p>
+	<li/>
+<p><a name="fn18"></a>See Appendix&nbsp;[app:shapeW] for a
+	more general introduction to the problem of defining a spatial
+	weighting matrix.<a href="#fnref18">↩</a></p>
+	<li/>
+<p><a name="fn19"></a>Other unique-scaling-factor
+	normalizations exist. For example, it is possible to normalize by
+	the sum of all elements composing <em>W</em><em><sub>t</sub></em><sup>*</sup>.
+	To have the property that the total spillovers (=<em>ρ</em><em><sub>t</sub></em>∑<em><sub>ij</sub></em><em>w</em><em><sub>tij</sub></em>)
+	are proportional to <em>ρ</em><em><sub>t</sub></em>, an relevant
+	assumption is that ∑<em><sub>ij</sub></em><em>w</em><em><sub>tij</sub></em> = <em>c</em>,
+	where <em>c</em> is a constant. An intuitive normalization is hence
+	<em>W</em><em><sub>t</sub></em> = <em>W</em><em><sub>t</sub></em><sup>*</sup>/<em>s</em><em><sub>t</sub></em><em><sup>Σ</sup></em>
+	where <em>s</em><em><sub>t</sub></em><em><sup>Σ</sup></em> = ∑<em><sub>ij</sub></em><em>w</em><em><sub>tij</sub></em><sup>*</sup>/<em>n</em>
+	such that ∑<em><sub>ij</sub></em><em>ŵ</em><em><sub>tij</sub></em> = <em>n</em>
+	(as in the case of the row-normalization). This normalization is
+	very close to the spectral radius normalization and have the
+	advantage to enable a direct economic interpretation. However, this
+	procedure is not mentioned in the spatial econometric literature.
+	The reason is that no statistical property exist which ensure that
+	<em>I</em><em><sub>n</sub></em> − <em>ρW</em> will be
+	non-singular and hence that the model will be stable with
+	<em>ρ</em> ∈ [−1;1]. prove that it is the case of the
+	spectral radius normalization. Yet both normalizations induce very
+	close estimations of <em>ρ</em><em><sub>t</sub></em> in our case
+	(results are available upon request). Based on these empirical
+	results, the spectral radius normalization enables to interpret <em>ρ</em><em><sub>t</sub></em>
+	as proportional to the total spillovers (=<em>ρ</em><em><sub>t</sub></em>∑<em><sub>ij</sub></em><em>w</em><em><sub>tij</sub></em>),
+	which is an argument in favor of this normalization strategy.<a href="#fnref19">↩</a></p>
+	<li/>
+<p><a name="fn20"></a><em>W̄</em><em><sub>t</sub></em> is
+	assumed to have a “structure&quot; close to <em>W</em><em><sub>t</sub></em><sup>*</sup>;
+	see Appendix&nbsp;[app:shapeW] for more details.<a href="#fnref20">↩</a></p>
+	<li/>
+<p><a name="fn21"></a>For more insight regarding the
+	normalization discussion, please refer to .<a href="#fnref21">↩</a></p>
+	<li/>
+<p><a name="fn22"></a>To illustrate the point, consider a
+	simple example. Assume that global trade flows are identical between
+	the period <em>t</em> and <em>t</em> + 1, except that Japanese’s
+	trade with India significantly increases (<em>w</em><em><sub>t</sub></em><sub>, </sub><em><sub>IJ</sub></em> &lt; <em>w</em><em><sub>t</sub></em><sub>, </sub><em><sub>IJ</sub></em>)).
+	In the case of a unique-scaling-factor normalization, this simply
+	leads to an increasing of the influence between these countries and
+	a relative decreasing of all others. The relative influence between
+	Canada and Mexico (<em>w</em><em><sub>t</sub></em><sub>, </sub><em><sub>CM</sub></em>)
+	and between Canada and Japan (<em>w</em><em><sub>t</sub></em><sub>, </sub><em><sub>CJ</sub></em>)
+	is the same in period <em>t</em> and <em>t</em> + 1. That means
+	that $\nicefrac{w_{t,CM}}{w_{t,CJ}} =
+	\nicefrac{w_{t+1,CM}}{w_{t+1,CJ}} =
+	\nicefrac{w^*_{t,CM}}{w^*_{t,CJ}} =
+	\nicefrac{w^*_{t+1,CM}}{w^*_{t+1,CJ}}$ and
+	$\nicefrac{w_{t,CJ}}{w_{t,IJ}} = \nicefrac{w^*_{t,CJ}}{w^*_{t,IJ}} &lt;
+	\nicefrac{w_{t+1,CJ}}{w_{t+1,IJ}} =
+	\nicefrac{w^*_{t+1,CJ}}{w^*_{t+1,IJ}}$. In the case of a
+	row-normalization, implications are less straightforward. This
+	change also implies an increasing of the relative influence of the
+	connection between Japan and India. Yet, as the normalization is
+	row-based, this change is associated with a relative decline of the
+	influence of Japan and India with their trade partners <em>but</em>
+	not between these partners themselves. In other words, the relative
+	influence between Canada and Mexico and between Canada and Japan are
+	different in period <em>t</em> and <em>t</em> + 1, even if the
+	underlying trade relations are identical. That means
+	$\nicefrac{w^r_{t,CM}}{w^r_{t,CJ}} &gt;
+	\nicefrac{w^r_{t+1,CM}}{w^r_{t+1,CJ}}$, as <em>w</em><em><sub>t</sub></em><sub>, </sub><em><sub>CJ</sub></em><em><sup>r</sup></em> &gt; <em>w</em><em><sub>t</sub></em><sub> + 1, </sub><em><sub>CJ</sub></em><em><sup>r</sup></em>
+	(same row) and <em>w</em><em><sub>t</sub></em><sub>, </sub><em><sub>CM</sub></em><em><sup>r</sup></em> = <em>w</em><em><sub>t</sub></em><sub> + 1, </sub><em><sub>CM</sub></em><em><sup>r</sup></em>
+	(different row). Because this phenomenon can happen at every period,
+	a row-based normalization can lead to inter-temporal distortions in
+	a dynamic framework.<a href="#fnref22">↩</a></p>
+	<li/>
+<p><a name="fn23"></a>More generally, this argument holds for
+	other unique-scaling-factor normalizations.<a href="#fnref23">↩</a></p>
+	<li/>
+<p><a name="fn24"></a>At least, it means that any potential
+	endogeneity bias would be very small and not affect the estimate of
+	spatial dependence parameter <em>ρ</em><em><sub>t</sub></em>.<a href="#fnref24">↩</a></p>
+	<li/>
+<p><a name="fn25"></a>Interested readers could usefully refers
+	to for additional discussions on how different paces mitigates the
+	endogeneity risk of the spatial weighting matrix.<a href="#fnref25">↩</a></p>
+	<li/>
+<p><a name="fn26"></a>Additional details on the introduction
+	of the approach are provided in Appendix&nbsp;[app:subsubsec:lksr].<a href="#fnref26">↩</a></p>
+	<li/>
+<p><a name="fn27"></a>The maximization procedure formalized by
+	Equations&nbsp;[eq:LKSR] and&nbsp;[eq:loglikLKSR] implies to resolve
+	<em>t</em> − <em>h</em> non-linear optimization problems which
+	can lead to heavy computing costs and/or convergence issues. To
+	solve this difficulty, the 3-dimension optimization problem is
+	morphed into a 1-dimension optimization problem which is much easier
+	to computationally solve. The developments are reported in
+	Appendix&nbsp;[app:subsec:algoLksr].<a href="#fnref27">↩</a></p>
+	<li/>
+<p><a name="fn28"></a>Appendix&nbsp;[app:subsubsec:crossvalidation]
+	details the cross-validation procedure and the selection of the
+	bandwidth <em>h</em>.<a href="#fnref28">↩</a></p>
+	<li/>
+<p><a name="fn29"></a>See
+	Appendix&nbsp;[app:subsec:TimeVaryingTrendVariance] for more details
+	regarding this argument.<a href="#fnref29">↩</a></p>
+	<li/>
+<p><a name="fn30"></a>See details on the methodology and the
+	measures of these frequencies in
+	Appendix&nbsp;[app:subsec:endoConcerns].<a href="#fnref30">↩</a></p>
+	<li/>
+<p><a name="fn31"></a>See
+	Appendix&nbsp;[app:alternativeMatriceAndMetaparameters] for details
+	on the impact of the choice of the kernel function <em>K</em>, the
+	bandwidth <em>h</em> or the constraint on the number of neighbors
+	(that is the number of nearest neighbor <em>k</em>).<a href="#fnref31">↩</a></p>
+	<li/>
+<p><a name="fn32"></a>Elements concerning these comparisons
+	are given in Appendix&nbsp;[app:subsubsec:sdsr], which introduces
+	the approach and compares it with the approach based on Monte-Carlo
+	simulations and on real data. Additional details are available upon
+	request.<a href="#fnref32">↩</a></p>
+	<li/>
+<p><a name="fn33"></a>The estimations for the standard
+	deviations <em>σ̂</em><em><sub>t</sub></em> and intercepts <em>α̂</em><em><sub>t</sub></em>
+	can be obtained upon request.<a href="#fnref33">↩</a></p>
+	<li/>
+<p><a name="fn34"></a>The period includes two abrupt drops.
+	The first is in 1995 and the second is in the early 2000s. Based on
+	a comparison with diverse samples (see
+	Subsection&nbsp;[subsec:robustness]), we can deduce that these two
+	drops are respectively due to very high interest rates in Mexico in
+	early 1995 relative to other countries in the dataset and to the
+	dot-com bubble crisis in the early 2000s.<a href="#fnref34">↩</a></p>
+	<li/>
+<p><a name="fn35"></a>The lack of long-term perspective and of
+	the use of a time-varying framework in most studies make it hard to
+	compare this pattern with the trends in the literature. estimate
+	international monetary policy spillovers in a time-varying vector
+	auto-regressive framework but including only the , the , the , and
+	the after 1995. They did not find a long-term rising trend as
+	exhibited in our figures (partially due to the absence of long-term
+	data). Yet, two V-shape patterns in the spillovers are noticeable
+	around 2000 and 2008.<a href="#fnref35">↩</a></p>
+	<li/>
+<p><a name="fn36"></a>More specifically, the reduced the
+	policy rates sharply at the onset in September 2007, and then began
+	forward guidance and asset purchases starting in December 2008. When
+	the was raising its main refinancing rate, the already had lowered
+	its policy interest rate (the Fed Funds rate) from 5.25&nbsp;%&nbsp;to&nbsp;2&nbsp;%.<a href="#fnref36">↩</a></p>
+	<li/>
+<p><a name="fn37"></a>We can add that a more specific focus on
+	the COVID-19 crisis using daily data and shorter temporal bandwidths
+	could exhibit a different trend (for example, a similar V-shape
+	pattern) given that the shock has been particularly abrupt.<a href="#fnref37">↩</a></p>
+	<li/>
+<p><a name="fn38"></a>In that regard, two additional comments
+	concerning the connections between the scale factor <em>s</em><em><sub>t</sub></em>
+	and the sensitivity <em>θ</em><em><sub>t</sub></em> are worth
+	noting. First, a few economic factors can affect and/or be affected
+	by both the scale factor and the sensitivity. For example, this is
+	the case of the level of monetary cooperation among central banks or
+	the development of the internet and telecommunication systems.
+	Second, we assume that the sensitivity does not noticeably affect
+	and/or is not affected by the synchronization of domestic factors
+	which is driven by the economic integration. For the sake of
+	conciseness, comments on these two arguments are reported in
+	Appendix&nbsp;[app:subsec:addIdentificationStrategy]. It is on this
+	basis that we develop the following arguments.<a href="#fnref38">↩</a></p>
+	<li/>
+<p><a name="fn39"></a>Yet, some recent empirical estimations
+	nuance the role of inflation-targeting in itself , and
+	foreign-exchange-rate regimes in general , as having played
+	significant role in isolating monetary areas from external shocks.<a href="#fnref39">↩</a></p>
+	<li/>
+<p><a name="fn40"></a>Reserve accumulation also stems from
+	specific industrial conditions and the interaction between
+	productivity growth and underdevelopment of the domestic financial
+	market. See for details and a broad perspective.<a href="#fnref40">↩</a></p>
+	<li/>
+<p><a name="fn41"></a>In a nutshell, strategies were a set of
+	economic policies enacted by many semi-periphery countries from the
+	1950s to the 1980s that advocates replacing foreign imports with
+	domestic production. It is based on the premise that a country
+	should attempt to reduce its foreign dependency through the local
+	production of industrialized products. The impacts of the oil shocks
+	and the debt crisis on the 1980s on many semi-periphery countries
+	and the success of the economic development of the four Asian Tigers
+	(Hong Kong, Singapore, South Korea and Taiwan) led to the rise of
+	alternative economic development export-oriented strategies.<a href="#fnref41">↩</a></p>
+	<li/>
+<p><a name="fn42"></a>Notably, studies state that the fear and
+	the impact of losing monetary autonomy due to the development of
+	these international private financial flows was a source of tensions
+	between core countries during the period.<a href="#fnref42">↩</a></p>
+	<li/>
+<p><a name="fn43"></a>There must have large overlaps between
+	the effects mentioned to explain the trends between the different
+	periods. Indeed, the effects of changes leading to a decrease in the
+	sensitivity (e.g., the rise in reserve accumulation) have probably
+	started to be impacting during the phase of rising sensitivity (in
+	the 1980s) but might have been overshadowed by the other
+	above-mentioned factors (e.g., the rise in sensitivity due to new
+	financial openness).<a href="#fnref43">↩</a></p>
+	<li/>
+<p><a name="fn44"></a>A few other robustness checks are
+	mentioned in Section&nbsp;[sec:framework] and developed in
+	Appendix&nbsp;[app:subsec:robustnessComplement].<a href="#fnref44">↩</a></p>
+	<li/>
+<p><a name="fn45"></a>Details on the compositions and time
+	spans of each samples are reported in Table&nbsp;[tab:compositionSets],
+	in Appendix&nbsp;[app:countriesSet].<a href="#fnref45">↩</a></p>
+	<li/>
+<p><a name="fn46"></a>These points are the conclusions of a
+	scrutiny of interest rates in the samples.<a href="#fnref46">↩</a></p>
+	<li/>
+<p><a name="fn47"></a>This is corroborated by the rising
+	influence of the US at that time such as measured below in
+	Section&nbsp;[subsec:unipolarVsMultipolar].<a href="#fnref47">↩</a></p>
+	<li/>
+<p><a name="fn48"></a>In general, they don’t include China
+	as such but sometimes Taiwan .<a href="#fnref48">↩</a></p>
+	<li/>
+<p><a name="fn49"></a>We can argue that this is also the case
+	for Bolivia, Iran, Belize and Venezuela. Yet their influence on the
+	sample is not as big and, except for Belize, these countries are not
+	included in the first samples.<a href="#fnref49">↩</a></p>
+	<li/>
+<p><a name="fn50"></a>In 1974, the initiated this
+	liberalization trend by removing the capital controls it had
+	introduced in the mid-1960’s. Britain followed in 1979. Their
+	actions were copied by other advanced industrial nations in the
+	1980’s and 1990’s, making them comparable for our study.<a href="#fnref50">↩</a></p>
+	<li/>
+<p><a name="fn51"></a>In both cases, we used trade connections
+	based on mainland China.<a href="#fnref51">↩</a></p>
+	<li/>
+<p><a name="fn52"></a>Given data availability for China, the
+	used samples start in the 1990s. We can therefore add some
+	additional countries in this robustness check as their monetary
+	policy interest rate are available for these periods. The two
+	samples used to generate Figure&nbsp;[fig:resultsChina_interestRateChina]
+	also contain more countries than the baseline sample. See
+	Appendix&nbsp;[app:countriesSet] (and in particular
+	Table&nbsp;[tab:data]) for details about the samples.<a href="#fnref52">↩</a></p>
+	<li/>
+<p><a name="fn53"></a>We include here base-country studies and
+	“bilateral&quot; VAR and Global VAR studies in the unipolar
+	approach. See Subsection&nbsp;[sec_intro] and for more details.<a href="#fnref53">↩</a></p>
+	<li/>
+<p><a name="fn54"></a>Few base countries include less
+	influential financial centers. For example, it is the case for
+	Australia with New Zealand, India with some neighboring countries,
+	Malaysia with Singapore and, South Africa with some close African
+	countries.<a href="#fnref54">↩</a></p>
+	<li/>
+<p><a name="fn55"></a>More formally, we define <em>W</em><em><sub>t</sub></em><em><sup>US</sup></em>
+	as the US-centered spatial weighting matrix as follows:
+	<br/>
+$$\label{eq:wUS} w^{US}_{t; i,j} = \begin{cases} ~~
+	w^{\text{multi}}_{t; i,j}, &amp; \mbox{if } j = j_{US}, \\ ~~ 0, &amp;
+	\mbox{else, } \end{cases}$$<br/>
+where <em>j</em><em><sub>US</sub></em>
+	is the column number associated with the United States. For
+	tractability, the proximity to the is also measured through trade
+	connections. We have also considered alternative specifications. As
+	a key illustration, <em>W</em><em><sub>t</sub></em><em><sup>US</sup></em><sup>, 01</sup>
+	can be defined such that values are equal to 1 if there are
+	associated with the United States and zero otherwise. Results
+	strongly confirm the multipolar hypothesis and <em>γ̂</em> is
+	almost always zero. Overall, the model with <em>W</em><em><sub>t</sub></em><em><sup>US</sup></em>
+	better fit data. Details on different specifications are available
+	upon request to the authors.<a href="#fnref55">↩</a></p>
+	<li/>
+<p><a name="fn56"></a>The subperiods are (i) from January 1982
+	to July 1987, (ii) from July 1987 to February 1993, (iii) from
+	February 1993 to September 1998, (iv) September 1998 to April 2004,
+	(v) from April 2004 to November 2009, (vi) from November 11-2009 to
+	June 2015, and (vii) from June 2015 to March 2021.<a href="#fnref56">↩</a></p>
+	<li/>
+<p><a name="fn57"></a>For the first two subperiods these
+	estimates <em>γ̂</em> can only be built with the two smallest
+	samples in terms of number of countries (sets I and II). These
+	estimations are made with the smallest spatial weighting matrices
+	and incorporate less alternative scenarios. They are then viewed as
+	less robust and reliable than estimates for other subsequent
+	subperiods, particularly because the identification here relies on
+	the possibility to distinguish different matrices and then needs as
+	large matrices as possible.<a href="#fnref57">↩</a></p>
+	<li/>
+<p><a name="fn58"></a>The scale factor and sensitivity are not
+	displayed because the values are very close to the previous
+	estimates. Indeed, estimates <em>ρ̂</em><em><sub>t</sub></em> are
+	very close to the above ones for <em>γ</em> = 0. The sums of
+	the elements of spatial weighting matrices <em>W</em><em><sub>t</sub></em><em><sup>γ</sup></em>
+	are independent of <em>γ</em>, given the normalization procedure
+	used on <em>W</em><em><sub>t</sub></em><sup>1</sup> and <em>W</em><em><sub>t</sub></em><sup>2</sup>.
+	Any relevant measure of economic integration would therefore
+	necessarily be very close to the previous ones. Accordingly, because
+	<em>ρ̂</em><em><sub>t</sub></em> and <em>ŝ</em><em><sub>t</sub></em>
+	exhibit the same pattern than in Figures&nbsp;[fig:resultsDataset19]
+	and&nbsp;[fig:resultsDataset33], the sensitivity <em>θ</em><em><sub>t</sub></em>
+	is also very close to previous estimates for <em>γ</em><em><sub>t</sub></em> = 0
+	(see Figure&nbsp;[fig:resultsDataset33]).<a href="#fnref58">↩</a></p>
+	<li/>
+<p><a name="fn59"></a>We specify “direct” because spatial
+	models allow multiple feedback loops (see
+	Subsection&nbsp;[subsec:baselineModel]). For the sake of simplicity,
+	we don’t include those effects in the definition of <em>μ</em><em><sub>t</sub></em>
+	and only include the immediate spillovers.<a href="#fnref59">↩</a></p>
+	<li/>
+<p><a name="fn60"></a>We assume here an equal variation of
+	interest rates for each countries so that the influence of a
+	monetary area on others is due to the transmission channel structure
+	(defined here by <em>ρ</em><em><sub>t</sub></em> and <em>W</em><em><sub>t</sub></em><em><sup>γ</sup></em>).
+	The rest of the monetary spillovers (that is not included in <em>μ</em><em><sub>t</sub></em>)
+	is given by $\bar{\mu}_t = \rho_t (1-\gamma_t) \left( \sum_{i = 1, j
+	\neq j_{US}}^{n} w^{\text{multi}}_{t; i,j} \right) / \sum_{\forall
+	i,j} w^{\text{multi}}_{t; i,j} $. We therefore have the following
+	relationship: <em>ρ</em><em><sub>t</sub></em> = <em>μ</em><em><sub>t</sub></em> + <em>μ̄</em><em><sub>t</sub></em>.<a href="#fnref60">↩</a></p>
+	<li/>
+<p><a name="fn61"></a>Links between <em>γ</em><em><sub>t</sub></em>
+	and <em>μ</em><em><sub>t</sub></em> is discussed in
+	Appendix&nbsp;[app:subsec:linkGammaMu].<a href="#fnref61">↩</a></p>
+	<li/>
+<p><a name="fn62"></a>The list of base countries and core
+	countries is given in Appendix&nbsp;[app:countriesSet].<a href="#fnref62">↩</a></p>
+	<li/>
+<p><a name="fn63"></a>Details on these tests and their results
+	are reported in Appendix&nbsp;[subsubsec:add2MatricesConfiguration].<a href="#fnref63">↩</a></p>
+	<li/>
+<p><a name="fn64"></a>This metaparameter is used to assess the
+	robustness of our core results, as mentioned in
+	Subsection&nbsp;[subsec:lksr].<a href="#fnref64">↩</a></p>
+	<li/>
+<p><a name="fn65"></a>See&nbsp;Figure&nbsp;[fig:loglikelihoodNOpt5DiffKNN]
+	in Appendix&nbsp;[app:metaparameters] for details. In addition, we
+	can mention that the singularity and the influence of the US, <em>γ</em><em><sub>t</sub></em>
+	and <em>μ</em><em><sub>t</sub></em> have been estimated using
+	different bandwidths and different kernel functions. In all cases,
+	the results are very similar to those displayed in
+	Figures&nbsp;[fig:loglikUSvsMultiAll]
+	and&nbsp;[fig:USvsMultiSubperiods].<a href="#fnref65">↩</a></p>
+	<li/>
+<p><a name="fn66"></a>This can be more generally ascribed to
+	major central banks - see results reported in
+	Appendix&nbsp;[subsubsec:add2MatricesConfiguration].<a href="#fnref66">↩</a></p>
+	<li/>
+<p><a name="fn67"></a>It is worth noting that, based on the
+	results obtained, the COVID-19 crisis does not seem to have created
+	a disruptive change in international monetary policy spillovers
+	(even if some estimates for the large samples indicate a drop of
+	around 0.1 of the spatial dependence parameter).<a href="#fnref67">↩</a></p>
+</ol>
+</body>
+</html>

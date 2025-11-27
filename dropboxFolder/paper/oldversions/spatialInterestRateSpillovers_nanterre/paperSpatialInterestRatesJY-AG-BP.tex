@@ -1,0 +1,1187 @@
+\documentclass[12pt]{article}
+
+% DEFAULT PACKAGE SETUP
+
+\usepackage[english]{babel}
+
+\usepackage{setspace,graphicx,epstopdf,amsmath,amsfonts,amssymb,amsthm}
+\usepackage{marginnote,datetime,enumitem,subfigure,rotating,fancyvrb}
+\usepackage{hyperref,float,lipsum,lmodern}
+\usepackage{natbib}
+
+
+\newcommand*{\BibPath}{}
+\newcommand*{\FigPath}{img}
+
+%\usepackage[numbib,notlof,notlot,nottoc]{tocbibind}
+
+\usepackage[margin=1in]{geometry}
+
+\usepackage{tikz}
+\usetikzlibrary{positioning}
+
+% Number paragraphs and subparagraphs and include them in TOC
+\setcounter{tocdepth}{2}
+
+% Indent first sentence of a new section.
+\usepackage{indentfirst} 
+
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{assumption}{Assumption}
+\newtheorem{proposition}{Proposition}
+\newtheorem{conjecture}{Conjecture}
+\newtheorem{lemma}{Lemma}
+\newtheorem{corollary}{Corollary}
+\newtheorem{condition}{Condition}
+\newtheorem{defi}{Definition}
+\newtheorem{chan}{Channel}
+
+\newcommand{\definition}[1]{\defi{#1} \normalfont }
+\newcommand{\channel}[1]{\chan{#1} \normalfont }
+
+\usepackage{xcolor}
+\hypersetup{
+    colorlinks,
+%    linkcolor={black},citecolor={black}, urlcolor={black}
+    linkcolor={red!50!black},citecolor={blue!50!black}, urlcolor={blue!80!black}
+}
+
+\usepackage{titlesec}
+\titleformat*{\section}{\Large\bfseries}
+\titleformat*{\subsection}{\large\bfseries\itshape}
+\titleformat*{\subsubsection}{\normalsize\bfseries\itshape}
+
+%== math symbol
+
+\usepackage{cancel}
+\newcommand{\bs}[1]{\boldsymbol{#1}}
+% = \newcommand{\bs}{\boldsymbol}
+
+\newcommand{\argmin}{\arg\!\min}
+\newcommand{\argmax}{\arg\!\max}
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\FG}{Financial Globalization}
+\newcommand{\MP}{Monetary Policy}
+\newcommand{\CB}{Central Bank}
+\newcommand{\CBs}{Central Banks}
+\newcommand{\PIR}{policy interest rate}
+\newcommand{\PIRs}{policy interest rates}
+\newcommand{\FER}{foreign exchange rate}
+\newcommand{\FERs}{foreign exchange rates}
+
+\usepackage{nicefrac}
+
+\setlist{noitemsep}  % Reduce space between list items (itemize, enumerate, etc.)
+\onehalfspacing      % Use 1.5 spacing
+
+
+\renewcommand{\arraystretch}{1.5}
+
+\title{The role of economic integration in monetary policy spillovers }
+\author{
+	Alexandre Girard\footnote{CEREC - Center for Research in Economics - UCLouvain-Saint-Louis-Bruxelles (Brussels, Belgium)} 
+	\and Jean-Yves Gnabo\footnote{CeReFiM - Center for Research in Finance and Management - Universit\'{e} de Namur (Namur, Belgium)}
+	\and Benjamin Peeters\footnote{CEREC - Center for Research in Economics - UCLouvain-Saint-Louis-Bruxelles (Brussels, Belgium).
+	E-mail address: \href{mailto:benjaminpeeters@protonmail.com}{benjaminpeeters@protonmail.com}. Tel: 0032 496 399 505. Adress: Rue L\'{e}opold Vanmeerbeek n\,3, 1390 Grez-Doiceau. Belgique}
+% 	\footnote{We would like to thank \dots  The views expressed in the paper are those of the authors. All errors and omissions are solely our own.}
+	}
+\date{\today}   
+
+
+% Create title page with no page number
+\renewcommand{\thefootnote}{\fnsymbol{footnote}}
+
+
+\definecolor{mygreen}{rgb}{0.,0.7,0.}
+\definecolor{myorange}{rgb}{0.8,0.35,0}
+\definecolor{myred}{rgb}{0.8,0.,0.35}
+
+
+%\singlespacing
+
+%==================================== DOCUMENT ================================================
+
+\begin{document}
+
+
+\maketitle
+
+\vspace{1em}
+
+\begin{center}
+% 	\textsc{[PRELIMINARY AND INCOMPLETE --- PLEASE DO NOT CITE]}
+\end{center}
+
+
+
+\begin{abstract}
+\noindent 
+
+This paper studies the cross-country monetary policy spillovers over the last three decades. To properly characterize changes in economic relationships among countries along with sensitiveness to external policies, we develop a time-varying spatial regression model based on local kernel and use trade relationship as an interaction matrix. Our results indicate that spillovers are sizable and notably increased since the 2008 Global Financial Crisis, suggesting that countries have partially lost their monetary policy autonomy through trade integration. Focusing on the particular influence of the Federal Reserve, we show that most countries very much depend on the US interest rate between 1987 and 2005. In the aftermath of the crisis however, our result supports the existence of a multipolar rather than unipolar system of central bank decisions.  
+
+%\textcolor{red}{That a change in policy in one country compels an adjustment in policy in another country suggests that countries have partially lost their monetary policy autonomy via a increasing financial interconnection.} 
+%We finally present evidence that capital account policies provide substantial, though not complete, insulation against foreign monetary shocks but that floating rates played a minor role.\textcolor{red}{Il me semble que nous ne disposons pas encore de ce resultat.}
+
+
+
+\end{abstract}
+
+
+\vspace{1em}
+
+\medskip
+\noindent \textit{JEL classification}: F38, F41, F63
+
+\medskip
+\noindent \textbf{Keywords}: Financial Globalization, Monetary Policy Autonomy, International spillovers, Networks, Spatial Regression, Mundell Trilemma
+
+\thispagestyle{empty}
+
+\clearpage
+
+\onehalfspacing
+\setcounter{footnote}{0}
+\renewcommand{\thefootnote}{\arabic{footnote}}
+\setcounter{page}{1}
+
+\newpage
+
+%=== additional empty page
+%\
+%\thispagestyle{empty} \clearpage
+%\setcounter{page}{1}
+%\newpage
+
+%==================================== MAINPAGE ================================================
+
+\section{Introduction} \label{sec_intro}
+
+The recent subprime crisis has shown that central banks can speak and work together in defense of the global financial system. Central banks acted repeatedly in concert during that troubled period, to decrease monetary policy rates, to provide banks with term liquidity, and to initiate currency swap lines.\footnote{The Bank of Canada, the European Central Bank, the Swiss National Bank, the Federal Reserve and the Bank of England jointly announced exceptional measures to restore the money market liquidity on December $12^{th}$, 2007 (supported by the Bank of Japan and the Sveriges Riksbank). These measures were reinforced by a joint statement on March, $11^{th}$, 2008. Bilateral currency swap lines were introduced by the Federal reserve with 14 foreign central banks during the Subprime crisis.} The best illustration of this unprecedented cooperation is the joint announcement of an interest rate decrease that followed Lehman's bankruptcy on October $8^{th}$, 2008, that has been issued by the  Bank of Canada, the Bank of England, the European Central Bank (ECB), the Federal Reserve, Sveriges Riksbank and the Swiss National Bank, with the support of the Bank of Japan.\footnote{For more details about this statement, please refer to the ECB Monetary policy decision, released on October $8^{th}$, 2008.}  Since then, almost all aforementioned central banks have also engaged themselves in fighting deflation or economic downturn with unconventional monetary policy measures and lowering monetary policy rates. Is this monetary policy coordination a recent phenomenon? Do we often observe monetary policy rate comovement? What can explain these comovements? As detailed down the line, this is the questions we propose to adress in this paper.\\
+Numerous authors have already documented common trends in monetary policy rates \citep{RePEc:bis:bisbpc:88-12,CHATTERJEE2016181}. As an illustration, the global trend of government bond interest and monetary policy rates are reported in Figure~\ref{fig:trend} for a large sample of developed and emerging countries, whatever their exchange rate regime.
+As aforementioned, monetary policy rate comovement can result from an improvement of central bank cooperation, but it can also be induced by competition or alignment mechanisms. A recent example is the complaint of President Donald Trump against the Federal Reserve, urging its President to decrease interest rates, after an European Central Bank rate cut that depreciated the euro.\footnote{Donald Trump's tweet on September 12, 2019 "European Central Bank, acting quickly, cuts rates 10 basis points. They are trying and succeeding, in depreciating the euro against the very strong dollar, hurting us exports... and the FED sits, and sits, and sits. They get paid to borrow money, while we are paying interest.}  Indeed, the strength of monetary policy rate comovement is puzzling as central banks work individually to pursue their own political mandates for their domestic economies. Accordingly, central bank policymakers of major central banks claim to disregard any international economic development, that would not influence their domestic economy. While they concede the advantage of international coordination during critical periods to alleviate market stress, central bank policymakers would not sacrifice their mandate for external purposes.\\
+\begin{figure}[htbp!]
+	\centering
+	\includegraphics[scale=0.28]{\FigPath/interestCommonTrends.png}
+	\caption{Common Trends in Monetary Policy}
+	\label{fig:trend}
+\end{figure}
+The apparent discrepancy between de facto policy rate comovement and de jure monetary policy autonomy raises questions about the Monetary Policy independence over time and led to reconsider the Mundell's trilemma \citep{fleming1962domestic, mundell1963}. In its simplest formulation, this so-called \textit{impossible trinity} (or Mundell's trilemma) states that a country, or a set of countries belonging to a monetary union, can only pursue two of the following three goals simultaneously: (i) significant capital mobility (i.e. absence of
+capital controls), (ii) autonomous monetary policy, and (iii) fixed foreign exchange rate. For instance, in absence of capital controls, the monetary policy of a country is no longer autonomous if it chooses to peg its currency (as in the Bretton Woods' period). \cite{rey2015} argues that the Mundell's trilemma has morphed into a dilemma between
+capital mobility and monetary policy autonomy due to the development of Financial Globalization. The main claim is that the development of cross-border financial flows and loans from global banks has induced
+the introduction of the financing conditions from core countries to peripheral countries, limiting the monetary policy autonomy of the latter, whatever the exchange rate regime in place, inducing a comovement of monetary policy rate. \\
+Another potential source of this comovement is the international synchronization of business cycles. Responding to common chocs, independent central Bank may adopt similar policy rates that are appropriate to achieve their own objectives. Therefore, central banks' response to symmetric business cycle sequences is indistinguishable from the response of central banks working in close cooperation. \\
+%In line with this argument, \cite{rey2015} conjectures that major
+%countries can also be affected by the global financing conditions which are called the Global Factor. \\
+Addressing the monetary policy comovement issue, the goal of this paper is to develop an empirical strategy to disentangle direct from indirect spillovers, to test the role of potential sources of this comovement and capture their evolution over time. In particular, we aim at distinguishing comovement induced by the intensification of economic integration from comovement resulting from the aggressiveness of policymakers in response to monetary policy rate spillovers.
+To this end, we provide a new suitable methodology called the local kernel time-varying spatial regression (LKSR) to measure the time-varying influence of country's interconnectedness on the comovment of monetary policy rate.\\
+Spatial econometrics offers relevant tools to capture spillovers through spatial dependencies, which arise when values at one location depend on the values of variables observed in nearby location. In our context, we extend the definition of neighboring region to neighboring monetary area with the aim of measuring international monetary policy spillovers among connected monetary areas. The connection between monetary areas can be measured as a geographical distance or economic proximity through financial or trade network.\footnote{The literature suggesting that \emph{space is more than geography} covers numerous examples \citep{dow1984galton, simmons2004globalization}.}
+% Beck, Gleditsch, and Beardsley (2006)
+These econometric techniques have recently been introduced in the financial literature to capture international risk spillovers \citep{debarsy2018} or bank credit risk commonalities \citep{wang2018information}. Extending this methodology to the time-varying framework allows us to identify whether monetary spillovers have evolved over time.  \\
+We contribute to the existing literature \citep{CHATTERJEE2016181,montecino2018international} by providing a set of new evidence on monetary policy spillovers. First, our estimation results show that interconnectedness, measured by trade connection plays a growing role as a determinant of interest rate comovement over the 1987-2017 period. Second, we document the major influence of the federal reserve on international central banks over the 1987 - 2005 period. In the aftermath of the Global Financial Crisis, central banks monetary policy decisions tend to be more multipolar than unipolar.  \\
+The remainder of the paper is structured as follows. 
+% The Section~\ref{sec:literature} introduces the current debate around \dots, while 
+The Section~\ref{sec:framework} describes the data and our empirical strategy. The Section~\ref{sec:results} discusses our results, while Section~\ref{sec:robustness} details some robustness checks.
+% Sections~\ref{sec_SS} and~\ref{sec_dynamics} report analytic and numeric results respectively associated to long-run and transitional perspectives. 
+Finally, Section~\ref{sec:conclusion} provides the conclusion and reviews avenues for future research.
+
+
+
+
+% \section{A Literature Review}\label{sec:literature}
+
+% This paper is at the crossroad of three empirical literature.
+
+% \subsection{To what extent floating exchange rate regime allow a monetary policy autonomy?}
+
+% Mundell's trilemma (\cite{obstfeld2015}, \cite{disyatat2017}, \cite{bekaert2017}) vs Rey's dilemma (\cite{rey2015}, \cite{passari2015}, \cite{rey2016})
+		
+% \subsection{Spillover effects or domestic economic convergence?}
+
+% Spillovers vs Domestic factors 
+
+
+% \subsection{Shape of macroeconomic interdependencies}
+
+% core-countries-centered approach (\cite{obstfeld2015}, \cite{aizenman2016}, \cite{rey2016})
+% vs.	network/spatial approach (\cite{montecino2018international})
+
+
+% \begin{figure}
+% 	\centering
+% 	\begin{tikzpicture}[scale=0.75, every node/.style={scale=.75}]
+% 	\node[draw=black, fill=black!20] (USA) {USA};
+% 	\node[draw=black, fill=black!20, text width=2em] (euro) [above right=3em of USA] {Euro};
+% 	\node[draw=black, fill=black!20] (MEX) [left=3em of USA] {MEX};
+% 	\node[draw=black, fill=black!20] (JAP) [above left=3em of USA] {JAP};
+% 	\node[draw=black, fill=black!20] (CAN) [below left=3em of USA] {CAN};
+% 	\node[draw=black, fill=black!20] (BRA) [below=3em of USA] {BRA};
+% 	\node[draw=black, fill=black!20] (CHN) [above=3em of USA] {CHN};
+% 	\node[draw=black, fill=black!20] (IND) [below right=3em of USA] {IND};
+% 	\node[draw=black, fill=black!20] (GBR) [right=3em of USA] {GBR};
+% 	\draw[->,>=stealth] (USA) edge (euro);
+% 	\draw[->,>=stealth] (USA) edge (GBR);
+% 	\draw[->,>=stealth] (USA) edge (JAP);
+% 	\draw[->,>=stealth] (USA) edge (CAN);
+% 	\draw[->,>=stealth] (USA) edge (CHN);
+% 	\draw[->,>=stealth] (USA) edge (BRA);
+% 	\draw[->,>=stealth] (USA) edge (IND);
+% 	\draw[->,>=stealth] (USA) edge (MEX);
+% 	%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+% 	\node[draw=white, fill=white, text width=2em] (core2) [right=13em of USA] {};
+% 	\node[draw=black, fill=black!20, text width=2em] (euro2) [above right=3.5em of core2] {Euro};
+% 	\node[draw=black, fill=black!20] (MEX2) [left=3.5em of core2] {MEX};
+% 	\node[draw=black, fill=black!20] (JAP2) [above left=3.5em of core2] {JAP};
+% 	\node[draw=black, fill=black!20] (BRA2) [below left=3.5em of core2] {BRA};
+% 	\node[draw=black, fill=black!20] (CAN2) [below=3.5em of core2] {CAN};
+% 	\node[draw=black, fill=black!20] (USA2) [above=3.5em of core2] {USA};
+% 	\node[draw=black, fill=black!20] (IND2) [below right=3.5em of core2] {IND};
+% 	\node[draw=black, fill=black!20] (GBR2) [right=3.5em of core2] {GBR};
+% 	\draw[<->,>=stealth, very thick] (USA2) edge (euro2);
+% 	\draw[<->,>=stealth, very thick] (GBR2) edge (euro2);
+% 	\draw[<->,>=stealth, very thick] (USA2) edge (GBR2);
+% 	\draw[->,>=stealth] (GBR2) edge (CAN2);
+% 	\draw[->,>=stealth] (euro2) edge (CAN2);
+% 	\draw[->,>=stealth] (GBR2) edge (IND2);
+% 	\draw[<->,>=stealth, very thick] (USA2) edge (JAP2);
+% 	\draw[<->,>=stealth] (GBR2) edge (JAP2);
+% 	\draw[->,>=stealth, thick] (USA2) edge (CAN2);
+% 	\draw[->,>=stealth] (JAP2) edge (CAN2);
+% 	\draw[->,>=stealth] (USA2) edge (BRA2);
+% 	\draw[->,>=stealth] (euro2) edge (BRA2);
+% 	\draw[<->,>=stealth, thick] (MEX2) edge (BRA2);
+% 	\draw[->,>=stealth] (USA2) edge (IND2);
+% 	\draw[->,>=stealth] (USA2) edge (MEX2);
+% 	\draw[<->,>=stealth, dashed] (JAP2) edge (MEX2);
+% 	\draw[<->,>=stealth, dashed] (CAN2) edge (MEX2);
+% 	\draw[->,>=stealth, dashed] (GBR2) edge (BRA2);
+% 	\end{tikzpicture}
+% 	\caption{core-countries-centered approach vs. network/spatial approach}
+% \end{figure}
+
+
+
+\section{Data and Methodology} \label{sec:framework}
+
+This section describes both the data and the empirical strategy we have developed to measure the time-varying spillovers of monetary policy rates through trade relationship.
+%This section presents our main variable of interest and the methodology to assess the role of financial globalization in monetary spillovers. Specifically, we details two spatial econometric techniques.
+
+\subsection{Measure of Monetary Policy}\label{subsec:data}
+
+The accuracy of our method requires monthly observations for a large cross-section of monetary policy rates over a long period. Because of data availability, we apply our econometric techniques to two datasets, one for a smaller number of countries and a long time-span, while the second one, used for robustness checks purposes, contains more countries over a shorter horizon. Accordingly, our baseline sample consists of 19 monetary policy rates observed at a monthly frequency between 1987 and 2017, that have been collected by the Bank for International Settlements. In order to expand the time span of our sample, we supplement these data with information gathered from the OECD, Datastream and the Central Banks of Mexico and Indonesia.\footnote{In addition, some missing data have been replaced by linear interpolation.} 
+Relying on similar sources, our second sample extends the cross-sectional dimension to cover 33 developed and emerging countries over the 1995-2017 period.\footnote{The list of countries and details are reported in Appendix~\ref{app:countriesSet}. The dataset would have benefited from the inclusion of chinese monetary policy rates, which is now likely to be a major actor in global economic interdependencies. Unfortunately, to the best of our knowledge, these policy rates are not available over a long horizon.} In both sample, Eurozone countries are treated as a unique entity represented by German monetary policy rates, reflecting that these countries share a common monetary policy set by the European Central Bank (ECB) since 1999.\footnote{We have also tested alternative representations of the Eurozone without finding significant difference in our results.} 
+%Due to data limitations, the number of countries included in a given specification will vary depending on the regressors and the weighting matrix.
+
+\begin{figure}[htbp!]
+	\centering
+	\includegraphics[width=35em, height=25em]{\FigPath/medianQantile08.pdf} \vspace*{-1em}
+	\caption{Median and quantiles 0.2-0.8 of short term monetary policy rates of 19 countries over the 1987-2017 period. The list of countries is reported in Appendix \ref{app:countriesSet}}\label{fig:medianQuantileMPrates}
+\end{figure}
+
+
+
+
+
+% Summary statistics and variable definitions are presented in Table~\ref{tab:data}.
+%\begin{table}[htbp!]
+%	\centering
+%	\footnotesize
+%	\begin{tabular}{lccccc}
+%		\hline 
+%		\emph{Variable description} & \emph{Notation} & \emph{Mean} & \emph{Sd} & \emph{Min} & \emph{Max} \\ 
+%		\hline \hline  
+%		Monthly monetary policy interest rates & $y_t$ & & & & \\
+%		Bilateral international trade weighting matrix & $W$  & & & & \\
+%		\hline 
+%		Regressors &  & & & & \\
+%		\hline 
+%		Inflation rate & $\pi_t$ & & & & \\
+%		Capital control index & $I_{cc}$ & & & & \\
+%		\hline \hline 
+%		Observations & $n \times T$ & \multicolumn{4}{c}{$19 \times 369 = 7011$} \\
+%		\hline
+%	\end{tabular} 
+%	\caption{Summary statistics and variable definitions}\label{tab:data}
+%\end{table}
+For a large part of our samples, the conventional short term monetary policy rates ensure an appropriate representation of the monetary policy inclination of central banks. However, the recent Global Financial Crisis has shown that nominal policy rates can be constrained by the zero lower bound and do not account for the recent monetary policy accommodation implemented through unconventional measures. In order to alleviate these shortcomings, our samples are completed with estimates of so-called \textit{shadow rates} in advanced economies constrained by the zero-lower-bound in the aftermath of the Global Financial Crisis.\footnote{
+	The Federal Reserve reaches the zero-lower bound from January 2009 until November 2015. The United Kingdom displays negative shadow rates from February 2010 to August 2017, while negative shadow rates for the ECB are reported since January 2012. In Japan, negative shadow rates occurs periodically from from October 1995 and their frequency and magnitude has significantly increased since January 2009.}\footnote{More details about the definition and the computation of shadow policy rates can be found in \cite{krippner2013measuring} and \cite{wu2016measuring}.} As a result, our samples are made of a composite monetary policy indicator that equals short term policy rates during  conventional periods and shadow rates when monetary policy rates are constrained by the zero-lower-bound \citep{krippner2013measuring, wu2016measuring}.
+%These shadow rates can fall below zero during periods of unconventional policy and are therefore more accurate to reflect the implied monetary policy. For more details about the definition and the construction of the used shadow rates, the interest reader could refer to \cite{krippner2013measuring} and \cite{wu2016measuring}.
+
+
+The Figure~\ref{fig:medianQuantileMPrates} displays the median and the quantiles 0.2 and 0.8 of our baseline sample, which highlight a decreasing common trend of monetary policy rates from almost 10~\% in 1987 to almost 1~\% from 2015. The dispersion of monetary policy rates has also evolved significantly over time with a cross-sectional standard deviation of almost 25~\% between 1987 and 1995, 17~\% between 1995 and 2002, and almost 4.5~\% between 2004 and 2018. From these descriptive statistics, we can therefore conjecture an increasing comovement of monetary policy rate over time, that has to be confirmed by our estimations. In addition, our empirical strategy aims at examining the main drivers of these spillovers. 
+
+%We can also observe significant increase in the difference between the median and the quantile-0.8 of interest rates from 1995 to 2000. Moreover, the 
+%todo
+%\textcolor{red}{Explain why rates and not first-difference as suggested in some papers}
+%\textcolor{red}{Add an answer to this argument}
+%\textcolor{orange}{In order avoid potentially spurious results due to non-stationarity, in what follows I consider models estimated using the first-difference of the composite policy rate (as in, e.g. Shambaugh (2004) and Klein and Shambaugh (2015)). Although evidence on whether policy rates exhibit unit roots is mixed, these nevertheless exhibit sufficient persistence to warrant caution. Country-specific unit root tests fail to reject the unit root null for more than half the countries in the sample. Panel-based tests, which in theory provide more power to reject the null, offer somewhat mixed results, depending on whether common or heterogeneous autoregressive coefficients are specified.}
+
+%The benchmark analysis does not include domestic and international macroeconomic observables in order to be parsimonious and to facilitate models comparison. A variety of domestic and international macroeconomic observables are included in some robustness checks (Section~\ref{sec:robustness}). 
+
+%real GDP growth, inflation, real exchange rate appreciation, an equity price index, the VIX index of global financial volatility, indices of commodity prices, as well as forecasts of GDP growth and inflation. I also use data on de jure restrictions on capital flows and changes in international reserves to capture spillover heterogeneity arising from differences in capital account and exchange rate policies.
+
+
+%\subsection{Intuitions}
+
+%Spillovers, time-variation in contagions and interdependences have been the cornerstone of empirical and theoretical macrofinancial studies. \cite{forbes2002} states that significance of and changes in spillovers are much better measures of financial contagion than are pairwise conditional correlations. These latter may overstate contagion effects by picking up increased spillover where there is none. The spatial dependence measured by spatial econometrics is hence a more structural and better suited parameter to estimate whether spillover strength has changed over time. Based on their argument, we rely on spatial econometric techniques in order to test Rey's hypothesis and to contribute to the three aforementioned literatures. 
+
+%This set of techniques measures spatial dependence that arises when values observed at one location depend on the values of variables observed in nearby locations \citep{lesage2009introduction}. Spatial econometrics deals with cross-sectional correlation in the observable or unobservable component of a model. If the correlation arises due to spatial dependence the model implies that the dependent variable is a function of observations in neighboring regions. 
+
+
+
+\subsection{Baseline econometric model}
+
+To test the role of international spillovers for monetary policy, we rely on a spatial econometric model. Spatial econometric models are characterized by the fact that the dependent variable in one location $y_{it}$ is a function of the dependent variable in neighbouring locations. The proximity between the different locations is measured through the distance matrix, noted $W$. Therefore, the \emph{data generating process} (hereafter DGP) of the workhorse spatial panel sample of $n$ observations  $y_{it}, ~i=1,\dots,n,  \forall~t \in \{1,\dots,T\}$ is the following spatial autoregressive process:
+\begin{equation} \label{eq:SAR}
+y_t =  \rho W y_t + Z^{-1} \alpha \mathbf{1}_n + X_t \beta  + e_t, ~~~~~~ e_t \sim p_e ( 0 , \sigma^2 I_n ; \lambda), ~~~~~~ \forall t \in \{1, \dots, T\} 
+\end{equation}
+where 
+$y_t = \left( y_{1t},\dots, y_{nt}\right)'$ denotes a vector of $n$ cross-sectional observations at time $t$.
+$W$ is called the \textit{spatial weighting matrix} and is an $n \times n$ matrix modeling time-varying interdependencies between monetary areas. 
+We assume that the inverse matrix $Z = \left( I_n - \rho W \right)^{-1}$ exists, with $I_n $ denoting the $n\times n$ identity matrix.\footnote{Based on these notations, we can rewrite Equation~\ref{eq:SAR}, in order to highlight that $\rho_t$ captures spatial dependence around the intercept, as follow:
+\begin{equation}
+y_t^* =  \rho W y_t^* + X_t \beta  + e_t,  ~~~~~~~~~~~~~~  \text{where} ~~~~~~~  y_t^* = y_t - \alpha \mathbf{1}_n.
+\end{equation}}
+$\rho_t$ is the unknown \textit{cross-sectional spatial dependence parameter} and $\alpha$ is the unknown scalar intercept.
+$\mathbf{1}_n$ is an $n \times 1$-vector of ones. 
+$X$ is an $n \times k$-matrix of exogenous regressors.
+$\beta$ is an $k \times 1$-vector of unknown coefficients.
+$e_t$ is an $n \times 1$ disturbance vector with multivariate density $p_e ( 0 , \sigma^2 I_n ; \lambda)$, mean zero, unknown variance $\sigma$, and other parameters describing the shape of the distribution are collected in the parameter vector $\lambda$.\footnote{For instance, if $p_e$ is a Student's $t$ distribution, $\lambda$ contains the degrees of freedom parameter.}
+
+The spatial weighting matrix $W$ represents a specific transmission channel. $W$ is usually a function of geographic or economic distances, which exogenously defines a neighborhood structure between the entries.\footnote{We delay further details about the specification of the interaction matrix to Section~\ref{subsec:data}.}
+The \emph{spatial lag} $W y_t$
+%= \left(\sum_{j=1}^{n} w_{1j}y_j, \sum_{j=1}^{n} w_{2j}y_j, \dots, \sum_{j=1}^{n} w_{nj}y_j  \right)'$
+is defined as a linear combination of the entries $y$ constructed from observations/regions that neighbor observation $i$. In other words, each entry $y_{it}$, for $i = 1 , . . . , n$, of the vector $y_t$ depends on the other entries $y_{jt}, ~\forall ~ j \neq i$ towards the transmission channel defined by the weighting matrix $W$. The intensity of spillovers across monetary areas is captured by the estimated $\rho$.\\
+Even though the errors terms $e_t$ are independently distributed  with  the following diagonal  covariance  matrix $\Sigma = \sigma^2 I_n $, the reduced form errors $\varepsilon_t = Z e_t$ have a covariance structure $Z \Sigma Z^T$. This  relaxes  the  independence assumption of the  non-spatial baseline econometric models and introduces heteroskedasticity and cross-correlations among idiosyncratic monetary area shocks. Since the covariance structure is determined by the (exogenously supposed) weighting matrix $W$, we can directly decompose the estimated covariance matrix into a network component $\hat{Z}$ and an error component $\hat{\Sigma}$.\\
+However, the structure of Equation~\ref{eq:SAR} still leads to an endogeneity issue and causes the ordinary least squares (OLS) estimator to be inconsistent \citep{anselin2013spatial}. As an alternative solution, parameters can be estimated by the Maximum Likelihood method (ML), Quasi-ML (QML) or Generalized Method of Moments (GMM).\footnote{The interested reader should see the companion books \cite{anselin2013spatial} and \cite{lesage2009introduction} for a detailed discussion of the parameters' estimation. \cite{lee2010some} provide a survey on the panel data spatial lag model and estimation techniques.}. As usually done in the spatial econometrics literature \citep{ord1975estimation, elhorst2005, anselin2008spatial, blasques2016spillover}, we rely maximum-likelihood-based estimation procedures.\\
+In our context, the Equation~\ref{eq:SAR} stipulates that domestic monetary policy rates are a function of the monetary policy rates of their peers through the given structure of the network $W$. In this framework, domestic monetary policy rates ultimately depends on both the exogenous determinants of their peers and their idiosyncratic errors.\footnote{This can straightforwardly understood thanks to the following common decomposition of Equation~\ref{eq:SAR}:
+\begin{equation}
+\label{eq:baseline}
+	y_t =  \rho W y_t + Z^{-1}\alpha \mathbf{1}_n + X_t \beta  + e_t 
+	= \lim_{j \rightarrow \infty} \sum_{i=1}^{j} \left[\rho W\right]^i \left(Z^{-1} \alpha \mathbf{1}_n + X_t \beta  + e_t  \right).
+\end{equation}}
+The relative influence of a central bank on its neighbors varies according to its proximity through the spatial distance matrix $W$, resulting that some central banks will have more influence than others on the monetary policy rate of their peers. The network structure linking monetary areas must be specified \textit{a priori} in order to build the weighting matrix $W$ and compute the spatial lag of monetary policy rates. We compute the spatial distance matrix $W$ as a bidirectional matrix elaborated with data on gross bilateral international trade  positions at an annual frequency, obtained from Comtrade.\footnote{Similar results have been found on the overlapped periods with an older NBER dataset covering a shorter sample.}\\
+%Je debuterais en disant que le commerce est le proxy le plus utilisé dans la littérature pour capturer l’intégration économique. 2. Bonnes données pour un grand nombre de pays 3. Change au fil du temps 4. Kaminsky et autre je pense montre que fortement lié aux flux financier.
+% https://www.sciencedirect.com/science/article/pii/S1057521901000527
+Using trade as a measure of economic proximity has many advantages. First, the Comtrade dataset includes a large set of countries, improving our ability to estimate a relevant spatial coefficient that captures countries' heterogeneity. Second, obtaining bilateral connection of a large set of countries is usually offset by the lack of transparency due to the critical nature of this data. Third, this data allows capturing the time-varying dimension of the spatial correlation at a yearly frequency over a long period. Therefore we are finally able to cover 19 countries over the 1987-2017 period at a yearly frequency. Alternative measures of economic proximity, such as bilateral financial flows or bilateral foreign direct investments have been considered without offering similar qualities. In addition, financial connections could be blurred by the existence of financial hub (e.g. Singapore, Switzerland) or tax haven that could alter the significance of our results.\footnote{We have considered building weighting matrices with data on gross bilateral bank financial positions, obtained from the locational banking dataset from the BIS. Unfortunately, this dataset contains a large numver missing observation for countries and periods analyzed. We have also examined bilateral foreign asset positions obtained from Hobza and Zeugner (2014), which only focuses on the Eurozone and some major partners. In line with \cite{kubelec2010geographical}, we have also elaborated weighting matrices based on bilateral foreign direct investment flows. Nevertheless, this dataset stops in 2005. A possible extension of this paper could consist of extending the Kubelec and S\'{a} dataset in order to build time-varying FDI matrices.} The geographic distance have these characteristics but can less efficiently grasp economic connections than international trade.\\
+The  strength of cross-sectional spillovers  is measured by the spatial lag parameter $\rho$. Such parameter captures how much a central bank adjusts its decision to its neighbors  for a given level of economic integration . For the model to be stable, the value of $\rho$ should be such as $\rho \in \left[-1; 1\right]$.
+%shocks to die out over spatial contagions, meaning that $I_n - \rho W$ is non-singular, the value of $\rho$ should be such as $\rho \in \left[-1; 1\right]$. The following section introduces our time-varying spatial model that allows capturing the evolution of the spatial parameter over time.\\
+
+\subsection{Dynamic monetary spillovers and identification issues}\label{subsec:dynamicIdentificationIssues}
+
+% touch a la fois a la dynamique de Rho et celle de W + identification
+
+%The spatial dependence parameter $\rho$ can be interpreted as a measure of the strength of cross-sectional spillovers, that is for a given level of economic integration how much a central bank adjusts its decision to its neighbors. 
+The baseline model is static in the sense that spillover effects in monetary policy are assumed to be time-invariant. Such an assumption however seems very unlikely considering existing evidence from the literature \citep{RePEc:bis:bisbpc:88-12}. % In this section, we are interested in understanding how, and when, countries connections' through trade affect monetary policy spillovers. 
+In order to accommodate time variation in the model, we use a modified version of Equation \ref{eq:baseline}, in which both the spillover parameter $\rho_t$ and the interaction matrix $W_t$ depend on time. 
+%Allowing for time-variation is particularly useful in our case study, where we can no longer be sure that the spatial dependence parameter is constant. 
+The dynamic model can be written as follows:
+\begin{equation} \label{eq:timevaryingSAR}
+y_t =  \rho_t W_t y_t + Z^{-1}_t \alpha_t \mathbf{1}_n + X_t \beta_t  + e_t, ~~~~~~ e_t \sim p_e ( 0 , \sigma_t^2 I_n ; \lambda), ~~~~~~ \forall t \in \{1, \dots, T\} 
+\end{equation}
+where $ Z^{-1}_t = \left( I_n - \rho_t W_t \right)^{-1}$
+and $\rho_t$, $\alpha_t$, $\beta_{t}$ and $\sigma_{t}$ are time-varying estimates. For each period $t$, they share the same dimensions with their equivalent presented in Equation~\ref{eq:SAR}. To be fully dynamic, we complete the model by taking into account a time-varying common trend and a time-varying variance.\footnote{Based on simulations and a theoretical analysis, we document that major biases may occur in the time-varying estimation procedure of $\rho_{t}$ in the absence of these time-varying estimates. See Appendix~\ref{app:TimeVaryingTrendVariance} for more details regarding this argument.}
+
+While offering an appealing setup to assess the evolution of monetary spillovers, Equation \ref{eq:timevaryingSAR} also comes with a couple of issues for estimating and identifying the model.
+
+The first issue lies in the normalization of the weighting matrix $W$. A common practice in spatial econometrics is to adopt a row-normalized weighting matrix $W_t$ such that $\sum_{j=1}^n w_{t,ij} = 1, ~ \forall ~ i \in \{1, \dots, n\} $. In other words, the sum of row connections will be equal to one at each period of time, for each country. Indeed, the row-normalized matrix relies on different normalizing factors for each row, which can be easily tractable for time-invariant matrices. In a dynamic framework, as $\rho_t$ is unique while $W$ depends on $n$ row-normalization factors at each period, the estimation of the spatial interaction coefficient $\rho_t$ would be blurred.
+%However, in a dynamic framework, the absence of a unique re-scaling factor for the autoregressive parameter will lead to a misspecified model and blur the estimation of $\rho_t$.  
+%The motivation for this row-normalization is that if $W_t$ is row-normalized then $I_n - \rho_t W_t$ is nonsingular for all values of $\rho_t$ in the interval $\left[-1; 1\right]$.
+%Indeed the time-varying factor would not be able to properly capture the strength of the spatial interaction, as it will be affected by the time-varying normalization, induced by the row-normalization.\footnote{ For more insight regarding the normalization discussion, please refer to \cite{kelejian2010specification}} 
+%In a time-varying framework, we look for a stable scaling factor that is equivalent to the corresponding to the unnormalized weight matrix. Consequently, unless theoretical issues suggest a row-normalized weighting matrix, this approach will in general lead to a misspecified model.
+%However, as exposed in , ``\textit{in row-normalizing a matrix one does not use a single normalization factor, but rather a different factor for the elements of each row. Therefore, in general, there exists no corresponding re-scaling factor for the autoregressive parameter }''.
+In line with \cite{kelejian2010specification}, we adopt a spectral radius normalization of $W_t$, which is defined as follows. If $W^*$ is the original weighted matrix, then $W_t = W_t^*/\tau_t$ and $  \tau_t = \max \{ \mid \nu_{t1} \mid , \dots , \mid \nu_{tn} \mid \}$, where $\nu_{t1}, \dots, \nu_{tn}$ denote the eigenvalues of $W^*_t$.
+
+A second issue relates to the potential endogeneity bias induced by the dynamics of $W_t$. Such a bias would arise if the monetary policy rate affect trade connections contemporaneously. The consequences on our analysis are however limited for two main reasons: the evolution of the spatial weighting matrix over time and the data frequency. 
+
+In practice, the trade relationship across countries displays remarkable inertia across years even though we can notice differences when considering long time series of several decades of data.\footnote{We have developed a methodology to estimate the frequency of the evolution of trade connection in Appendix~\ref{app:endoConcerns}. Our results show that the transformation of trade connections is very slow (in comparison with the frequency of the entries $y_{jt}$), supporting our exogeneity assumption.} Assuming our $W_t$ matrix to be constant over a year should therefore be a reasonable assumption. An interesting case can happens if the dependence across policy rates is changing at a higher pace than $W_t$. If so, our estimation procedure should better identify the dependencies in central bank decisions stemming from the strength of the spillovers, $\rho_t$, than from the level of integration, $W_t$. Another advantage is that it mitigates the risk of endogeneity of the interaction matrix as discussed in \citet{wang2018information}.
+
+%In addition, $W_t$ is observed at an annual frequency, while monetary policy rates are captured at a monthly frequency. Given the delays in channelling monetary policy inclinations to economic agents, it is unlikely that short term monetary policy rates would significantly affect yearly trade connections. Although trade connections are not static, they certainly do not shift from one month to the next. 
+ 
+%In addition, we document 
+%Geographical proximity is often an exogenous measure of distance. Our economic distance metrics can raise some endogeneity concerns.
+%In an extreme case, if the weighting matrices $W_t$ were to change at a high frequency along with the spatial correlation $\rho_t$, we would face an endogeneity problem in the estimation. The DGP assumes that information contagion happens for given network channels.  If the underlying contagion network were to change as a result of monetary policy or information spillovers, then simultaneity will lead to biased estimates of the network effects. 
+%In order to minimize potential endogeneity concerns, it is common practice to use lagged weighting matrices. we use contemporary matrices because
+
+To estimate the dynamics of $\rho_t$, $\alpha_t$, $\beta_t$ and $\sigma_t^2$ in Equation~\ref{eq:timevaryingSAR}, we propose a novel approach based on semi-parametric local-kernel framework (See \ref{subsec:lksr}). This approach, which has not been applied to spatial model is quite simple and provides very good performance relative to more sophisticated spatial dynamic models.  To compare our model, we use the Generalized Autoregressive Score-Driven framework developped by \citet{blasques2016spillover} (see\ref{subsec:sdsr})
+% \subsection{Contagion channels}\label{subsec:contagion}
+%\textcolor{red}{Not take into account financial hub (Singapore, Switzerland, United Kingdom etc.) + contrepartie financier + proximité entre la finance et le trade (source)}
+%In what follows I use weighting matrices built with data on gross bilateral bank financial positions and bilateral foreign asset positions, obtained from the BIS and Hobza and Zeugner (2014), respectively.
+%The network structure is depicted in Figure \dots in 1990 and 2015. As a robustness check, I consider additional alternative weighting matrices, including geographic distance, relative GDP values, gross bilateral bank financial positions and bilateral foreign asset position.
+%one constructed from gross bilateral trade flows. 
+%Capital flows (ongoing): locational banking BIS, Felipa
+
+
+
+% sensitiveness vs increase in flows
+
+%\paragraph{Endogeneity concerns}
+
+
+\subsection{Estimation procedure: Local-Kernel Spatial Regressions}\label{subsec:lksr}
+
+Local-kernel regressions usually performs in a local manner, i.e., the value of the estimated coefficient at a query location (or time) is only influenced by the information within a narrow neighborhood of that position. This idea of local smoothing and local approximation is so natural that it has appeared in many branches of science. As an illustration, this method has been largely adopted in statistics \citep{loader2006local,nadaraya1964estimating, watson1964smooth} %, cleveland1988locally} 
+or in engineering \citep{brown1963smoothing, savitzky1964smoothing}.
+% also Katkovnik (1976,1985).
+
+%The approach is based on the local-kernel non/semi-parametric framework. 
+
+A famous application of the time-varying local-kernel regression is the \textit{time-varying rolling window OLS estimator}\footnote{In rolling-window OLS estimator, the kernel is constant}. It usually takes the following form \citep{INOUE2017}:
+
+\begin{equation}
+\hat{\beta}_T =  \left( \sum_{t=T-h/2}^{T+h/2} X_t X'_t \right)^{-1} \left( \sum_{t=T-h/2}^{T+h/2} X_t y_t \right),
+\end{equation}
+
+Where $h$ is the bandwidth (i.e., a scale factor, also called the window length). In order to estimate $\beta$ at time $T$, this method only takes into account the available information within a narrow neighborhood, from $T-h/2$ to $T+h/2$. More sophisticated methods adapt the weight of the information depending on its proximity to the estimation time $T$. Basically, it gives more weight to values closer to $T$, thanks to non-constant kernel.
+
+The main advantage of this methodology lies in its ability to reduce the probability of model overfitting \citep{ashley1980advertising}. It has become very popular in economics and finance to improve forecasting performance \citep{stock2003, stock2007}, particularly in presence of structural changes. In addition, local-kernel regressions are particularly suitable to estimate time-varying parameters.
+
+By the same token, we develop a time-varying local-kernel spatial semi-parametric regression. For each period $t$, we estimate a spatial dependence coefficient $\hat{\rho}_{t}$, a $k \times 1$-vector of regressor coefficients $\hat{\beta}_{t}$, an intercept coefficient $\hat{\alpha}_{t}$ and a variance coefficient $ \hat{\sigma}_{t}$. The global estimation process is given by:
+\begin{equation}
+\{ \hat{\rho}_{t}, \hat{\beta}_{t}, \hat{\alpha}_{t}, \hat{\sigma}_{t} \}   = \arg\max_{\rho, \beta, \alpha, \sigma} \sum_{\tau = t -h/2}^{t + h/2} l(\rho, \beta, \alpha, \sigma | y_{\tau}, X_{\tau}) K_h\left( t-\tau \right) ~~~~ \forall \, t
+\end{equation}   
+where $K_h (\cdot) = K ( \cdot / h )$ is the kernel function and is, as usually, chosen to be a smooth unimodal and symmetric function with a peak at 0. We impose an additional normalization condition such that $ \sum_{x} K(x) = 1 $.
+The log-likelihood function $l$ is given by\footnote{In the specific case where the disturbance vector $e_t$ is normally distributed, the log-likelihood function becomes:
+\begin{multline}
+l(\rho, \beta, \alpha, \sigma | y_t, X_t)
+= - \dfrac{1}{2\sigma^2} ( y_t - \rho W_t y_t - Z^{-1}_t \alpha \mathbf{1}_n - X_t \beta)^T ( y_t - \rho W_t y_t - \alpha \mathbf{1}_n - X_t \beta)  \\
+- n \log \left(\sigma\right)
+- \dfrac{n}{2} \log\left(2 \pi \right)
++ \log \mid I_n - \rho W  \mid 
+\end{multline}
+given that $\mid \sigma^2 I_n \mid = \sigma^{2n}$. 
+%The case for a Student distribution is exposed in Appendix
+}:
+\begin{multline}\label{eq:loglikLKSR}
+l(\rho, \beta, \alpha, \sigma | y_t, X_t) \equiv  \log p\left( y_t \mid \rho, \beta, \alpha, \sigma ; X_t \right) \\
+= \log p_e ( y_t - \rho W_t y_t - Z^{-1}_t \alpha \mathbf{1}_n - X_t \beta \mid  \sigma^2 I_n ; \lambda) + \log \mid I_n - \rho W  \mid .
+\end{multline}
+
+The performance of local-kernel estimations are influenced by window lengths and the shape of the kernel. As it depends less on the shape of the kernel $K$ than on the value of its bandwidth $h$, we opted for a standard kernel shape (i.e. the Epaechnikov kernel)\footnote{We tested three kind of kernel: (i) an uniform or constant kernel ($K(x) \propto I(|u| \leq 1)$); (ii) an Epanechnikov kernel ($K(x) \propto (1 - x^2) I(|u| \leq 1)$); and (iii) an Gaussian kernel ($K(x) \propto \exp \left( - x^2/2 \right)$). Monte-Carlo simulations and empirical results displays very similar results. For the sake of scarcity, we only report the estimation results with the Epanechnikov kernel.} and developed an optimization procedure to select the most appropriate bandwith.\footnote{Small values of $h$ lead to very spiky and volatile estimates, while larger $h$ values lead to oversmoothing. More generally, it may results in large mean square errors (MSE).} %Using the earliest data irrelevant to the present DGP may generate higher bias.} 
+%Hence, we only present result for an Epanechnikov kernel
+ 
+The optimal bandwidth is hence the result of a well-known trade-off between the bias and the variance, that is determined by a cross-validation process. Cross-validation, also called  out-of-sample testing, is a popular data-driven class of method to gauge model's predictive performance \citep{frydman1985, fryzlewicz2008normalized}.
+%for (i) assessing how the results can be generalized to an independent dataset or (ii) fixing an additional parameter of statistical analysis.It is mainly used to estimate how accurately a predictive model will perform in practice. 
+The optimal bandwidth is the value $h$ that minimizes the following cross-validation function:\footnote{Alternative cross-validation specifications, computed with the sum of likelihood functions, have been tested and exhibit similar results.}
+%\footnote{Other cross-validation functions are possible. For instance, we have tested a cross-valisation function based not on the mean square error but on the sum of the likelihood functions. Nevertheless, this kind of cross-validation function are less common. Moreover, Monte-Carlo simulation and empirical results perform very closely in both cases.}:
+\begin{equation}
+\hat{h} = \argmin_h CV(h) ~~~~ \text{where} ~~~~ CV(h) =  \dfrac{1}{(T-1-h)n}  \sum_{t = 1+h/2}^{T-h/2}   \sum_{i=1}^{n}  \left( y_{it} - \hat{y}_{it}^{-t}(h) \right)^2
+\end{equation}
+where $\hat{y}_{it}^{-t}(h)$ is a "leave-one-out" estimate of $y_{it}$, meaning that the estimate of $y_{it}$ does not take into account the observation at time $t$. \footnote{In other words, this estimate is based on information of periods $\tau~\in~\{t -h/2, \dots , t-1, t+1, \dots, t + h/2\}$. }
+%Excluding information at time $t$, we differentiate the $CV(h)$ from the mean square error (MSE). Cross validation outperforms residuals which do not give any indication about how accurate the learner-algorithm will predicts when it is asked to make new predictions for data it has not already seen.
+%Indeed, the MSE is defined as $MSE = \frac{1}{(T-1-h)n} \sum_{t = 1+h/2}^{T-h/2} \sum_{i=1}^{n}  \left( y_{it} - \hat{y}_{it} \right)^2$. Therefore, the minimization of the MSE with respect to $h$ lead to the choice of the minimal $h$ possible.}
+
+\subsection{Alternative estimation procedure: score-driven framework}\label{subsec:sdsr}
+
+
+In order to test and compare our estimation strategy, we introduce a recent estimation strategy based on the Generalized Autoregressive Score-driven framework \citep{creal2011dynamic, creal2013, harvey2013dynamic}. 
+%The score framework for time-varying parameters has been adopted successfully in a 	range of different empirical setting. 
+\footnote{See \url{www.gasmodel.com} for an exhaustive compilation attempt of papers on the Generalized Autoregressive Score-driven framework.} It exploits the scaled score of the conditional density $p_e$ to drive the time-variation in $\rho_t$. Based on \cite{blasques2016spillover} and \cite{ catania2017dynamic}, the updating equation determining the dynamics of  $\rho_t$, $\alpha_t$, $\beta_t$ and $\sigma_t^2$ in Equation~\ref{eq:timevaryingSAR} are given by
+\begin{align}
+\rho_t = h^\rho \left( \tilde{\rho}_t  \right), \hspace*{2em}  \tilde{\rho}_t &= \omega^\rho + A^\rho s_{t-1}^\rho + B^\rho \tilde{\rho}_{t-1} \label{eq:autoregressiveSDSR1} \\
+\alpha_t = h^\alpha \left( \tilde{\alpha}_t  \right), \hspace*{2em} \tilde{\alpha}_t &=  \omega^\alpha + A^\alpha s_{t-1}^\alpha + B^\alpha \tilde{\alpha}_{t-1} \\
+\beta_t = h^\beta \left( \tilde{\beta}_t  \right), \hspace*{2em} \tilde{\beta}_t &=  \omega^\beta + A^\beta s_{t-1}^\beta + B^\beta \tilde{\beta}_{t-1} \\
+\sigma^2_t = h^\sigma \left( \tilde{\sigma}_t  \right), \hspace*{2em} \tilde{\sigma}_t &=  \omega^\sigma + A^\sigma s_{t-1}^\sigma + B^\sigma \tilde{\sigma}_{t-1} \label{eq:autoregressiveSDSR4}
+\end{align} 
+where $\kappa = \{ \tilde{\rho}_0, \omega^\rho, A^\rho, B^\rho, 
+\tilde{\alpha}_0, \omega^\alpha, A^\alpha, B^\alpha,
+\tilde{\beta}_0, \omega^\beta, A^\beta, B^\beta,  
+\tilde{\sigma}_0, \omega^\sigma, A^\sigma, B^\sigma \}$ 
+are fixed unknown parameters, and $s_t^\rho = S_t (\tilde{\rho}_t) \nabla_t^\rho $ is the scaled score function (idem for $\alpha_t$, $\beta_t$ and $\sigma_t^2$). The scaled score function of $\tilde{\rho}$ is defined as the multiplication of a local scaling factor $S_t (\tilde{\rho}_t)$ (so depending of $\tilde{\rho}_t$) by the first derivative of the predictive log-likelihood function at time $t$ with respect to $\tilde{\rho}_t$, noted $\nabla_t^\rho \equiv \left( \frac{\partial l_t}{\partial \tilde{\rho}_t}  \right) = \left( \frac{\partial l_t}{\partial \rho_t}  \right) . \left( \frac{\partial \rho_t}{\partial \tilde{\rho_t}} \right)$, where
+\begin{equation} \label{eq:loglik}
+l_t(\kappa) \equiv  \log p\left( y_t \mid \kappa \right) = \log p_e ( y_t - \rho_t W_t y_t - Z^{-1}_t\alpha_t \mathbf{1}_n - X_t \beta_t , \sigma_t^2 I_n ; \lambda) + \log \mid I_n - \rho_t W  \mid 
+\end{equation}
+For the sake of simplicity, through this paper, we use unit scaling, namely that $S_t  (\tilde{\rho}_t) \equiv 1$, such that $s_t^\rho = \nabla_t^\rho $ (idem for $\alpha_t$, $\beta_t$ and $\sigma_t^2$).
+In order to estimate $\hat{\kappa}$ we use a maximum likelihood procedure such that
+$\hat{\kappa} = \arg\max_\kappa L(\kappa) $ where $L(\kappa) = \sum_{t=1}^{T} l_t(\kappa)$. 
+% Details on the implementation of this method can be found in Appendix~\ref{app:gasMethod}.
+
+\section{Results} \label{sec:results}
+
+This section discusses the main results of the paper. Section \ref{subsec:monteCarloSimulations} presents and analyzes the statistical properties of the different estimation procedures, while the empirical results regarding monetary policy spillovers are detailed in Section \ref{subsec:empiricalApplication}.
+
+%Results are mainly based on Monte Carlo simulations. 
+%The dynamics of the connection networks is presented. Main results concerning the spatial correlation parameters are discussed. 
+
+\subsection{Monte Carlo simulations}\label{subsec:monteCarloSimulations}
+
+The two frameworks aforementioned share their own pros and cons, that are reported in  % They are mainly based on theoretical considerations and Monte-Carlo simulation analysis. 
+Table~\ref{tab:comparison}.
+To assess the performance of the two time-varying spatial estimates in filtering out different dynamic patterns for the spatial dependence parameter, we conduct a simulation study. 
+% In this study, we also investigate whether the MLE is well-behaved and approximately normally distributed\footnote{Based on Monte Carlo study and theoretical results, \cite{blasques2016spillover} states that the SDSR model have, in larger samples, normally distributed disturbance vectors.}. 
+The pattern of this experiment is similar to and inspired from the ones in \cite{engle2002dynamic} and \cite{blasques2016spillover}. %\footnote{In particular, we consider a constant ( ρ = 0 . 9); sine ( ρ t = 0 . 5 + t 0 . 4 cos ( 2 π t / 200 ) ); fast sine ( ρ t = 0 . 5 + 0 . 4 cos ( 2 π t / 20 ) ); step function ( ρ t = 0 . 9 − 0 . 5 ∗ I ( t > T / 2 ) ); and ramp ( ρ t = mod ( t / 200 ) ).}
+In addition, we tested more sophisticated configuration with different structural changes. In this subsection, we summarize main results based on simulations.
+
+
+% To limit the complexity of the study, we consider a time-varying spatial lag model (Equation~\ref{eq:timevaryingSAR}) without regressors. We set the sample size to realistic values given the empirical application in Section~\ref{subsec:empiricalApplication}. The DGP considered is:
+
+% \begin{equation}\label{eq:dgpMonteCarlo}
+% y_t = Z_t e_t, \hspace*{3em} e_t \sim \mathcal{N}(0,\sigma^2 I_n),
+% \end{equation}
+% where $Z_t = (I_n - \rho_t W_t)^{-1}, t = 1, \dots, T$, with cross-sectional dimension $n=20$ and with disturbance variance $\sigma^2 = XXX$. 
+% The spatial weight matrix $W_t$ is specified similar to the row-normalized cross-border exposures of the financial sectors of European countries as used in our empirical application. 
+% We simulate 250 data sets according to Equation~\ref{eq:dgpMonteCarlo} using five processes with different dynamic patterns for the spatial dependence parameter.
+
+% five processess: sine, step, ramp, frequency changes
+
+\begin{table}[htbp!]
+	\centering
+	\begin{tabular}{ccc}
+		\hline 
+		& Score-Driven Spatial Regression & Local-Kernel Spatial Regression \\ 
+		\hline \hline
+		\# parameters  & 12~p., high parsimony & 4~p. $\times$ T, low parsimony \\ 
+		\hline 
+		optimization & very high, impossibility to & low,  locally optimal\\ 
+		complexity &  assert global maximum  & \\ 
+		\hline 
+		error sources & convergence issues & overfitting (if $h$ too small) \\ 
+		& outliers (global consequences) & outliers (local consequences) \\ 
+		&  oversmoothing &  \\ 
+		& structural changes &  \\ 
+		\hline 
+		inference & by iterations \citep{blasques2016sample} & very complex, no reference \\ 
+		\hline 
+	\end{tabular} 
+	\caption{Comparison between Local-Kernel and Score-Driven Spatial Regressions}\label{tab:comparison}
+\end{table}
+
+% add: key parameter: h, kernel, etc.
+% In cases of both estimations procedure, the spatial correlation parameters $\rho_t$ are able to capture the patterns of the simulated DGPs quite accurately. % (see Fig. XXX for the LSKR and Fig. XXX for the SDSR). 
+% Concerning the LKSR procedure, \textcolor{red}{COMPLETE}
+
+
+The two estimation procedures capture accurately the general patterns of the simulated DGPs for the spatial correlation parameter $\rho_t$. Yet, both estimation procedures perform better in presence of strong cross-sectional correlation.
+For each path, the estimate $\hat{\rho}_t$ is systematically very close to the real value $\rho_t$ when this latter takes on high values ($\rho_t \approx 0.8$) relative to periods where real value $\rho_t$  takes on small values ($\rho_t \approx 0.2$).
+In other words, the estimation variance of $\hat{\rho}_t$, $\sigma^2_{\hat{\rho},t}$ is inversely proportional to the value of  spatial correlation $\rho_t$ itself.
+More intuitively, the signal present in strongly cross-sectionally correlated data $y_t$ is much more apparent than that in weakly correlated data.
+
+However, the score-driven approach (SDDR) is subject to two additional over-smoothing issues. First, the SDSR tends to over-smooth when frequency changes: if the frequency of $\rho_t$ varies over different subsamples, its estimation is biased and lead to over-smoothing high-frequency changes. This is directly related to the stability of $\hat{\kappa}$ over the entire sample (See Equation~\ref{eq:autoregressiveSDSR1} to Equation~\ref{eq:autoregressiveSDSR4}). Second, the SDSR is subject to temporal asymmetry: as the data-driven process is based on autoregressive functions, the estimates of $\hat{\rho}_t$ are forward-looking in time, leading to some biases and transition periods in the presence of abrupt changes of $\rho_t$.
+
+
+Another relevant difference between these two estimation procedures is their degree of complexity. The SDSR requires solving a complex non-linear numeric optimization problem whereas the local kernel (LKSR) relies on a simple local estimation problem. As a consequence, solving the maximum likelihood optimization problem of the SDSR (Equation~\ref{eq:loglik}) may lead to a local maximum, and therefore to incorrect estimations. Conversely, as the LKSR imposes a large number of parameters, it is more accurate. However, as it is unparsimonious, it can lead to data overfitting over a short horizon.
+
+% \subsection{Comparison between LKSR and SDSR}
+
+Based on a large set a simulation scenario, according to mean-squared errors and visual comparisons, the Local Kernel spatial regression seams more robust and tends to outperform the score-driven procedure in signal reconstruction.
+
+
+%faiblesse du LKSR: une unique fenêtre pour des variables avec des fréquences potentiellement différentes + la CV va prendre en compte davantage la fréquence de la variable explicative la plus importante plutot que la variable d'intérêt de l'analyse
+
+\subsection{Empirical results} \label{subsec:empiricalApplication}
+
+This section details the results of our estimations based on real data. As described in Section \ref{subsec:dynamicIdentificationIssues}, the spillovers are driven by two components: (i) economic integration among world economies, as captured by $W_t$ in the model and (ii) the strength of the dependence to neightboring economies as measured by the $\rho_t$ parameter. We first discuss how international trade relationship evolved over the sample and next turn to time-varying estimation of the spatial lag parameter. 
+
+\paragraph{Increasing economic integration through international trade.}
+
+For the sake of clarity, we break down the sample into four sub-periods. The Figure \ref{fig:networks} displays the trade-based interaction scheme across countries.\\
+Firstly, as expected, some core countries play a central role in international trade. The three main core monetary areas are the United States (USA) and the European Monetary Union (EMU). A second layer of less influential but significant players is composed of Japan (JPN), the United Kingdom (GBR), Canada (CAN), Mexico (MEX) and, to a smaller extent, Switzerland (CHE). The Japanese influence has decreased over time, while that of Mexico has emerged. The significance of the United Kingdom and Canada is large and stable over the considered periods. 
+% The United States plays a more significant role in the network than the EMU not only because their connections are more significant, but also because they have significant links with other major actors as the United Kingdom, Japan
+Besides, Bangladesh (BGD), India (IND) and New Zealand (NZL) are more weakly interconnected than others.
+
+
+{
+\begin{figure}[htbp!] \vspace*{-9em}
+	\centering
+	{
+	\begin{minipage}{.47\textwidth}
+		\centering
+		\hspace*{-11em}
+		\includegraphics[scale=0.8]{\FigPath/networks/set19/networkGraphStyle5_1990.pdf}\vspace*{-4em}
+		 (a) 1990
+		\label{fig:network1990}
+	\end{minipage}%
+	\hspace*{.05\textwidth}
+	\vspace*{-3em}
+	\begin{minipage}{.47\textwidth}
+		\centering
+		\hspace*{-7em}
+		\includegraphics[scale=0.8]{\FigPath/networks/set19/networkGraphStyle5_2000.pdf}\vspace*{-4em}
+		(b) 2000
+		\label{fig:network2000}
+	\end{minipage}
+	} 
+	{
+	\begin{minipage}{.47\textwidth}
+		\centering
+		\hspace*{-11em}
+		\includegraphics[scale=0.8]{\FigPath/networks/set19/networkGraphStyle5_2010.pdf}\vspace*{-4em}
+		(c) 2010
+		\label{fig:network2010}
+	\end{minipage}%
+	\hspace*{.05\textwidth}
+	\begin{minipage}{.47\textwidth}
+		\centering
+		\hspace*{-7em}
+		\includegraphics[scale=0.8]{\FigPath/networks/set19/networkGraphStyle5_2017.pdf}\vspace*{-4em}
+		(d) 2017
+		\label{fig:network2017}
+	\end{minipage}
+	\caption{Bidirectional weighting matrices built on gross bilateral trade. ISO3 acronyms can be find in Table~\ref{tab:data}. Links lower than 0.1~\% the biggest link are not plotted.} \label{fig:networks}
+	}
+\end{figure}
+}
+
+
+Secondly, the representation of trade connection exhibits reasonably stable contagion channels. Indeed, the shape of the international trade between monetary areas analysed do not substantially change between 1987 and 2017. This is consistent with the view that the global influence of a country on monetary policies of their neighbourhood did not significantly evolve over the last three decades. %As exposed in Subsection~\ref{subsec:dynamicIdentificationIssues}, this property is worthwhile as it make us confidence that these matrices $W_{\text{trade,t}}$ can be considered as exogenous for the estimation of the spatial dependence parameter $\rho_t$.
+
+Thirdly, the integration process occurring during the 1990s and the 2000s is brought in light thanks to Figure~\ref{fig:networks}. From 1987 to 2017, we observe that the number of significant links increases. For instance, Turkey (TUR) has only six links in 1990, while it was substantially connected to seven other areas in 2000, 12 in 2010 and 14 in 2017. The same pattern can also be observed for the Philippines (PHL), Hungary (HUN), Mexico (MEX), South Africa (ZAF) and India (IND). %Others are concerned with a less significant magnitude. 
+An other manifestation of the intensification of the economic integration is the change in the relative magnitude of the two following links: USA-MEX and USA-JPN. As a result of the North American Free Trade Agreement (NAFTA), international trade between the USA and Mexico increased significantly. On the other side, Japan  participated to regional integration processes making it less dependent from the United States.
+The increase in the economic integration among world economies is also captured by the sum of the total international trade, which has nearly quadrupled for our sample over the 1987-2017 period.\footnote{Taking 1987 as a normalisation reference, the biggest eigenvalues used to normalised weighting matrices are 2.02 in 1995, 2.98 in 2000, 3.64 in 2005, 3.71 in 2010 and 4.08 in 2017.}
+
+\paragraph{Increasing aggressiveness in response to spillovers}
+
+Our main results are reported in Figure~\ref{fig:resultsBaseline}. The left panel displays the value of the estimated spatial parameter $\rho_t$, which captures the intensity or the aggressiveness of monetary policy rates in response to international monetary policy spillovers, for the two time-varying spatial regression procedures. The top-right and the down-right panel present the time-varying standard deviation and common factor, respectively.\\
+
+The results of our empirical strategy highlight the strength of the response to monetary policy rates of neighboring economies, as measured by the $\rho_t$ parameter. It indicates that monetary policy rates are positively affected by international policy rates and also suggests that monetary areas have partially lost their monetary policy autonomy through trade connections.\\
+
+The value of $\rho_t$ evolves from $0.4$ in 1987 to nearly $0.8$ in 2013, for the two estimation procedures. As aforementioned, we notice the over-fitting pattern of the Score-Driven Spatial approach, relative to the local kernel estimation, which is more appropriate to capture short term dynamics
+in presence of structural changes of monetary policy rates, as in our case. The two procedures reveal an increasing aggressiveness of monetary policy response to monetary policy rate spillovers. However, the local-kernel estimation captures two salient period, for which we observe a decrease in the sensitiveness to international spillovers : 2004-2006 and since 2015. During these two periods, $W_t$ is increasing, while $\rho_t$ exhibit a decreasing pattern, meaning that the trend toward more economic integration trough trade is not always associated with an increasing sensitiveness to international monetary policy spillovers. 
+
+Regarding the time-varying standard deviation ($\hat{\sigma}_t$) and common trend displayed in right panels, we observe that both methods are able to capture the common factor and the standard deviation of monetary policy interest rates over our sample.
+%Figure~\ref{fig:resultsBaseline} also exhibits the standard deviation  obtained with LKSR and SDSR as well as the cross-sectional standard deviation of $y_t$ over time. The bottom-right panel displays the common factor $\hat{\alpha}_t$ and the mean of $y_t$ over time. Our two identifications are able the reproduce the same dynamics that standard indicators (standard deviation and mean).
+%The cross-sectional variance, as well as the common factor of interest rates, have a decreasing trend. 
+%In addition, we notice that the standard deviation estimate $\hat{\sigma}_t$ abruptly changes overtime (mainly before 2003).
+
+%The main empirical result is that the intensity of network connection increases over time (see Figure~\ref{fig:resultsBaseline}). In the end of 1980s, the monetary policy spillovers was already impacting with spatial correlation estimates around $\rho_{t=1987} = 0.4$. These spillovers increase mainly between 2000 and 2010. During the period 2010-2015, these spillovers was very ample. The spatial correlation was around $\rho_t \approx 0.75$. 
+ 
+\begin{figure}[htb!]
+	{\centering
+	\includegraphics[scale=0.28]{\FigPath/results/SET2-lastResults2.png}
+	\caption{Spatial correlation of monetary policy rates over time -- baseline dataset}}\label{fig:resultsBaseline}
+	\vspace*{1em}
+	{\scriptsize  For each panel, green lines (red lines) report estimated parameters of LKSR (SDSR) processes. The left-hand panel shows the estimations of the spatial correlation parameters $\rho_t$. 
+	%We observe a substantial estimation which increases over our sample. 
+	The top-right panel displays the standard deviation $\sigma_t$ (the black line is the cross-sectional standard deviation of $y_t$ over time). The bottom-right panel exhibits the common factor $\alpha_t$ (the black line is the mean of $y_t$ over time). %The cross-sectional variance, as well as the common factor of interest rates, have a decreasing trend.
+	}
+\end{figure}
+
+
+%In order to increase our confidence in this considerable trend, Figure~\ref{fig:resultsBaseline} exhibits estimation results obtained via LKSR and SDSR procedures. In both cases, our results indicate that spillovers are sizable and that they substantially estimate which increases over our sample.
+
+%As aforementioned in Subsection~\ref{subsec:monteCarloSimulations}, the LKSR is more adapted to avoid oversmoothing occurring with SDSR. Moreover, this estimation procedure is better in presence of structural changes in data as in our case. On the basis of the LKSR estimations and an US-centered interpretation, spillovers decreased before the Dot-com bubble to increase after. This pattern is reiterated few years after: monetary spillovers decreased before 2008 and then notably increased since the Global Financial Crisis. This indicator eventually indicates that spillovers are decreasing.
+
+
+
+
+
+\paragraph{Unipolar vs Multipolar}
+
+In order to empirically assess the \textit{multipolar hypothesis}, which asserts that monetary spillovers are the result of global interdependencies,\footnote{As opposed to the dominance of a unique monetary area.} we develop a straightforward statistical test based on the construction of the spatial matrix$W_t$.\\
+Let us denote by $W_{\text{trade},t}$, the time-varying international trade matrix, which has been defined and used previously. We also define $W_{US,t}$ as the US-centered spatial matrix:
+\begin{equation}
+W_{US,t; i,j} = \begin{cases} ~~  W_{\text{trade},t; i,j}, & \mbox{if } j = j_{US}, \\ ~~ 0, & \mbox{else, } \end{cases}
+\end{equation}
+where $j_{US}$ is the column number associated with the United States.
+Therefore $W_{US,t}$ represent a spatial matrix, in which the Federal Reserve influences the rest of world, while no other countries affect the American monetary policy. For tractability, the proximity to the US is also measured through trade connections.\footnote{We have also considered alternative specifications without finding different results. As an illustration, $W_{US,t}^{01}$ can be defined such that values are equal to 1 if there are associated with the United States and zero otherwise. Results are available upon request to the authors.}\\
+A time-varying matrix $W_{\gamma,t}$ is defined as a linear combination of these two matrices, $W_{\gamma,t} = \gamma W_{US,t} + (1-\gamma) W_{\text{trade},t} $, where the weight of each matrix in the determination of the resulting spatial matrix is given by $\gamma \in \{ 0 , 1 \}$. Accordingly, if $\gamma$ takes the value 0 (1), it means that a multipolar (US-Centered) spatial matrix is a better representation of monetary policy rates (See Figure~\ref{fig:networks}).\\
+To determine the optimal parameter $\gamma_{opt}$, we perform a log-likelihood comparison of models defined by Equation~\ref{eq:timevaryingSAR} with different spatial matrices in function of $\gamma$. Accordingly, the optimal value $\gamma_{opt}$ is obtained from the maximization of the total log-likelihood function:\footnote{A further development will consist of including a dynamic factor $\gamma_t$ in Equation~\ref{eq:timevaryingSAR}. This requisites precaution and Monte Carlo simulations in order to avoid identification issues.}
+\begin{equation}
+    \gamma_{opt} = \argmax_{\gamma} L(\gamma) ~~~~~ \text{where} ~~~~~ L(\gamma) = \sum^T_{t=1} \log \left[ p(y_t \mid \gamma ; \rho_t, \beta_t, \alpha_t, \sigma_t)  \right].
+\end{equation}
+where the function $p$ can be straightforwardly derived from Equation~\ref{eq:loglikLKSR}.
+
+The Figure~\ref{fig:loglikGammaAllSet} report the values of the log-likelihood $L(\gamma)$ depending on the value of $\gamma$. We clearly observe that this function is monotonically decreasing, meaning that $\gamma_{opt} = 0$. We are therefore confident that  monetary policy spillovers are better modeled with multipolar interconnection. This result clearly support the implementation of spatial econometric techniques to evaluate the influence of monetary policy rate spillovers.
+
+\begin{figure}[htb!] 
+	{\centering
+	\includegraphics[scale=0.5]{\FigPath/loglikPointRangeGammaUSWeightMatrix_allSet.pdf}
+	\caption{Multipolar spillovers, a better estimation procedure.} \label{fig:loglikGammaAllSet}
+	\vspace*{1em}
+	}
+	{\scriptsize Goodness of fit comparison via log-likelihood values $L(\gamma)$: from 1987 to 2017; $W_{\gamma} = \gamma W_{US} + (1-\gamma) W_{\text{trade}}$; increment of 0.05.}
+\end{figure}
+
+
+% {
+% \begin{figure}[htb!] 
+% 	{\centering
+% 	{
+% 	\begin{minipage}{.47\textwidth}
+% 		\centering
+% 		\hspace*{-5em}
+% 		\includegraphics[scale=0.58]{\FigPath/loglikPointRangeGammaUSWeightMatrix_allSet.pdf}
+% 		 {(a)~$W_{\gamma} = \gamma W_{US} + (1-\gamma) W_{\text{trade}}$ \hspace*{5em}}
+% 		\label{fig:loglikPointRangeGammaUSWeightMatrix_allSet}
+% 	\end{minipage}%
+% 	\hspace*{.05\textwidth}
+% 	\vspace*{-1em}
+% 	\begin{minipage}{.47\textwidth}
+% 		\centering
+% 		\hspace*{-1em}
+% 		\includegraphics[scale=0.58]{\FigPath/loglikPointRangeGammaUS0ou1_allSet.pdf}
+% 		{\hspace*{5em}(b)~$W_{\gamma}^{01} = \gamma W_{US}^{01} + (1-\gamma) W_{\text{trade}}$}
+% 		\label{fig:loglikPointRangeGammaUS0ou1_allSet}
+% 	\end{minipage}
+% 	} 
+% 	\caption{Multipolar spillovers, a better estimation procedure.} \label{fig:loglikGammaAllSet}
+% 	\vspace*{1em}
+% 	}
+% 	{\scriptsize Goodness of fit comparison via log-likelihood values $L(\gamma)$: from 1987 to 2017; two different combination matrices $W_{\gamma}$ and $W_{\gamma}^{01}$; increment of 0.05.}
+% \end{figure}
+% }
+
+
+In addition, we examine whether the influence of the Federal Reserve varies over time (between 1987 and 2017). To do so, we decompose our sample into four sub-periods and perform the same analysis: 1987-1995, 1995-2005, 2005-2015 and 2014-2017. The results of these estimates are reported in  Figure~\ref{fig:loglikGammaSubSample}. The optimal weight of $\gamma_{opt}$ varies over time and takes the values 0.95 and 0.8 during the two first periods and 0 for the last two periods, as it is for the entire sample. This suggests that the singularity of the Federal Reserve in term of monetary policy influence on their neighborhood has diminished overtime. It seems that the Federal Reserve was more prevalent in the 1990s but has lost its key position around the turn of the millenium.
+
+{
+\begin{figure}[htbp!] \vspace*{-4em}
+	{\centering
+	{
+	\begin{minipage}{.47\textwidth}
+		\centering
+		\hspace*{-5em}
+		\includegraphics[scale=0.58]{\FigPath/loglikPointRangeGammaUSWeightMatrix_1990.pdf}
+		 (a)~1987-1995
+		\label{fig:loglik1990}
+	\end{minipage}%
+	\hspace*{.05\textwidth}
+	\vspace*{-1em}
+	\begin{minipage}{.47\textwidth}
+		\centering
+		\hspace*{-1em}
+		\includegraphics[scale=0.58]{\FigPath/loglikPointRangeGammaUSWeightMatrix_2000.pdf}
+		(b)~1995-2005
+		\label{fig:loglik2000}
+	\end{minipage}
+	} 
+	{
+	\begin{minipage}{.47\textwidth}
+		\centering
+		\hspace*{-5em}
+		\includegraphics[scale=0.58]{\FigPath/loglikPointRangeGammaUSWeightMatrix_2010.pdf}
+		(c)~2005-2015
+		\label{fig:loglik2010}
+	\end{minipage}%
+	\hspace*{.05\textwidth}
+	\begin{minipage}{.47\textwidth}
+		\centering
+		\hspace*{-1em}
+		\includegraphics[scale=0.58]{\FigPath/loglikPointRangeGammaUSWeightMatrix_2017_1.pdf}
+		(d)~2014-2017
+		\label{fig:loglik2017}
+	\end{minipage}
+	}
+	}
+	\caption{How the influence of the U.S. evolves? From unipolar to multipolar spillovers} \label{fig:loglikGammaSubSample}
+	\vspace*{1em}
+	{\scriptsize Goodness of fit comparison via log-likelihood values $L(\gamma)$ of four subperiods: combination matrices $W_{\gamma} = \gamma W_{US} + (1-\gamma) W_{\text{trade}}$; increment of 0.05.}
+\end{figure}
+}
+
+
+
+
+
+
+%\subsection{Trade vs Financial Networks}
+%
+%\lipsum[1]
+%
+%\subsection{Capital Account and Exchange Rate Policies}
+%
+%\lipsum[1]
+
+
+
+
+
+\section{Robustness} \label{sec:robustness}
+
+Having established this paper's core results, this section shortly discusses a series of robustness exercises. The main results concerning the increasing aggressiveness in response to spillovers are robust to sample specifications. Indeed, above-presented results concern a set of 19 countries in order to have a long-term perspective. If we adopt a shorter perspective, we can expand the cross-sectional dimension of our dataset and cover 33~countries, from 1996 to 2017. The Figure~\ref{fig:resultsDataset33} displays the estimation results over this sample, which are in line with previous interpretations and tend to confirm that spillovers are sizable and substantially increased over the period. 
+This suggests that monetary areas have partially lost their monetary policy autonomy through trade connections. 
+More specifically, the increasing and decreasing trends of the LSKR estimates happen during same periods.
+
+\begin{figure}[htb!]
+	{\centering
+	\includegraphics[scale=0.28]{\FigPath/results/SET1-lastResults2.png}
+	\caption{Spatial correlation of monetary policy rates over time -- dataset with 33 countries}\label{fig:resultsDataset33}
+	}
+	\vspace*{1em}
+	{\scriptsize  For each panel, green lines (red lines) report estimated parameters of LKSR (SDSR) processes. The left-hand panel shows the estimations of the spatial correlation parameters $\rho_t$. 
+	%We observe a substantial estimation which increases over our sample. 
+	The top-right panel displays the standard deviation $\sigma_t$ (the black line is the cross-sectional standard deviation of $y_t$ over time). The bottom-right panel exhibits the common factor $\alpha_t$ (the black line is the mean of $y_t$ over time). %The cross-sectional variance, as well as the common factor of interest rates, have a decreasing trend.
+	}
+	\ \\ \
+\end{figure}
+
+
+
+
+
+\begin{table}[htb!]
+    \centering
+    \begin{tabular}{l|cccc}
+         Matrices &  \multicolumn{2}{c}{International trade $W_{\text{trade},t}$} & \multicolumn{2}{c}{Geography $W_{\text{geo},t}$}  \\
+         \hline 
+         log-likelihood $L$  &  \multicolumn{2}{c}{\textbf{-24325.41}} & \multicolumn{2}{c}{-24505.51} \\
+        %  \hline 
+        %  \hline 
+        %  Matrices &  \multicolumn{4}{c}{$W_{\gamma,t} = \gamma W_{US,t} + (1-\gamma) W_{\text{trade},t}$} \\
+        %   &  $\gamma = 0.25$ &  $\gamma = 0.50$ &  $\gamma = 0.75$ &  $\gamma = 1$ \\
+        %   \hline
+        %  log-likelihood $L(\gamma)$  &  -24343.11 & -24369.35 & -24412.6 & -24463.53 \\
+        %  \hline 
+        %  \hline 
+        %  Matrices &  \multicolumn{4}{c}{$W_{\gamma,t} = \gamma W_{US,t}^{01} + (1-\gamma) W_{\text{trade,t}}$} \\
+        %   &  $\gamma = 0.25$ &  $\gamma = 0.50$ &  $\gamma = 0.75$ &  $\gamma = 1$ \\
+        %   \hline
+        %  log-likelihood $L(\gamma)$  &  -24358.25 & -24424.48 & -24568.19 & -24517.37 \\
+        %  \hline 
+    \end{tabular}
+    \caption{Goodness of fit comparison between trade or geographical distance connections. %some empirical specifications considered. 
+    The largest log-likelihood value is made bold. $L \equiv \sum_t l_t = \sum_t l(\hat{\rho}, \hat{\beta}, \hat{\alpha}, \hat{\sigma} \mid y_t, X_t) $.}
+    \label{tab:loglikComparison}
+\end{table}
+
+% $L \equiv \sum_t l_t = \sum_t l(\hat{\rho}, \hat{\beta}, \hat{\alpha}, \hat{\sigma} \mid y_t, X_t) $
+
+Another way to examine the robustness is to test whether the international trade weighting matrix is a better spatial distance matrix to capture spillovers dynamics compared to a geographical distance matrix. The Table~\ref{tab:loglikComparison} reports the log-likelihood values of different specifications. The values of the first row supports that international trade connections are more suitable to capture monetary spillovers than geographical matrices.
+
+
+
+
+
+% \subsection{More countries but less periods}
+
+
+
+
+
+
+% \subsection{Different weighting matrices}
+
+% - le modèle basé sur le commerce international est meilleur (au sens de la log-lik) que la géographie: Table 2
+
+
+
+% In order to test the robustness and confirm the aforementioned interpretation concerning the impact of connections, we develop four economic-proximity
+% indicators:: (i) geographical distance, (ii) international trade, (iii) international banking, (iv) FDI flows.
+
+
+
+% \subsection{Additional regressors}
+
+\section{Conclusion}\label{sec:conclusion} 
+
+This paper has investigated the existence and the temporal changes of monetary policy spillovers across
+monetary areas. 
+%To do that, we focus the analysis on monetary policy interest rates and have treating them as potentially endogenous. 
+%This in taking into account the network structure of international trade linkages. 
+We also have proposed a new model for estimating time-varying spatial dependence coefficient in panel datasets: the Local-Kernel Spatial Regression procedure. Some of its statistical properties  are discussed and compared to the Score-Driven framework developed by \cite{blasques2016spillover}. 
+
+
+%\paragraph*{Main results}
+
+We have presented evidence that spillovers are sizable and notably increased since the 2008 Global Financial Crisis.
+The existence of these spillovers suggests that one potentially important channel for the transmission of shocks are the endogenous reactions to the monetary policy of central banks in neighboring economies. Accordingly, monetary policy rate spillovers may represent significant threats to the achievement of domestic objectives of monetary policy authorities. Our results tend to suggest that countries have partially lost their monetary policy autonomy through trade connections.  
+
+In addition, we find that monetary  policy  spillovers  captured  by  the  dynamic  spatial  autoregressive regression are better modeled by multipolar interconnections than by a sensitiveness to the Federal Reserve monetary policy. Yet, subperiod analysis suggest that the influence  of  the  Federal  Reserve was major in the 1990s but have diminished around the turn of the millenium.
+In the aftermath of the crisis, our result supports the existence of a multipolar rather than unipolar system of central bank decisions.
+
+% \paragraph*{Limits and possible extensions}
+
+
+
+% Let us end while outlining that \dots
+
+
+%================================== BIBLIOGRAPHY ==============================================
+
+%\cite{*}
+% \addcontentsline{toc}{section}{References}
+% \bibliographystyle{\BibPath/te} 
+\bibliographystyle{te} 
+% \bibliographystyle{plain}
+\bibliography{bibliographie} 
+
+
+%==================================== APPENDIX ================================================
+
+% \appendix
+% \section{Proofs}
+% OR
+\section{Appendix}
+
+% \subsection{Sample and Data Description}\label{app:countriesSet}
+
+\subsection{Sample}\label{app:countriesSet}
+
+Table~\ref{tab:data} provides some useful information about samples.
+
+\begin{table}[htbp!]
+    \vspace*{-2em}
+	\centering
+	\footnotesize
+	\begin{tabular}{lccc}
+		\hline 
+		Monetary area & ISO code & Interest rates & benchmark \\ 
+		\hline 
+		Argentina & ARG & $\{ 03/1989; 01/2018 \}$ & NO \\
+		Australia & AUS & $\{ 01/1968; 04/2018 \}$ & YES \\ 
+		Azerbaijan & AZE & $\{ 12/1992; 09/2018 \}$ & NO \\ 
+		Bangladesh & BGD & $\{ 12/1971; 09/2018 \}$ & YES \\ 
+		Brazil & BRA & $\{ 07/1986; 09/2018 \}$ & YES \\ 
+		Canada & CAN & $\{ 01/1956; 04/2018 \}$ & YES \\ 
+		Chile & CHL & $\{ 05/1995; 09/2018 \}$ & NO \\
+		Colombia & COL & $\{ 03/1995; 09/2018 \}$ & NO \\ 
+		Croatia & HRV & $\{ 02/1993; 01/2018 \}$ & NO \\
+		Czech Republic & CZE & $\{ 03/1993; 02/2018 \}$ & NO \\ 
+		Denmark & DNK & $\{ 02/1946; 09/2018 \}$ & YES \\ 
+		Eurozone\footnote{test} & EMU & $\{ 01/1960; 09/2018 \}$ & YES \\
+		Hungary & HUN & $\{ 02/1987; 02/2018 \}$ & YES \\
+		Israel & ISR & $\{ 08/1993; 09/2018 \}$ & NO \\
+		Indonesia & IDN & $\{ 03/1989; 09/2018 \}$ & NO \\
+		India & IND & $\{ 02/1946; 05/2018 \}$ & YES \\
+		Japan & JPN & $\{ 02/1946; 09/2018 \}$ & YES \\
+		Korea (Republic of) & KOR & $\{ 03/1989; 09/2018 \}$ & NO \\
+		Malaysia & MYS & $\{ 03/1989; 08/2018 \}$ & NO \\
+		Mexico & MEX & $\{ 08/1975; 09/2018 \}$ & YES \\
+		New Zealand & NZL & $\{ 12/1973; 09/2018 \}$ & YES \\
+		Norway & NOR & $\{ 01/1964; 02/2018 \}$ & YES \\
+		Philippines & PHL & $\{ 02/1986; 08/2018 \}$ & YES \\
+		Russia & RUS & $\{ 02/1992; 03/2018 \}$ & NO \\
+		Singapore & SGP & $\{ 07/1987; 09/2018 \}$ & NO \\
+		South Africa & ZAF & $\{ 01/1981; 09/2018 \}$ & YES \\
+		Sweden & SWE & $\{ 01/1968; 04/2018 \}$ & YES \\
+		Switzerland & CHE & $\{ 02/1946; 04/2018 \}$ & YES \\
+		Thailand & THA & $\{ 03/1989; 09/2018 \}$ & NO \\
+		Turkey & TUR & $\{ 04/1986; 09/2018 \}$ & YES \\
+		United Kingdom & GBR & $\{ 02/1946; 09/2018 \}$ & YES \\
+		United States & USA & $\{ 08/1954; 09/2018 \}$ & YES \\
+		Viet Nam & VNM & $\{ 01/1996; 05/2018 \}$ & NO \\
+		\hline 
+	\end{tabular} 
+	\caption{Full country list}\label{tab:data}
+\end{table}
+
+
+% \begin{table}[htbp!]
+%     \vspace*{-2em}
+% 	\centering
+% 	\footnotesize
+% 	\begin{tabular}{lcccc}
+% 		\hline 
+% 		Monetary area & ISO code & Interest rates & Weighting Matrix ($W$) & benchmark \\ 
+% 		\hline 
+% 		Argentina & ARG & $\{ 03/1989; 01/2018 \}$ & & NO \\
+% 		Australia & AUS & $\{ 01/1968; 04/2018 \}$ & & YES \\ 
+% 		Azerbaijan & AZE & $\{ 12/1992; 09/2018 \}$ & & NO \\ 
+% 		Bangladesh & BGD & $\{ 12/1971; 09/2018 \}$ & & YES \\ 
+% 		Brazil & BRA & $\{ 07/1986; 09/2018 \}$ & & YES \\ 
+% 		Canada & CAN & $\{ 01/1956; 04/2018 \}$ & & YES \\ 
+% 		Chile & CHL & $\{ 05/1995; 09/2018 \}$ & & NO \\
+% 		Colombia & COL & $\{ 03/1995; 09/2018 \}$ & & NO \\ 
+% 		Croatia & HRV & $\{ 02/1993; 01/2018 \}$ & & NO \\
+% 		Czech Republic & CZE & $\{ 03/1993; 02/2018 \}$ & & NO \\ 
+% 		Denmark & DNK & $\{ 02/1946; 09/2018 \}$ & & YES \\ 
+% 		Eurozone\footnote{test} & EMU & $\{ 01/1960; 09/2018 \}$ & & YES \\
+% 		Hungary & HUN & $\{ 02/1987; 02/2018 \}$ & & YES \\
+% 		Israel & ISR & $\{ 08/1993; 09/2018 \}$ & & NO \\
+% 		Indonesia & IDN & $\{ 03/1989; 09/2018 \}$ & & NO \\
+% 		India & IND & $\{ 02/1946; 05/2018 \}$ & & YES \\
+% 		Japan & JPN & $\{ 02/1946; 09/2018 \}$ & & YES \\
+% 		Korea (Republic of) & KOR & $\{ 03/1989; 09/2018 \}$ & & NO \\
+% 		Malaysia & MYS & $\{ 03/1989; 08/2018 \}$ & & NO \\
+% 		Mexico & MEX & $\{ 08/1975; 09/2018 \}$ & & YES \\
+% 		New Zealand & NZL & $\{ 12/1973; 09/2018 \}$ & & YES \\
+% 		Norway & NOR & $\{ 01/1964; 02/2018 \}$ & & YES \\
+% 		Philippines & PHL & $\{ 02/1986; 08/2018 \}$ & & YES \\
+% 		Russia & RUS & $\{ 02/1992; 03/2018 \}$ & & NO \\
+% 		Singapore & SGP & $\{ 07/1987; 09/2018 \}$ & & NO \\
+% 		South Africa & ZAF & $\{ 01/1981; 09/2018 \}$ & & YES \\
+% 		Sweden & SWE & $\{ 01/1968; 04/2018 \}$ & & YES \\
+% 		Switzerland & CHE & $\{ 02/1946; 04/2018 \}$ & & YES \\
+% 		Thailand & THA & $\{ 03/1989; 09/2018 \}$ & & NO \\
+% 		Turkey & TUR & $\{ 04/1986; 09/2018 \}$ & & YES \\
+% 		United Kingdom & GBR & $\{ 02/1946; 09/2018 \}$ & & YES \\
+% 		United States & USA & $\{ 08/1954; 09/2018 \}$ & & YES \\
+% 		Viet Nam & VNM & $\{ 01/1996; 05/2018 \}$ & & NO \\
+% 		\hline 
+% 	\end{tabular} 
+% 	\caption{Full country list}\label{tab:data}
+% \end{table}
+
+
+\subsection{Time-varying common trend and variance in presence of structural changes}\label{app:TimeVaryingTrendVariance}
+
+Equation~\ref{eq:timevaryingSAR} is composed of a time-varying common trend (or time-varying intercept) $\alpha_t$ and a time-varying variance~$\sigma_t$, which make the estimation procedure more complex to implement (relatively to a scenario of constant trend and variance). However, as exposed in Section~\ref{subsec:data} and~\ref{subsec:empiricalApplication}, the dynamics of monthly policy interest rate (which are used as entries $y_t$) have greatly changed between 1985-1990 and 2013-2018. We explain here why it is crucial to have these time-varying parameters in presence of structural changes as in our data.
+
+
+\paragraph{Time-varying common trend} 
+
+In order to understand the usefulness of a time-varying common trend estimate in a time-varying spatial regression, we will consider a case where: (i) the weight matrix is constant and row-normalized\footnote{Monte-Carlo simulations allow us to confirm that the normalization procedure play no significant role in this debate. However, analytic results are easily obtain in situation of row-normalization.}, (ii) the estimation procedure include a constant common trend, (iii) the data generating process include a time-varying common trend (iv) the magnitude around this trend is small relatively to the magnitude of this common trend, (v) no regressor.
+
+
+
+Consider a scenario where the true DGP is $y_t = \alpha_t + \rho_t W y_t + e_t$ but the supposed DGP assumes $y_t = \tilde{\alpha} + \rho_t W y_t + e_t$. In both cases we consider here $e_t \sim \mathcal{N} (0, \sigma^2 I_n)$. If we decompose entries $y_t$ by the common trend $\alpha_t$ and the rest, $y^*_t$, the supposed DGP can be rewrited as
+$\alpha_t + y^*_t = \tilde{\alpha} + \rho_t \left(\alpha_t + W y^*_t \right) + e_t$. Three cases happen\footnote{If the varying-time trend is not constant, there necessarily have some periods where $\alpha_t > \tilde{\alpha}$ and some others where $\alpha_t < \tilde{\alpha}$.}: 
+\begin{description}
+	\item[$\alpha_t \approx \tilde{\alpha}$]: the variation of the time-varying common trend is small or  we are in a specific time period were the time-varying common trend is close to $\tilde{\alpha}$. Then, the supposed DGP equation is equivalent to  (or close enough to) the true DGP equation and there is not estimation bias;
+	\item[$\alpha_{t} \gg \tilde{\alpha} $]: the supposed DGP equation becomes $\alpha_t + y^*_t \approx \rho_t \left(\alpha_t + W y^*_t \right) + e_t$. As supposed,  $\alpha_t \gg y^*_t$ and hence the DGP relation can be approximate by $\alpha_t \approx \rho_t \alpha_t  + e_t$. In an asymptotic case, this lead to the estimation of $\hat{\rho} = 1$. In less extreme case, in periods were the true time-varying trend is higher than its mean $\alpha_t > \tilde{\alpha}$, the spatial dependence estimate $\hat{\rho}_t$ is overvalued.
+	\item[$\alpha_{t} \ll \tilde{\alpha} $]: the supposed DGP equation can be rewrite as $\left(\alpha_t + y^*_t\right) -  \rho_t W \left(\alpha_t + y^*_t\right) \approx \tilde{\alpha}  + e_t$. As supposed,  $\alpha_t \gg y^*_t$ and hence the supposed DGP equation can be approximated by $\alpha_t -  \rho_t W \alpha_t \approx \tilde{\alpha}  + e_t$. In addition, we assume that the common trends are positive for each period: $\alpha_t, \tilde{\alpha} >0$. This leads in an asymptotic case to the estimation $\hat{\rho}_t < 0$, whenever the value of $\rho_t$. In less extreme cases, in periods were the true time-varying trend is lower than its mean $\alpha_t > \tilde{\alpha} > 0$, the spatial dependence estimate $\hat{\rho}_t$ is undervalued.
+\end{description}
+
+This reasoning has been completed by numerous Monte-Carlo simulations which have generalized and confirmed these intuitions: if the common trend of the true DGP is time-varying and positive and if the estimation procedure is build on the assumption of a constant common trend, hence the spatial dependence estimate will be overestimate in periods were the true time-varying common trend is above its mean value, and underestimate in periods were the true time-varying common trend is below its mean value. % (see Figure...). 
+In other words, the time-varying spatial correlation coefficient will be unbiased only in periods were the true time-varying common trend is close to its mean value. Moreover, simulations have allowed us to understand that this biases can be significant even for small variation in the common trend and happen with any kind of matrix normalization procedures.
+
+% \textcolor{red}{ADD theoretical and simulation figure about time-varying common trend biases}
+
+\paragraph{Time-varying variance} The argumentation here is also mainly based on Monte-Carlo simulations. 
+Consider a scenario where the true DGP is $y_t = \alpha + \rho_t W y_t + e_t$ with $e_t \sim \mathcal{N} (0, \sigma^2_t I_n)$  but the supposed DGP assumes a constant variance $\tilde{e}_t \sim \mathcal{N} (0, \tilde{\sigma}^2 I_n)$. We can decompose the true time-varying variance by a fixed and a variable component: $\sigma_t^2 = \tilde{\sigma}^2 + {\sigma_{t}^*}^2$. Three cases happen:
+\begin{description}
+	\item[$\sigma_t \approx \tilde{\sigma}$]: the variation of the time-varying variance is small or we are in a specific time period were the time-varying variance is close to $\tilde{\sigma}$. Then, the supposed DGP equation is equivalent to (or close enough to) the true DGP equation and there is not estimation bias; 
+	\item[$\sigma_{t} \gg \tilde{\sigma} $]: given the aforementioned decomposition, it means that $\tilde{\sigma}^2 + {\sigma_{t}^*}^2 \gg \tilde{\sigma}^2 \approx \hat{\sigma}^2$. The fact that the time-varying component is positive (${\sigma_{t}^*}^2 \gg 0$) implies that a part of the true variance is not grasped by the estimated variance~$\hat{\sigma}^2$. The estimation process\footnote{At least, the both processes discussed in this paper.} will associated this time-varying variability in data as a result of a strongest spatial correlation (only time-varying parameter in the model able to explain this change in the residual disturbance). This implies that when $\sigma_{t} \gg \tilde{\sigma} $ the estimation process overestimates $\rho_t$: $\hat{\rho}_t \gg \rho_t$. 
+	\item[$\sigma_{t} \ll \tilde{\sigma} $]: given the aforementioned decomposition, it means that $\tilde{\sigma}^2 + {\sigma_{t}^*}^2 \ll \tilde{\sigma}^2 \approx \hat{\sigma}^2$. The fact that the time-varying component is negative (${\sigma_{t}^*}^2 \ll 0$) implies that the estimated variance~$\hat{\sigma}^2$ is locally overestimated. The estimation process will associated this lack of variability in data as a result of a smallest spatial correlation (only time-varying parameter in the model able to explain this change in the residual disturbance). This implies that when $\sigma_{t} \ll \tilde{\sigma} $ the estimation process underestimates $\rho_t$: $\hat{\rho}_t \ll \rho_t$.
+\end{description}
+
+
+% \textcolor{red}{ADD theoretical and simulation figure about time-varying variance biases}
+
+As for the previous bias, this reasoning has been completed by numerous Monte-Carlo simulations which have generalized and confirmed these intuitions: if the variance of the true DGP is time-varying and positive and if the estimation procedure is build on the assumption of a constant variance, hence the spatial dependence estimate will be overestimate in periods were the true time-varying variance is above its mean value, and underestimate in periods were the true time-varying variance is below its mean value % (see Figure...). 
+In other words, the time-varying spatial correlation coefficient will be unbiased only in periods were the true time-varying variance is close to its mean value. Nevertheless, simulations have allowed us to understand that this biases is generally less significant that the bias generated by the time-varying-common-trend bias even if this magnitude can significantly vary according to simulations characteristics: number of cross-sectional entries $y_{it}$, shape of the weighting matrices, relative magnitude of the variance and the common trend component, etc. 
+This bias can be significant even for small variation in the time-varying variance and happen with any kind of matrix normalization procedures.
+So, if $\sigma_t$ widely varies, some periods will be overestimated, others will be underestimated.
+
+
+% \subsection{Details on the Score-Driven Spatial Regressions} \label{app:gasMethod}
+
+\subsection{Endogeneity concerns}\label{app:endoConcerns}
+
+Geographical proximity is often an exogenous measure of distance. Spatial econometrics deals with the correlation that exists among neighboring units, assuming that these units cannot influence the region in which they are located. 
+% (Mukherjee and Singer (2008); LeSage, Pace, Lam, Campanella, and Liu (2011)). 
+Our economic distance metrics can raise some endogeneity concerns, given that monetary policy in one area can affect trade and finance proximity. In order to minimize potential endogeneity concerns, it is common practice to use lagged weighting matrices \citep{blasques2016spillover}. However, we use in this analysis contemporary matrices because we assume that the weighting matrices are exogenous. 
+%Here the explanation under which conditions our economic distance measures are believed to be exogenous.
+
+The main argument is that the speed of the changes in the network is very low relative to the frequency of $y_{jt}$. Otherwise, the changes in the structure of international trade are very smooth relative to changes in monetary policy interest rates. This kind of network is then probably weakly affected by changes of entries $y_{jt}$. Hence, networks considered in this applications, based economic distance measures, are considered as exogenous.
+
+We propose two simple approaches to assess changes in an economic-distance-based network. In this appendix, we only apply these approaches to the case of the international trade network %\footnote{We also have applied the methodology to other networks. This leads to similar conclusions.}. 
+The first approach consists to visualize the network at different period of times in order to assess whether or not major changes append and with which rate. This is exhibit in Section~\ref{subsec:empiricalApplication}, Figure~\ref{fig:networks}. The second approach is based on three proximity indexes, which measure how similar are two matrices. 
+%Given a proximity index between two matrices $W_{1}$ and $W_{2}$, $I_{1,2} = I\left( W_{1} , W_{2} \right)$, one of these three proximity indexes between , with $I_{1,2} \in  \{0,1\}  ~ \forall ~ W_{1}, W_{2}$.
+The network will be considered as exogenous if these three indexes decrease slowly over time.
+
+% \textcolor{red}{ADD images and small text about visualization of the international trade network}
+
+The first index is called NSSD and is equal to a normalised sum of squared of differences of the two matrices. The second is called the ECMN and corresponds to the expected correlation between products of matrices with a multivariate normal vector. The third index is the SSIM (Structural similarity) which comes from image engineering. The NSSD values are include in $\{0,1\}$ while the two other indexes have values include in $\{-1,1\}$.
+% and is based on the computation of three terms, namely the luminance term, the contrast term and the structural term. The overall index is a multiplicative combination of the three terms. 
+See appendix~\ref{app:matIndexes} for formal definitions of these indexes.
+
+\begin{figure}[htbp!]
+	\centering
+	\includegraphics[scale=0.31]{\FigPath/comtradeMatricesCorrelationIndexes.pdf}
+	\caption{Proximity indexes of trade matrices over time: $I^*_{t_1=1980,t_2=t}$.}
+	\label{fig:matIndexes}
+\end{figure}
+
+Figure~\ref{fig:matIndexes} shows that, over the 40 years considered, these three proximity indexes decrease only very slowly and never drops below 0.85.
+Hence this network based on international trade measure can be considered in this econometric application as exogenous.
+
+% possibilite de voir aussi sur l'analyse de comparaison de réseau
+
+\subsection{Definitions of matrix proximity indexes}\label{app:matIndexes}
+
+%todo verifier que c'est bien {0;1} pour les trois indices
+% cas où l'indice avec correlation donne -1, mais contredit le fait que W est nul sur la diagonale
+%[0 0; [u1;   [0;
+%a 0] u2] =   a*u1]
+%
+%[a 0; [u1;   [a*u1;
+%0 0] u2] =   0]
+% je pense qu'ils sont formellement définit entre -1 et 1 (le cas pour SSIM and ECMN en tout cas) mais que dans notre cas pratique uniquement entre 0 et 1 peut arriver
+
+Consider two squared $n \times n$ spatial weighted matrices $W_1$ and $ W_2$ (hence such as $W_{1,ii} = W_{2,ii} = 0, ~ \forall i$). The NSSD, the ECMN and the SSIM indexes are defined as follow:
+
+
+\paragraph{NSSD} The \textit{Normalized Sum of Squared Differences} is the most intuitive index. It consists to a normalized version of the sum of squared differences for these two matrices $\left( W_{1,ij} - W_{2,ij} \right)^2$ for all pairs $i,j \in \{1,\dots,n\}$:
+\begin{equation}
+I^{NSSD}_{1,2} \equiv I^{NSSD} \left(W_1, W_2\right) \equiv 1 - \dfrac{ \sum_{ij} \left( W_{1,ij} - W_{2,ij} \right)^2  }{ \sum_{ij} W_{1,ij}^2  + \sum_{ij} W_{2,ij}^2} 
+\end{equation}
+Given that $W_{1,ij} \geq 0$ and $W_{2,ij} \geq 0$ for all $i,j \in \{0, \dots , n\}$, hence $\sum_{ij} \left( W_{1,ij} - W_{2,ij} \right)^2  \leq \sum_{ij} W_{1,ij}^2  + \sum_{ij} W_{2,ij}^2$. Therefore, the normalization is such that this index is formally between 0 and 1.
+If the difference is zero for each pairs, then the index equals one. It equals zero only if differences are orthogonal is a sense that $\sum_{ij} W_{1,ij} W_{2,ij} = 0$.
+
+
+\paragraph{ECMN} This index, acronym of \textit{Expectation Correlation between products with a Multivariate Normal vector}, is defined as
+\begin{equation}
+I^{ECMN}_{1,2} \equiv I^{ECMN} \left(W_1, W_2\right) \equiv \mathbb{E}\{ corr( W_1. u, W_2. u ) \}  
+\end{equation}
+where $u \sim \mathcal{N}_n (0; I_n)$ is a multivariate normal. 
+We used an approximation of this measure in taking the empirical mean of these correlation with 5000 occurrence of a multivariate vector. This is the reason of the small fluctuation of Figure~\ref{fig:matIndexes}.
+
+As any correlation measure, this index is formally included between -1 and~1.
+% and given the property of weight matrices that $W_{1,ii} = W_{2,ii} = 0, ~ \forall i$, the ECMN is always included between 0 and~1.
+
+\paragraph{SSIM} The \textit{structural similarity index} comes from image processing \citep[][]{ssim2004} and provides a measure of the similarity by comparing two images based on three terms. It is a multiplicative combination of the luminance term~$l$, the contrast term~$c$ and the structural term~$s$:
+\begin{equation} 
+I^{SSIM}_{1,2} \equiv I^{SSIM} \left(W_1, W_2\right) \equiv \left[ l\left(W_1, W_2\right) \right]^\alpha \left[ c\left(W_1, W_2\right) \right]^\beta \left[ s\left(W_1, W_2\right) \right]^\gamma 
+\end{equation}
+where 
+\begin{equation}
+l\left(W_1, W_2\right) = \dfrac{2 \mu_1 \mu_2 + c_1}{\mu_1^2 + \mu_2^2 + c_1}, 
+~~~~ 
+c\left(W_1, W_2\right) = \dfrac{2 \sigma_1 \sigma_2 + c_2}{\sigma_1^2 + \sigma_2^2 + c_2},
+~~~~
+s\left(W_1, W_2\right) = \dfrac{\sigma_{12} + c_3}{\sigma_1 \sigma_2 + c_3}
+\end{equation}
+%\begin{align}
+%l\left(W_1, W_2\right) &= \dfrac{2 \mu_1 \mu_2 + c_1}{\mu_1^2 + \mu_2^2 + c_1} \\ 
+%c\left(W_1, W_2\right) &= \dfrac{2 \sigma_1 \sigma_2 + c_2}{\sigma_1^2 + \sigma_2^2 + c_2} \\
+%s\left(W_1, W_2\right) &= \dfrac{\sigma_{12} + c_3}{\sigma_1 \sigma_2 + c_3}
+%\end{align}
+where $\mu_1$, $\mu_2$, $\sigma_1$, $\sigma_2$, and $\sigma_{12}$ are the local means, the standard deviations, and the covariance for (a "vectorization" of) matrices $W_1$ and $W_2$. If $\alpha$ = $\beta$ = $\gamma$ = 1 (the default for exponents, which is used in this paper), and $c_3 = c_2/2$ (default selection of $c_3$, which is used in this paper) the index simplifies to:
+
+\begin{equation}\label{eq:ssim}
+I^{SSIM}_{1,2} \equiv I^{SSIM} \left(W_1, W_2\right) \equiv 
+\dfrac{ \left( 2 \mu_1 \mu_2  + c_1 \right) }{ \left( \mu_1^2 + \mu_2^2 + c_1 \right) }
+\dfrac{ \left( 2 \sigma_{1,2} + c_2 \right) }{ \left( \sigma^2_{1} + \sigma^2_{2} + c_2 \right) } 
+\end{equation}
+
+The constants $c_1$ and $c_2$ are used to resolve cases where in denominator is tending to zero. Here, this will never happen and we then take very small values ($c_1 = c_2 = 0.001$).
+Given the normalization process on spatial weight matrices, the first term of Equation~\ref{eq:ssim} is very close to one. We can rewrite an approximation of this index as $I^{SSIM}_{1,2} \approx
+ 2 \sigma_{1,2}  / \left( \sigma^2_{1} + \sigma^2_{2} \right) $. Here, this index is then mainly determined by relative magnitude of the covariance between the two "vectorized" matrices $W_1$ and $W_2$.
+This index is formally included between -1 and~1.
+
+
+
+
+\end{document}
+
+\begin{figure}[htbp!]
+	\centering
+	\begin{minipage}{.47\textwidth}
+		\centering
+		\hspace*{-1em}
+		\includegraphics[width=21em]{\FigPath/XXX1.pdf}
+		\caption{Title 1.}
+		\label{fig:XXX1}
+	\end{minipage}%
+	\hspace*{.05\textwidth}
+	\begin{minipage}{.47\textwidth}
+		\centering
+		\hspace*{-1em}
+		\includegraphics[width=21em]{\FigPath/XXX2.pdf}
+		\caption{Title 2.}
+		\label{fig:XXX2}
+	\end{minipage}
+\end{figure}
+
+\begin{figure*}[htbp!]
+	\centering
+	\includegraphics[width=26em]{\FigPath/XXX.pdf}
+	\caption{fig title}
+	\label{fig:XXX}
+\end{figure*}
+
+
+
+
+
+% améliorer le tableau de comparaison
+
+
+% relire la partie dynamique
+
+
+% A faire plus tard:
+% - uniformiser les graphes réseaux et les loglikelihood pour 4 sous-périodes homogènes
+% - mettre graphe réseaux autre style en annexe + lien avec unipolaire/mulipolaire: cercle dans le papier, core-peri annexe (style4)
+% - lire articles réseaux bancaires/financiers
+% afficher la bulle technologique sur les figures 5 et 8

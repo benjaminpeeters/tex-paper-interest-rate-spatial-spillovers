@@ -1,0 +1,1105 @@
+\documentclass[12pt]{article}
+
+% DEFAULT PACKAGE SETUP
+
+\usepackage[english]{babel}
+
+\usepackage{setspace,graphicx,epstopdf,amsmath,amsfonts,amssymb,amsthm}
+\usepackage{marginnote,datetime,enumitem,subfigure,rotating,fancyvrb}
+\usepackage{hyperref,float,lipsum,lmodern}
+\usepackage{natbib}
+
+
+\newcommand*{\BibPath}{/home/benjamin/Documents/academico_prof/thesis/}
+\newcommand*{\FigPath}{/home/benjamin/Documents/academico_prof/thesis/figures/}
+
+\usepackage[numbib,notlof,notlot,nottoc]{tocbibind}
+
+\usepackage[margin=1in]{geometry}
+
+
+% Number paragraphs and subparagraphs and include them in TOC
+\setcounter{tocdepth}{2}
+
+% Indent first sentence of a new section.
+\usepackage{indentfirst} 
+
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{assumption}{Assumption}
+\newtheorem{proposition}{Proposition}
+\newtheorem{conjecture}{Conjecture}
+\newtheorem{lemma}{Lemma}
+\newtheorem{corollary}{Corollary}
+\newtheorem{condition}{Condition}
+\newtheorem{defi}{Definition}
+\newtheorem{chan}{Channel}
+
+\newcommand{\definition}[1]{\defi{#1} \normalfont }
+\newcommand{\channel}[1]{\chan{#1} \normalfont }
+
+\usepackage{xcolor}
+\hypersetup{
+    colorlinks,
+%    linkcolor={black},citecolor={black}, urlcolor={black}
+    linkcolor={red!50!black},citecolor={blue!50!black}, urlcolor={blue!80!black}
+}
+
+\usepackage{titlesec}
+\titleformat*{\section}{\Large\bfseries}
+\titleformat*{\subsection}{\large\bfseries\itshape}
+\titleformat*{\subsubsection}{\normalsize\bfseries\itshape}
+
+%== math symbol
+
+\usepackage{cancel}
+\newcommand{\bs}[1]{\boldsymbol{#1}}
+% = \newcommand{\bs}{\boldsymbol}
+
+\newcommand{\argmin}{\arg\!\min}
+\newcommand{\argmax}{\arg\!\max}
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\FG}{Financial Globalization}
+\newcommand{\MP}{Monetary Policy}
+\newcommand{\CB}{Central Bank}
+\newcommand{\CBs}{Central Banks}
+\newcommand{\PIR}{policy interest rate}
+\newcommand{\PIRs}{policy interest rates}
+\newcommand{\FER}{foreign exchange rate}
+\newcommand{\FERs}{foreign exchange rates}
+
+\usepackage{nicefrac}
+
+\setlist{noitemsep}  % Reduce space between list items (itemize, enumerate, etc.)
+\onehalfspacing      % Use 1.5 spacing
+
+%\title{Technical Specific Issues}
+%\author{
+%	Alexandre Girard\footnote{CEREC - Center fro Research in Economics - Universit\'{e} Saint-Louis (Brussels, Belgium)} 
+%	\and Jean-Yves Gnabo\footnote{CeReFiM - Center for Research in Finance and Management - Université de Namur (Namur, Belgium)}
+%	\and Benjamin Peeters\footnote{CEREC - Center fro Research in Economics - Universit\'{e} Saint-Louis (Brussels, Belgium)}}
+%\date{\today}   
+
+
+% Create title page with no page number
+\renewcommand{\thefootnote}{\fnsymbol{footnote}}
+
+%\newSimulation{benchmark.pdf}{Normal}{constant trade}{$\alpha = 1 $}{no regressor, no filter, no smoothing functions + upper bounds = 100 $\%$ (0.1282051 $\%$ of the database )}{12 - eigenvalues}{SET2}{true}{-24869.73}
+
+\newcommand{\newSimulation}[9]{
+	\subsection*{{#1}}
+	\begin{itemize}
+		\item {#2} distribution
+		\item {#3} weight matrix $\oplus$ {#4}  ($W = \alpha W_{\text{world}} + (1-\alpha) W_{\text{US}}$)
+		\item number of KNN = {#5}-normalization 
+		\item countries {#6} $\oplus$ {#7}
+		\item \textbf{log-likelihood = {#8}} 
+	\end{itemize}
+	{\footnotesize Rm: {#9}} 
+	\vspace*{-2em}
+	\begin{figure*}[htbp!]
+		\centering
+%		<img src="{#1}" border="0">
+		\hspace*{-8em}\includegraphics[width=55em, height=45em]{../img/{#1}}
+		\vspace*{-4em}
+	\end{figure*}
+	\newpage
+}
+
+
+%\singlespacing
+
+%==================================== DOCUMENT ================================================
+
+\begin{document}
+
+
+\section{Models and specifications}
+
+\begin{itemize}
+	\item Econometric model:
+	\[y_t = \rho_t W_t y_t + Z_t^{-1} f_t + X_t \beta  + e_t, ~~~~~  e_t \sim p_e (e_t; \Sigma_t, \lambda)\]
+	where $Z_t = I_n - \rho_t W_t$ and $f_t$ is an unobserved time-varying mean factor (statistically computed)
+	\begin{itemize}
+		\item From the beginning, $p_e$ is a Normal-distribution. A potential extension could be to generalize the model to include a Student-distribution in order to limit the influences of some periods of "high and volatile" interest rates (Brazil, Argentina, etc. - during crises).
+		\item From the beginning, $W_t$ is constant but implementation permitting time-varying $W_t$ will be coded.
+		\item An other potential extension is to include time-varying $\beta_t$
+	\end{itemize}
+	\item Here, the term "filter" is used to mean that (due to incomplete work in codes) a panel regression is operated on $y_t$ before to simulate the spatial time-varying regression.
+	\item 3 matrices are used: geographical, trade (mean 1998-1999-2000) and financial networks
+	\item 2 normalizations: row-normalization or eigenvalues-normalization
+	\item 4 sets of countries are used (ISO3): 
+	\begin{itemize}
+		\item SET1 -  from 01-1996 to 08-2017 : (33) AUS, CAN, DNK, GBR, USA, EUR, NZL, NOR, CHE, SWE, IND, PHL, ZAF, HUN, JPN, MEX, BRA, TUR, BGD, MYS, ARG, VNM, CZE, CHL, COL, ISR, RUS, SGP, HRV, IDN, KOR, THA, AZE
+		\item SET2 - from 02-1987 to 09-2017 - limitation to increase time period: (19) AUS, CAN, DNK, GBR, USA, EUR, NZL, NOR, CHE, SWE, IND, PHL, ZAF, HUN, JPN, MEX, BRA, TUR, BGD
+		\item SET3 - from 03-1993 to 09-2017 - limitation to use INFLATION and IPP data: (14) GBR, USA, EUR, NOR, SWE, IND, HUN, JPN, MEX, BRA, TUR,  MYS, CZE, KOR
+		\item SET4 - from 03-1989 to 08-2017  - limitation to use FDI weight matrix: (12) AUS, CAN, GBR, USA, EUR, IND, JPN, MEX, BRA, ARG, SGP, KOR
+	\end{itemize}
+	\item $W = \alpha W_{\text{world}} + (1-\alpha) W_{\text{US}}$
+	\item other specification variables: number of KNN, smoothing functions, shadow rates, upper bounds on interest rates
+
+\end{itemize}
+
+\newpage
+
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+
+\begin{center}
+\vspace*{20em}
+{\Huge \textbf{SET1}}
+\end{center}
+
+\newpage
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+
+\newSimulation{SET1-benchmark.pdf}
+{Normal}
+{constant trade}
+{$\alpha = 1 $}
+{12 $\oplus$ eigenvalues}
+{SET1}
+{shadow rates}
+{-27389.11}
+{no regressor, no filter + upper bounds = 100 $\%$ (0.151 $\%$ of the database)}
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+
+\newSimulation{SET1-benchmark-bis.pdf}
+{Normal}
+{constant trade}
+{$\alpha = 1 $}
+{12 $\oplus$ eigenvalues}
+{SET1}
+{shadow rates}
+{ $>$ -27389.11}
+{no regressor, no filter + upper bounds = 100 $\%$ (0.151 $\%$ of the database)}
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+\begin{figure*}[htbp!]
+	\centering
+	%		<img src="{#1}" border="0">
+	\hspace*{-8em}\includegraphics[width=55em, height=45em]{../img/SET1-multipleAlpha.pdf}
+	\vspace*{-4em}
+\end{figure*}
+
+\newpage
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+\newSimulation{SET1-benchmark-WANCH.pdf}
+{Normal (ancrage)}
+{constant trade}
+{$\alpha = 1 $}
+{12 $\oplus$ eigenvalues}
+{SET1}
+{shadow rates}
+{-27784.16}
+{no regressor, no filter + upper bounds = 100 $\%$ (0.151 $\%$ of the database)}
+
+
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+
+\newSimulation{SET1-benchmark-CORE.pdf}
+{Normal (triade+UK)}
+{constant trade}
+{$\alpha = 1 $}
+{12 $\oplus$ eigenvalues}
+{SET1}
+{shadow rates}
+{-27466.71}
+{no regressor, no filter + upper bounds = 100 $\%$ (0.151 $\%$ of the database)}
+
+
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+
+\newSimulation{SET1-benchmark-PERI.pdf}
+{Normal (peripherique)}
+{constant trade}
+{$\alpha = 1 $}
+{12 $\oplus$ eigenvalues}
+{SET1}
+{shadow rates}
+{-27611.94}
+{no regressor, no filter + upper bounds = 100 $\%$ (0.151 $\%$ of the database)}
+
+
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+\newSimulation{SET1-benchmark-trade94-96.pdf}
+{Normal}
+{constant trade \textcolor{red}{94-96}}
+{$\alpha = 1 $}
+{12 $\oplus$ eigenvalues}
+{SET1}
+{shadow rates}
+{-27311.24}
+{no regressor, no filter + upper bounds = 100 $\%$ (0.151 $\%$ of the database)}
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+
+\newSimulation{SET1-benchmark-alpha09.pdf}
+{Normal}
+{constant trade}
+{$\alpha = 0.9 $}
+{12 $\oplus$ eigenvalues}
+{SET1}
+{shadow rates}
+{-27392.41}
+{no regressor, no filter + upper bounds = 100 $\%$ (0.151 $\%$ of the database)}
+
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+
+\newSimulation{SET1-benchmark-alpha08.pdf}
+{Normal}
+{constant trade}
+{$\alpha = 0.8 $}
+{12 $\oplus$ eigenvalues}
+{SET1}
+{shadow rates}
+{-27400.69}
+{no regressor, no filter + upper bounds = 100 $\%$ (0.151 $\%$ of the database)}
+
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+
+
+\newSimulation{SET1-benchmark-alpha07.pdf}
+{Normal}
+{constant trade}
+{$\alpha = 0.7 \Rightarrow W^* = 1.5 W$ }
+{12 $\oplus$ eigenvalues}
+{SET1}
+{shadow rates}
+{-27401.15}
+{no regressor, no filter + upper bounds = 100 $\%$ (0.151 $\%$ of the database)}
+
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+
+\newSimulation{SET1-benchmark-alpha06.pdf}
+{Normal}
+{constant trade}
+{$\alpha = 0.6 \Rightarrow W^* = 1.5 W$ }
+{12 $\oplus$ eigenvalues}
+{SET1}
+{shadow rates}
+{-27407.4}
+{no regressor, no filter + upper bounds = 100 $\%$ (0.151 $\%$ of the database)}
+
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+
+\newSimulation{SET1-benchmark-alpha05.pdf}
+{Normal}
+{constant trade}
+{$\alpha = 0.5 \Rightarrow W^* = 1.5 W$ }
+{12 $\oplus$ eigenvalues}
+{SET1}
+{shadow rates}
+{-27418.82}
+{no regressor, no filter + upper bounds = 100 $\%$ (0.151 $\%$ of the database)}
+
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+
+\newSimulation{SET1-benchmark-alpha04.pdf}
+{Normal}
+{constant trade}
+{$\alpha = 0.4 \Rightarrow W^* = 1.5 W$ }
+{12 $\oplus$ eigenvalues}
+{SET1}
+{shadow rates}
+{-27441.16}
+{no regressor, no filter + upper bounds = 100 $\%$ (0.151 $\%$ of the database)}
+
+
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+
+\newSimulation{SET1-benchmark-alpha03.pdf}
+{Normal}
+{constant trade}
+{$\alpha = 0.3 \Rightarrow W^* = 1.5 W$ }
+{12 $\oplus$ eigenvalues}
+{SET1}
+{shadow rates}
+{-27455.5}
+{no regressor, no filter + upper bounds = 100 $\%$ (0.151 $\%$ of the database)}
+
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+
+\newSimulation{SET1-benchmark-alpha02.pdf}
+{Normal}
+{constant trade}
+{$\alpha = 0.2 \Rightarrow W^* = 2.5 W$ }
+{12 $\oplus$ eigenvalues}
+{SET1}
+{shadow rates}
+{-27477.07}
+{no regressor, no filter + upper bounds = 100 $\%$ (0.151 $\%$ of the database)}
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+
+\newSimulation{SET1-benchmark-alpha01.pdf}
+{Normal}
+{constant trade}
+{$\alpha = 0.1 \Rightarrow W^* = 3 W$ }
+{12 $\oplus$ eigenvalues}
+{SET1}
+{shadow rates}
+{-27510.31}
+{no regressor, no filter + upper bounds = 100 $\%$ (0.151 $\%$ of the database)}
+
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+
+\newSimulation{SET1-benchmark-alpha00.pdf}
+{Normal}
+{constant trade}
+{$\alpha = 0.0 \Rightarrow W^* = 3.5 W$ }
+{12 $\oplus$ eigenvalues}
+{SET1}
+{shadow rates}
+{-27561.45}
+{no regressor, no filter + upper bounds = 100 $\%$ (0.151 $\%$ of the database)}
+
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+
+
+\begin{center}
+	\vspace*{20em}
+	{\Huge \textbf{SET2}}
+\end{center}
+
+\newpage
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+\newSimulation{SET2-benchmark.pdf}
+	{Normal}
+	{constant trade}
+	{$\alpha = 1 $}
+	{12 $\oplus$ eigenvalues}
+	{SET2}
+	{shadow rates}
+	{-24814.81}
+	{no regressor, no filter, no smoothing functions + upper bounds = 100 $\%$ (1.44 $\%$ of the database)}
+	
+
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+\newSimulation{SET2-benchmark-bis.pdf}
+{Normal}
+{constant trade}
+{$\alpha = 1 $}
+{12 $\oplus$ eigenvalues}
+{SET2}
+{shadow rates}
+{-24803.9}
+{no regressor, no filter, no smoothing functions + upper bounds = 100 $\%$ (1.44 $\%$ of the database)}
+
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+\begin{figure*}[htbp!]
+	\centering
+	%		<img src="{#1}" border="0">
+	\hspace*{-8em}\includegraphics[width=55em, height=45em]{../img/SET2-multipleAlpha.pdf}
+	\vspace*{-4em}
+\end{figure*}
+
+\newpage
+	
+	
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+
+\newSimulation{SET2-benchmark-trade94-96.pdf}
+{Normal}
+{constant trade \textcolor{red}{94-96}}
+{$\alpha = 1 $}
+{12 $\oplus$ eigenvalues}
+{SET1}
+{shadow rates}
+{-24718.2}
+{no regressor, no filter + upper bounds = 100 $\%$ (1.44 $\%$ of the database)}
+
+	
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+
+
+\newSimulation{SET2-benchmark-alpha09.pdf}
+{Normal}
+{constant trade}
+{$\alpha = 0.9$ }
+{12 $\oplus$ eigenvalues}
+{SET2}
+{shadow rates}
+{-24819.19}
+{no regressor, no filter, no smoothing functions + upper bounds = 100 $\%$ (1.44 $\%$ of the database)}
+
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+
+\newSimulation{SET2-benchmark-alpha08.pdf}
+{Normal}
+{constant trade}
+{$\alpha = 0.8$ }
+{12 $\oplus$ eigenvalues}
+{SET2}
+{shadow rates}
+{-24820.26}
+{no regressor, no filter, no smoothing functions + upper bounds = 100 $\%$ (1.44 $\%$ of the database)}
+
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+
+\newSimulation{SET2-benchmark-alpha07.pdf}
+{Normal}
+{constant trade}
+{$\alpha = 0.7 \Rightarrow W^* = 1.5 W$ }
+{12 $\oplus$ eigenvalues}
+{SET2}
+{shadow rates}
+{-24827.85}
+{no regressor, no filter, no smoothing functions + upper bounds = 100 $\%$ (1.44 $\%$ of the database)}
+
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+
+\newSimulation{SET2-benchmark-alpha06.pdf}
+{Normal}
+{constant trade}
+{$\alpha = 0.6 \Rightarrow W^* = 1.5 W$ }
+{12 $\oplus$ eigenvalues}
+{SET2}
+{shadow rates}
+{-24834.64}
+{no regressor, no filter, no smoothing functions + upper bounds = 100 $\%$ (1.44 $\%$ of the database)}
+
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+\newSimulation{SET2-benchmark-alpha05.pdf}
+{Normal}
+{constant trade}
+{$\alpha = 0.5 \Rightarrow W^* = 1.5 W$ }
+{12 $\oplus$ eigenvalues}
+{SET2}
+{shadow rates}
+{-24839.19}
+{no regressor, no filter, no smoothing functions + upper bounds = 100 $\%$ (1.44 $\%$ of the database)}
+
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+
+\newSimulation{SET2-benchmark-alpha04.pdf}
+{Normal}
+{constant trade}
+{$\alpha = 0.4 \Rightarrow W^* = 1.5 W$ }
+{12 $\oplus$ eigenvalues}
+{SET2}
+{shadow rates}
+{-24850.88}
+{no regressor, no filter, no smoothing functions + upper bounds = 100 $\%$ (1.44 $\%$ of the database)}
+
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+
+\newSimulation{SET2-benchmark-alpha03.pdf}
+{Normal}
+{constant trade}
+{$\alpha = 0.3 \Rightarrow W^* = 3 W$ }
+{12 $\oplus$ eigenvalues}
+{SET2}
+{shadow rates}
+{-24868.63}
+{no regressor, no filter, no smoothing functions + upper bounds = 100 $\%$ (1.44 $\%$ of the database)}
+
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+\newSimulation{SET2-benchmark-alpha03bis.pdf}
+{Normal}
+{constant trade}
+{$\alpha = 0.3 \Rightarrow W^* = 3 W$ }
+{12 $\oplus$ eigenvalues}
+{SET2}
+{shadow rates}
+{-24860.4}
+{no regressor, no filter, no smoothing functions + upper bounds = 100 $\%$ (1.44 $\%$ of the database)}
+
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+
+
+\newSimulation{SET2-benchmark-alpha02.pdf}
+{Normal}
+{constant trade}
+{$\alpha = 0.2 \Rightarrow W^* = 3 W$ }
+{12 $\oplus$ eigenvalues}
+{SET2}
+{shadow rates}
+{-24883.64}
+{no regressor, no filter, no smoothing functions + upper bounds = 100 $\%$ (1.44 $\%$ of the database)}
+
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+
+\newSimulation{SET2-benchmark-alpha01.pdf}
+{Normal}
+{constant trade}
+{$\alpha = 0.1 \Rightarrow W^* = 3 W$ }
+{12 $\oplus$ eigenvalues}
+{SET2}
+{shadow rates}
+{-24907.89}
+{no regressor, no filter, no smoothing functions + upper bounds = 100 $\%$ (1.44 $\%$ of the database)}
+
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+\newSimulation{SET2-benchmark-alpha00.pdf}
+{Normal}
+{constant trade}
+{$\alpha = 0.0 \Rightarrow W^* = 3 W$ }
+{12 $\oplus$ eigenvalues}
+{SET2}
+{shadow rates}
+{-24932.97}
+{no regressor, no filter, no smoothing functions + upper bounds = 100 $\%$ (1.44 $\%$ of the database)}
+
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+
+\begin{center}
+	\vspace*{20em}
+	{\Huge \textbf{SET3}}
+\end{center}
+
+\newpage
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+
+\newSimulation{SET3-benchmark.pdf}
+{Normal}
+{constant trade}
+{$\alpha = 1$ }
+{12 $\oplus$ eigenvalues}
+{SET3}
+{shadow rates}
+{-14902.86}
+{no regressor, no filter, no smoothing functions + upper bounds = 100 $\%$ (0.54 $\%$ of the database)}
+
+
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+\begin{figure*}[htbp!]
+	\centering
+	%		<img src="{#1}" border="0">
+	\hspace*{-8em}\includegraphics[width=55em, height=45em]{../img/SET3-multipleAlpha.pdf}
+	\vspace*{-4em}
+\end{figure*}
+
+\newpage
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+
+\newSimulation{SET3-benchmark-inflation-ipp.pdf}
+{Normal}
+{constant trade}
+{$\alpha = 1$ }
+{12 $\oplus$ eigenvalues}
+{SET3}
+{shadow rates}
+{-11615.33}
+{no regressor, filter with INFLATION and IPP + upper bounds = 100 $\%$ (0.095 $\%$ of the database)}
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+
+\newSimulation{SET3-inflation-ipp-alpha09.pdf}
+{Normal}
+{constant trade}
+{$\alpha = 0.9$ }
+{12 $\oplus$ eigenvalues}
+{SET3}
+{shadow rates}
+{-11614.39}
+{no regressor, filter with INFLATION and IPP + upper bounds = 100 $\%$ (0.095 $\%$ of the database)}
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+
+\newSimulation{SET3-inflation-ipp-alpha08.pdf}
+{Normal}
+{constant trade}
+{$\alpha = 0.8$ }
+{12 $\oplus$ eigenvalues}
+{SET3}
+{shadow rates}
+{-11613.14}
+{no regressor, filter with INFLATION and IPP + upper bounds = 100 $\%$ (0.095 $\%$ of the database)}
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+
+\newSimulation{SET3-inflation-ipp-alpha07.pdf}
+{Normal}
+{constant trade}
+{$\alpha = 0.7$ }
+{12 $\oplus$ eigenvalues}
+{SET3}
+{shadow rates}
+{-11611.43}
+{no regressor, filter with INFLATION and IPP + upper bounds = 100 $\%$ (0.095 $\%$ of the database)}
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+
+\newSimulation{SET3-inflation-ipp-alpha05.pdf}
+{Normal}
+{constant trade}
+{$\alpha = 0.5$ }
+{12 $\oplus$ eigenvalues}
+{SET3}
+{shadow rates}
+{-11606.11}
+{no regressor, filter with INFLATION and IPP + upper bounds = 100 $\%$ (0.095 $\%$ of the database)}
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+
+\newSimulation{SET3-inflation-ipp-alpha03.pdf}
+{Normal}
+{constant trade}
+{$\alpha = 0.3 \Rightarrow W^* = 2 W$  }
+{12 $\oplus$ eigenvalues}
+{SET3}
+{shadow rates}
+{-11596.48}
+{no regressor, filter with INFLATION and IPP + upper bounds = 100 $\%$ (0.095 $\%$ of the database)}
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+
+\newSimulation{SET3-inflation-ipp-alpha01.pdf}
+{Normal}
+{constant trade}
+{$\alpha = 0.1 \Rightarrow W^* = 3 W$  }
+{12 $\oplus$ eigenvalues}
+{SET3}
+{shadow rates}
+{-11572.88}
+{no regressor, filter with INFLATION and IPP + upper bounds = 100 $\%$ (0.095 $\%$ of the database)}
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+
+\begin{center}
+	\vspace*{20em}
+	{\Huge \textbf{SET4}}
+\end{center}
+
+\newpage
+
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+\newSimulation{SET4-benchmark.pdf}
+{Normal}
+{constant trade}
+{$\alpha = 1$ }
+{12 $\oplus$ eigenvalues}
+{SET4}
+{shadow rates}
+{-14367.98}
+{no regressor, no filter, no smoothing functions + upper bounds = 100 $\%$ (2.21 $\%$ of the database)}
+
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+
+\newSimulation{SET4-benchmarkbis.pdf}
+{Normal}
+{constant trade}
+{$\alpha = 1$ }
+{12 $\oplus$ eigenvalues}
+{SET4}
+{shadow rates}
+{-14356.12}
+{no regressor, no filter, no smoothing functions + upper bounds = 100 $\%$ (2.21 $\%$ of the database)}
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+\begin{figure*}[htbp!]
+	\centering
+	%		<img src="{#1}" border="0">
+	\hspace*{-8em}\includegraphics[width=55em, height=45em]{../img/SET4-multipleAlpha.pdf}
+	\vspace*{-4em}
+\end{figure*}
+
+\newpage
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+
+\newSimulation{SET4-benchmark-alpha09.pdf}
+{Normal}
+{constant trade}
+{$\alpha = 0.9$ }
+{12 $\oplus$ eigenvalues}
+{SET4}
+{shadow rates}
+{-14353.74}
+{no regressor, no filter, no smoothing functions + upper bounds = 100 $\%$ (2.21 $\%$ of the database)}
+
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+
+\newSimulation{SET4-benchmark-alpha08.pdf}
+{Normal}
+{constant trade}
+{$\alpha = 0.8$ }
+{12 $\oplus$ eigenvalues}
+{SET4}
+{shadow rates}
+{-14348.88}
+{no regressor, no filter, no smoothing functions + upper bounds = 100 $\%$ (2.21 $\%$ of the database)}
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+
+\newSimulation{SET4-benchmark-alpha07.pdf}
+{Normal}
+{constant trade}
+{$\alpha = 0.7 \Rightarrow W^* = 3 W$ }
+{12 $\oplus$ eigenvalues}
+{SET4}
+{shadow rates}
+{-14368.31}
+{no regressor, no filter, no smoothing functions + upper bounds = 100 $\%$ (2.21 $\%$ of the database)}
+
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+
+\newSimulation{SET4-benchmark-alpha06.pdf}
+{Normal}
+{constant trade}
+{$\alpha = 0.6 \Rightarrow W^* = 3 W$ }
+{12 $\oplus$ eigenvalues}
+{SET4}
+{shadow rates}
+{-14369.92}
+{no regressor, no filter, no smoothing functions + upper bounds = 100 $\%$ (2.21 $\%$ of the database)}
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+
+\newSimulation{SET4-benchmark-alpha05.pdf}
+{Normal}
+{constant trade}
+{$\alpha = 0.5 \Rightarrow W^* = 3 W$ }
+{12 $\oplus$ eigenvalues}
+{SET4}
+{shadow rates}
+{-14372.08}
+{no regressor, no filter, no smoothing functions + upper bounds = 100 $\%$ (2.21 $\%$ of the database)}
+
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+
+\newSimulation{SET4-benchmark-alpha04.pdf}
+{Normal}
+{constant trade}
+{$\alpha = 0.4 \Rightarrow W^* = 3 W$ }
+{12 $\oplus$ eigenvalues}
+{SET4}
+{shadow rates}
+{-14374.75}
+{no regressor, no filter, no smoothing functions + upper bounds = 100 $\%$ (2.21 $\%$ of the database)}
+
+
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+\newSimulation{SET4-benchmark-alpha03.pdf}
+{Normal}
+{constant trade}
+{$\alpha = 0.3 \Rightarrow W^* = 3 W$ }
+{12 $\oplus$ eigenvalues}
+{SET4}
+{shadow rates}
+{-14348.37}
+{no regressor, no filter, no smoothing functions + upper bounds = 100 $\%$ (2.21 $\%$ of the database)}
+
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+\newSimulation{SET4-benchmark-alpha02.pdf}
+{Normal}
+{constant trade}
+{$\alpha = 0.2 \Rightarrow W^* = 3 W$ }
+{12 $\oplus$ eigenvalues}
+{SET4}
+{shadow rates}
+{14364.51}
+{no regressor, no filter, no smoothing functions + upper bounds = 100 $\%$ (2.21 $\%$ of the database)}
+
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+\newSimulation{SET4-benchmark-FDI.pdf}
+{Normal}
+{constant FDI}
+{$\alpha = 1$ }
+{12 $\oplus$ eigenvalues}
+{SET4}
+{shadow rates}
+{-14274.24}
+{no regressor, no filter, no smoothing functions + upper bounds = 100 $\%$ (2.21 $\%$ of the database)}
+
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+\begin{figure*}[htbp!]
+	\centering
+	%		<img src="{#1}" border="0">
+	\hspace*{-8em}\includegraphics[width=55em, height=45em]{../img/SET4-multipleAlpha-FDI.pdf}
+	\vspace*{-4em}
+\end{figure*}
+
+\newpage
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+
+\newSimulation{SET4-benchmark-FDI-alpha09.pdf}
+{Normal}
+{constant FDI}
+{$\alpha = 0.9$ }
+{12 $\oplus$ eigenvalues}
+{SET4}
+{shadow rates}
+{-14271.9}
+{no regressor, no filter, no smoothing functions + upper bounds = 100 $\%$ (2.21 $\%$ of the database)}
+
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+\newSimulation{SET4-benchmark-FDI-alpha08.pdf}
+{Normal}
+{constant FDI}
+{$\alpha = 0.8 \Rightarrow W^* = 1.5 W$ }
+{12 $\oplus$ eigenvalues}
+{SET4}
+{shadow rates}
+{-14264.76}
+{no regressor, no filter, no smoothing functions + upper bounds = 100 $\%$ (2.21 $\%$ of the database)}
+
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+\newSimulation{SET4-benchmark-FDI-alpha07.pdf}
+{Normal}
+{constant FDI}
+{$\alpha = 0.7 \Rightarrow W^* = 1.5 W$ }
+{12 $\oplus$ eigenvalues}
+{SET4}
+{shadow rates}
+{-14261.4}
+{no regressor, no filter, no smoothing functions + upper bounds = 100 $\%$ (2.21 $\%$ of the database)}
+
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+\newSimulation{SET4-benchmark-FDI-alpha06.pdf}
+{Normal}
+{constant FDI}
+{$\alpha = 0.6 \Rightarrow W^* = 1.5 W$ }
+{12 $\oplus$ eigenvalues}
+{SET4}
+{shadow rates}
+{-14257.94}
+{no regressor, no filter, no smoothing functions + upper bounds = 100 $\%$ (2.21 $\%$ of the database)}
+
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+\newSimulation{SET4-benchmark-FDI-alpha05.pdf}
+{Normal}
+{constant FDI}
+{$\alpha = 0.5 \Rightarrow W^* = 1.5 W$ }
+{12 $\oplus$ eigenvalues}
+{SET4}
+{shadow rates}
+{-14254.26}
+{no regressor, no filter, no smoothing functions + upper bounds = 100 $\%$ (2.21 $\%$ of the database)}
+
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+\newSimulation{SET4-benchmark-FDI-alpha04.pdf}
+{Normal}
+{constant FDI}
+{$\alpha = 0.4 \Rightarrow W^* = 1.5 W$ }
+{12 $\oplus$ eigenvalues}
+{SET4}
+{shadow rates}
+{-14251.49}
+{no regressor, no filter, no smoothing functions + upper bounds = 100 $\%$ (2.21 $\%$ of the database)}
+
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+\newSimulation{SET4-benchmark-FDI-alpha03.pdf}
+{Normal}
+{constant FDI}
+{$\alpha = 0.3 \Rightarrow W^* = 3 W$ }
+{12 $\oplus$ eigenvalues}
+{SET4}
+{shadow rates}
+{-14238.32}
+{no regressor, no filter, no smoothing functions + upper bounds = 100 $\%$ (2.21 $\%$ of the database)}
+
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+\newSimulation{SET4-benchmark-FDI-alpha02.pdf}
+{Normal}
+{constant FDI}
+{$\alpha = 0.2 \Rightarrow W^* = 3 W$ }
+{12 $\oplus$ eigenvalues}
+{SET4}
+{shadow rates}
+{-14234.41}
+{no regressor, no filter, no smoothing functions + upper bounds = 100 $\%$ (2.21 $\%$ of the database)}
+
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+\newSimulation{SET4-benchmark-FDI-alpha01.pdf}
+{Normal}
+{constant FDI}
+{$\alpha = 0.1 \Rightarrow W^* = 3 W$ }
+{12 $\oplus$ eigenvalues}
+{SET4}
+{shadow rates}
+{-14225.3}
+{no regressor, no filter, no smoothing functions + upper bounds = 100 $\%$ (2.21 $\%$ of the database)}
+
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+
+\newSimulation{SET4-benchmark-FDI-alpha00.pdf}
+{Normal}
+{constant FDI}
+{$\alpha = 0.0 \Rightarrow W^* = 4 W$ }
+{12 $\oplus$ eigenvalues}
+{SET4}
+{shadow rates}
+{-14248.73}
+{no regressor, no filter, no smoothing functions + upper bounds = 100 $\%$ (2.21 $\%$ of the database)}
+
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+\newSimulation{SET4-benchmark-FDI-alpha00bis.pdf}
+{Normal}
+{constant FDI}
+{$\alpha = 0.0 \Rightarrow W^* = 6 W$ }
+{12 $\oplus$ eigenvalues}
+{SET4}
+{shadow rates}
+{-14248.77}
+{no regressor, no filter, no smoothing functions + upper bounds = 100 $\%$ (2.21 $\%$ of the database)}
+
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+
+\begin{center}
+	\vspace*{20em}
+	{\Huge \textbf{CREDIT GROWTH}}
+\end{center}
+
+\newpage
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+\newSimulation{CREDIT-benchmark.pdf}
+{Normal}
+{constant trade}
+{$\alpha = 1$ }
+{12 $\oplus$ eigenvalues}
+{SET-credit large (31 countries)}
+{---}
+{---}
+{smoothing 3 months}
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+\newSimulation{CREDIT-benchmark-12months.pdf}
+{Normal}
+{constant trade}
+{$\alpha = 1$ }
+{12 $\oplus$ eigenvalues}
+{SET-credit large (31 countries)}
+{---}
+{---}
+{smoothing 12 months}
+
+\end{document}

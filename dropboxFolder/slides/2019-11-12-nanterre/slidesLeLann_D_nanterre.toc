@@ -1,0 +1,5 @@
+\babel@toc {english}{}
+\beamer@sectionintoc {1}{Presentation of the Research}{3}{0}{1}
+\beamer@sectionintoc {2}{General Comments and Comments on Structure}{7}{0}{2}
+\beamer@sectionintoc {3}{Methodological Comments}{10}{0}{3}
+\beamer@sectionintoc {4}{Minor notes}{12}{0}{4}

@@ -1,0 +1,15 @@
+# Large files >100MB (backed up via MEGA)
+**/WEBSTATS_LBS_D_PUB_DATAFLOW_csv_col.csv
+codes/inputs/matrices/trade/wits_aggregate.csv
+codes/inputs/matrices/trade/*/DataJobID-*.csv
+codes/inputs/matrices/trade/DataJobID-*.csv
+
+# LaTeX build artifacts
+*.aux
+*.bbl
+*.blg
+*.fdb_latexmk
+*.fls
+*.log
+*.out
+*.synctex.gz

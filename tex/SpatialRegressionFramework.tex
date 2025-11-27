@@ -1,0 +1,304 @@
+\documentclass[paper=a4, fontsize=11pt]{article} % A4 paper and 11pt font size
+
+\usepackage[utf8]{inputenc}
+\usepackage[frenchb]{babel}
+\usepackage[T1]{fontenc}
+
+\usepackage[left=2.5cm,right=2.5cm,top=2.3cm,bottom=2.3cm]{geometry}
+
+\usepackage{amsmath,amsfonts,amsthm} % Math packages
+\usepackage{lmodern}
+
+\usepackage{natbib}
+
+%\usepackage{lipsum} % Used for inserting dummy 'Lorem ipsum' text into the template
+\usepackage{graphicx}
+\usepackage{multirow}
+
+
+\usepackage{hyperref}
+\usepackage{url}
+\usepackage{xcolor}
+\hypersetup{
+	colorlinks,
+	%    linkcolor={black},citecolor={black}, urlcolor={black}
+	linkcolor={red!50!black},citecolor={blue!50!black}, urlcolor={blue!80!black}
+}
+
+\usepackage{hhline}
+\usepackage{eurosym}
+
+\usepackage{sectsty} % Allows customizing section commands
+\allsectionsfont{\centering \normalfont\scshape} % Make all sections centered, the default font and small caps
+
+
+
+\usepackage{fancyhdr} % Custom headers and footers
+\fancypagestyle{firstpage}{ 
+\renewcommand{\headrulewidth}{0pt} % Remove header underlines
+\renewcommand{\footrulewidth}{0pt} % Remove footer underlines
+\setlength{\headheight}{20pt}
+\setlength{\footskip}{20pt}
+\fancyhead{} % No page header - if you want one, create it in the same way as the footers below
+\fancyhead[L]{Alexandre Girard \\ Jean-Yves Gnabo \\ Benjamin Peeters}
+\fancyhead[R]{\thepage \\ \ \\ \today}
+\fancyfoot[L]{} % Empty left footer
+\fancyfoot[R]{} % Empty center footer
+\fancyfoot[C]{} % Page numbering for right footer
+}
+% Makes all pages in the document conform to the custom headers and footers
+\pagestyle{fancy}
+\renewcommand{\headrulewidth}{0pt} % Remove header underlines
+\renewcommand{\footrulewidth}{0pt} % Remove footer underlines
+\setlength{\headheight}{0pt}
+\setlength{\footskip}{10pt}
+\fancyhead{}
+\fancyhead[R]{\thepage }
+\fancyfoot[C]{}
+
+
+\numberwithin{equation}{section} % Number equations within sections (i.e. 1.1, 1.2, 2.1, 2.2 instead of 1, 2, 3, 4)
+\numberwithin{figure}{section} % Number figures within sections (i.e. 1.1, 1.2, 2.1, 2.2 instead of 1, 2, 3, 4)
+\numberwithin{table}{section} % Number tables within sections (i.e. 1.1, 1.2, 2.1, 2.2 instead of 1, 2, 3, 4)
+
+%\setlength\parindent{0pt} % Removes all indentation from paragraphs - comment this line for an assignment with lots of text
+
+\let\oldfigure\figure
+\def\figure{\setlength\abovecaptionskip{-0.5em}\setlength\belowcaptionskip{-0.5em}\oldfigure}
+
+\newcommand{\bs}[1]{\boldsymbol{#1}}
+
+%----------------------------------------------------------------------------------------
+%	TITLE SECTION
+%----------------------------------------------------------------------------------------
+
+\newcommand{\horrule}[1]{\rule{\linewidth}{#1}} % Create horizontal rule command with 1 argument of height
+
+\usepackage{longtable} 
+\usepackage{pdflscape}
+
+\begin{document}
+
+
+\thispagestyle{firstpage}
+
+
+{\centering \normalfont \normalsize
+	\horrule{1pt} \\[1.2em] 
+	\textsc{Document de travail} \\[1em]
+	\horrule{1pt} \\[0.4em]
+}
+
+
+%----------------------------------------------------------
+
+Ce présent document a pour objet de présenter et d'enregistrer les développements relatifs à une analyse empirique de l'autonomie des politiques monétaires. Plus précisément, il s'agit d'une analyse des évolutions de long terme (idéalement 1948-2015) de l'autonomie monétaire des banques centrales à l'aide de techniques de régressions spatiales. L'autonomie monétaire est définie ici comme la capacité d'une banque centrale à fixer ses taux d'intérêts (et par extension sa communication et ses réserves obligatoires) sur base des contraintes domestiques, et non des éléments internationaux.
+
+La politique monétaire de la banque centrale est modélisée, dans un premier temps, avec une règle de Taylor généralisée. Le modèle comprendra en effet des facteurs mondiaux (VIX, taux directeurs américains, etc.) et des termes d'interactions spatiaux (indice des contrôles de capitaux, flux financiers, etc.). D'autres modèles de règle régissant le comportement des banques centrales pourront être envisagés par la suite. À titre d'exemple, nous pourrions potentiellement intégrer les éléments suivants: politiques monétaires basés sur le taux de change, des politiques de communications des banques centrales, les politiques monétaires basées sur une modification des réserves obligatoires, etc.
+
+
+Ce document comprend:
+\begin{enumerate}
+	\item Un brève présentation des papiers de référence;
+	\item Un descriptif des facteurs économiques importants;
+	\item Un tableau présentant les différentes techniques économétriques envisages;
+	\item Un descriptif des données disponibles;
+	\item Un agenda (\textit{to do list}) précisant les grandes étapes du projet.
+	\item Un compte-rendu des réunions;
+\end{enumerate}
+
+
+
+
+
+\section{Papiers fondateurs}
+
+The data-generating process in \cite{georgiadis2017}:
+
+\begin{quotation}
+	The basic building blocks of the multi-country model of Coenen and Wieland (2002) are an IS-curve, a Phillips curve, an uncovered interest rate parity condition, and a Taylor-rule for each economy. Importantly, we specify the monetary policy shocks in the data-generating process to be uncorrelated across economies. We introduce a financial spillover channel by  modifying the original specification of nominal long-term interest rates $i^{(l)}_{it}$ it through the term structure in Coenen and Wieland (2002) and consider
+	\begin{equation}
+		i^{(l)}_{it} = (1 - \theta_i) \left( \dfrac{1}{8} \sum^7_{l=0} E_t i^{(s)}_{i,t+l} \right) 
+		+ \theta_i \left( \sum_{j=1, j \neq i}^{N} \omega_{ij} i^{(l)}_{jt} \right),
+	\end{equation}
+	where $i, j \in \{us, ea, ja\}$, $i^{(s)}_{it}$ represents the nominal short-term interest rate, and $\omega_{ij}$ denotes bilateral weights. The second term on the right-hand side of [this equation] gives rise to potentially powerful financial spillovers. Specifically, the higher $\theta_i$, the stronger the spillovers from foreign to domestic long-term interest rates. Analogously, the higher $\omega_{ij}$, the stronger the spillovers to domestic long-term interest rates in economy $i$ from economy $j$ relative to those from other foreign economies $s$, $s \neq i, j$. This specification of financial spillovers through long-term interest rates is consistent with their strong co-movement in the data (see, for example, Ehrmann and Fratzscher, 2003, 2005; Ehrmann et al., 2011; Chin et al., 2015).
+	
+	We examine two polar parameterisations for $\theta_i$ and $\omega_i$, [...], namely a “no financial spillovers” and a “financial spillovers” parametrisation. In the “no financial spillovers” parametrisation we set $\theta_i = \omega_{i,us} = 0$. In the “financial spillovers” parametrisation we set $\theta_i = 0.2$ and $\omega_{i,us} = 0.8$. For the US we fix $\theta_{us} = 0.2$ and $w_{us,j} = 0.5$, reflecting our assumption of the US being the core economy. The dynamics of domestic and foreign variables in response to monetary policy shocks under the two polar parameterisations are qualitatively plausible and—in particular for the “financial spillovers” parametrisation—consistent with	the findings on monetary policy spillovers in the empirical literature (see Figures 7 and 8 in Appendix C.2 as well as Dedola et al., 2015; Feldkircher and Huber, 2015; Banerjee et al.,
+	2016; Chen et al., 2016; Georgiadis, 2016).
+\end{quotation}
+
+From \cite{rey2015}:
+
+\begin{quotation}
+	A VAR analysis suggests that one of the determinants of the global financial cycle is monetary policy in the centre country, which affects leverage of global banks, capital flows and credit growth in the international financial system. [...]
+	For the past few decades, international macroeconomics has postulated the “trilemma”: with free capital mobility, independent monetary policies are feasible if and only if exchange rates are floating. The global financial cycle transforms the trilemma into a “dilemma” or an “irreconcilable duo”: independent monetary policies are possible if and only if the capital account is managed.
+	
+	...
+	
+	The dollar is the main currency of global banking.  Since surges in capital flows ‐ especially credit flows ‐ are associated with increases in leverage worldwide, a natural interpretation is that monetary conditions in the centre country are transmitted world‐wide through these cross‐border gross credit flows. [...]  It is also only by looking at gross flows that one can keep track of currency and maturity mismatch on balance sheets of financial intermediaries and households. Both of these mismatches are well known contributors to financial instability.
+	...
+	To analyze the dynamic interaction between monetary policy, risk aversion and uncertainty, leverage and credit flows, I perform a recursive VAR analysis. I build on the study of Bekaert, Hoerova and Lo Duca (2012). They show that movements in the federal funds rate have an effect on uncertainty (expected stock market volatility) and risk aversion, two components they extract from the VIX.  Like them, I focus on the dynamic links between the federal funds rate and the VIX but I also study their dynamic interrelations with credit creation, leverage and credit flows. I use quarterly data for the period 1990‐2012. [Details about VAR implementation.]
+	...
+	The VAR results are therefore consistent with the following interpretation. When the Federal Funds rate goes down, the VIX falls (after about 5 quarters), European banks’ leverage rises, as do gross credit flows (after 12 quarters).  A fall in the VIX leads to an increase in global domestic credit after 4 quarters. [...]  I also note that monetary policy loosens when the VIX goes up.
+	
+	...
+	
+	Our VAR analysis suggests that one important  determinant of the global financial cycle is monetary policy in the centre country, which affects leverage of global banks, credit flows  and credit growth in the international financial system. This channel invalidates the “trilemma”, which postulates that in a world of free capital mobility, independent monetary policies are feasible if and only if exchange rates are floating. Instead, while it is certainly true that countries with fixed exchange rates cannot have independent monetary policies in a world of free capital mobility, my analysis suggests that cross‐border flows and leverage of global institutions transmit monetary conditions globally, even under floating exchange‐rate regimes. 
+\end{quotation}
+
+%----------------------------------------------------------------------------------------
+%	Facteurs économiques
+%----------------------------------------------------------------------------------------
+
+\section{Facteurs économiques}
+
+\noindent
+Facteurs économiques majeures à prendre en considération dans l'analyse:
+\begin{itemize}
+	\item Output Gap : comment calculer l'output potentiel?
+	\item Domestic Inflation Rate : IPC, Déflateur, ?
+	\item World Factor : VIX, autres?
+	\item US policy interest rate : taux directeurs américains
+	\item Monetary anchoring : indice de l'ancrage des taux de changes du pays
+\end{itemize}
+
+\noindent
+Éléments composant les matrices d'interactions:
+\begin{itemize}
+	\item Finance: Flux de capitaux (mesures \textit{de facto} des mouvements de capitaux), législation sur les contrôles de capitaux (mesures \textit{de jure} des mouvements de capitaux)
+	\item Commerce: Intensité des échanges commerciaux, etc.
+	\item Institutionnel et culturel: Rapprochement linguistique, etc.
+\end{itemize}
+
+
+%----------------------------------------------------------------------------------------
+%	Techniques économétriques
+%----------------------------------------------------------------------------------------
+
+
+
+\begin{landscape} 
+	\section{Techniques économétriques}
+	Ideal equations:
+	
+	\[ i_{nt} = \gamma i_{n,t-1} + \lambda W_{nt}(Z_{nt})i_{nt} + \rho W_{n,t-1}(Z_{n,t-1})i_{n,t-1} + X_{nt} \beta + \epsilon_{nt} ~~~~~~~~ \text{with} ~~~~~~~~ X_{nt} = (\pi_{nt}, c, \text{outputgap}_{nt}, fep_{nt}, \text{WF}_{nt}, \dots )' \]
+	
+	{\setlength{\tabcolsep}{4pt} \renewcommand{\arraystretch}{2}\footnotesize 
+	\begin{longtable}{ | p{18em} | p{30em} | p{26em} | p{8em} |}
+		\hline\endhead  % header material
+		\hline\endfoot  % footer material
+		Names & Main Equations & Pros \& Cons & References \\ 
+		\hline \hline 
+		\multirow{2}{\hsize}{Spatial autoregressive model with an endogenous spatial weight matrix} & 
+			$Y_n = \lambda W_n Y_n + X_{1n} \beta + V_n$ & $\oplus$ Three estimation methods (2SIV, QMLE, GMM); Endogeneity test & \cite{qu2015} \\ 
+			& with $Z_n = X_{2n}\Gamma + \epsilon_n$ and $W_n = (w_{ij,n}) = h_{ij} (Z_n, \rho_{0ij})$ 
+			& $\ominus$ No time varying data ; Homoskedasticity assumption (but can be relaxed for 2SIV and GMM) &   \\ 
+		\hline 
+		\multirow{2}{\hsize}{Spatial dynamic panel data models with exogenous time varying spatial weights matrices} & 
+		$Y_{nt} = \lambda W_{nt} Y_{nt} + \rho W_{n,t-1} Y_{n,t-1} + \gamma Y_{n,t-1} + X_{1nt} \beta+  \textbf{c}_{n1} + \alpha_{t1}l_n + V_{nt}$ & $\oplus$ & \cite{lee2012} \\ 
+		& $v_{it}$ are \textit{i.i.d.}
+		& $\ominus$ Exogenous weights matrices &   \\ 
+		\hline 
+		\multirow{2}{\hsize}{Spatial dynamic panel data models with endogenous time varying spatial weights matrices} & 	
+			$Y_{nt} = \lambda W_{nt} Y_{nt} + \rho W_{n,t-1} Y_{n,t-1} + \gamma Y_{n,t-1} + X_{1nt} \beta+  \textbf{c}_{n1} + \alpha_{t1}l_n + V_{nt}$ & $\oplus$ Endogenous time varying spatial weights matrices; Possibility to do inference, also on $\lambda$ and $\rho$ (see examples); Possibility to use a VAR model to build the endogeneity equation of $W_{nt}$; & \cite{qu2017} \cite[see also][]{qu2016}\\ 
+			& with $Z_{nt} = Z_{n,t-1} \Upsilon + X_{2nt}\Gamma + \bs{c}_{n2} + l_n \alpha_{t2}' + \epsilon_{nt} $ and $(W_n)_{ij} = w_{ij,nt} = h (z_{i,nt}; z_{j,nt})$ 
+			& $\ominus$ Homoskedasticity; Few changes in coefficient estimations w.r.t. exogenous time varying spatial weights matrices &   \\
+		\hline 
+		\multirow{2}{\hsize}{Spatial dynamic panel data models with exogenous and time constant spatial weights matrices} & 	
+			$y_{nt} = \gamma y_{n,t-1} +  \lambda W_{n} y_{nt} + \rho W_{n} y_{n,t-1}+ X_{nt} \beta + \mu_n + \epsilon_{nt}$ & $\oplus$ Possibility to work with many matrices and to obtain coefficients for each of them; Interpretation section. & \cite{debarsy2017} \\ 
+			& $W^* = \sum^Q_{i=1} \kappa_i W_i $ and $\epsilon_{nt} \sim \mathcal{N}(0, \sigma_\epsilon^2 \bs{I}_n)$
+			& $\ominus$ Exogenous and time constant spatial weights matrices; Homoskedasticity and Normality of residuals &   \\
+		\hline 
+		\multirow{2}{\hsize}{Spatial models with dynamic spatial dependence} & 	
+		$y_t = \rho_t W y_t  + X_t \beta  + e_t, ~~~~~  e_t \sim p_e (e_t; \Sigma, \lambda) $ & $\oplus$ $\rho_t$ is time-varying  & \cite{blasques2016} \\ 
+		& $X_t \equiv \left( \bs{1}_n ; A_t ; WA_t \right)$ and $\beta \equiv \left( \beta_1 ; \beta_2' ; \beta_3' \right)' $, where $A_t$ is an $n \times k$ matrix of exogenous regressors
+		& $\ominus$ Exogenous weights matrices &   \\
+		\hline 
+		\multirow{2}{\hsize}{Smooth Transition Spatial Autoregressive Model} & 	
+		$Y_t = \rho \left(\theta^\rho ; Z_t \right) \circ W Y_t + Y_{t-p} \varphi + X_t \beta  + \epsilon_t + \epsilon _{t-q} \mu, ~~~~~  \epsilon_t \sim p_\epsilon (\epsilon_t; \Sigma, \lambda) $  & $\oplus$ The ST-SAR model differs considerably from time-varying spatial parameter models such as the spatial score model proposed in \cite{blasques2016} which attempts to filter the unobserved time-varying sequence $\rho_t$ by means of a score filter. The nonlinear STAR formulation explores the relation between the spatial dependence parameter $\rho$ and variables in $Z_t$. It is also worth noting that the STAR dynamics nest not only the linear SAR model of Cliff and Ord (1969), but also, a threshold model (like the TAR model Tong (1978); Tsay (1989); Tong (2015)) with instantaneous switching function between two regimes.  & \cite{andree2017}  \\ 
+		& $ \rho \left(\theta^\rho ; Z_t \right) = \kappa + \dfrac{\delta}{ 1 + \exp \left[  -\gamma (Z_t - \tau(\theta^\tau, Z_t) ) \right] } $ avec $\theta^\rho \equiv (\kappa; \delta; \gamma; \theta^\tau)$
+		& $\ominus$ Exogenous weights matrices &  \\
+		%%%%% EXAMPLE
+		%\hline 
+		%\multirow{2}{\hsize}{name} & 	
+		% Main equation & $\oplus$ pros  & quotation \\ 
+		%& 
+		%& $\ominus$ cons &   \\
+		%%%%%
+		% \hline
+		%/ & / & /  & Kelejian and Piras (2014) doi.org/10.1016/j.regsciurbeco.2014.03.001 \\
+	\end{longtable} 
+	}
+\end{landscape}
+
+%----------------------------------------------------------------------------------------
+%	Données
+%----------------------------------------------------------------------------------------
+
+\section{Données}
+
+
+
+%----------------------------------------------------------------------------------------
+%	Agenda
+%----------------------------------------------------------------------------------------
+
+\section{Agenda, dates-clefs et todo}
+
+\begin{description}
+	\item[20/12] : Réunion à Saint-Louis sur l'organisation générale de la recherche et discussion sur les techniques économétriques (JY et AG);
+	\item[05/01] : Réunion à 14h30 à Saint-Louis (JY et AG)
+	\item[22/02] : deadline pour la validation de la candidature FNRS par le candidat
+\end{description}
+
+\hrulefill
+
+Todo list:
+\begin{itemize}
+	\item Créer une dropbox, et inviter JY et AG
+	\item Lire articles économétries \citep{favero2013,blasques2016,shi2017}, ainsi que les articles fondateurs de l'analyse économique \citep{georgiadis2017, rey2015}
+	\item Chercher de l'info sur les \textit{Smooth Transition Regression models}
+	\item Discuter avec JCD à propos du FNRS
+	
+\end{itemize}
+
+%----------------------------------------------------------------------------------------
+%	Réunions
+%----------------------------------------------------------------------------------------
+
+\newpage
+
+\section{Compte-rendu des réunions} 
+
+\begin{description}
+	\item[20 décembre 2017] \ \\
+	Papier ``Taylor rule-Spatial econometry'':
+	\begin{itemize}
+		\item Importance de s'appuyer sur les articles de références \citep{georgiadis2017, rey2015} pour le choix du modèle économétrique, afin de se placer dans la lignée de leurs  analyses. Se poser les questions suivent: qu'est-ce que ces auteurs imaginent? Quelles sont les mécanismes économiques important mis en avant? Quelle est le type de matrice de poids $W$, et quelle type de paramètre associé ($\rho, \rho_t$ ou $\rho(Z_t)$), pour l'histoire que l'on veut raconter?
+		\item Insister un aller retour entre la découverte des techniques économétriques possibles et les analyses économiques envisagés dans les précédentes études économiques;
+		\item Ne pas se limiter nécessaire aux techniques spatiales; envisager aussi les VAR \citep{favero2013}. Notamment, importance de pour connaître les modèles VAR, les points communs et les différences avec l'économétrie spatiale, afin de pouvoir dialoguer avec les ``profils VAR-macro''
+		\item Brève présentation de la différence entre les modèles \textit{Markov-switching} et les modèles \textit{Smooth Transition Regression}. 
+		\item Garder en tête la possible utilisation de variables \textit{forward-looking}, ainsi que l'utilisation de matrices parsimonieuses (\textit{sparse matrices}).
+	\end{itemize}
+	Financement:
+	\begin{itemize}
+		\item Les lecteurs doivent clairement comprendre (i) le positionnement de la recherche; (ii) l'apport incrémentale proposé; (iii) la valorisation/l'ambition du projet (papier de rang 1, ciblé /+/ préciser que c'est réaliste); (iv) ce que va être mis en oeuvre (ligne du temps).
+		\item Mettre en avant la participation à des conférences: voir le site de Thomas Lambert pour les grandes conférences. Mentionner à la fois les grandes conférences généralistes et les quelques plus techniques (voir: ASA, EEA, EFA, AFFI, etc.) 
+		\item Explicite le réseau des co-auteurs pour crédibilisé des voyages internationaux. Peut être souhaitable de mettre les institutions internationales (IMF, BCE). Attention toutefois que le recrutement se fait via appel à projet (n'aide pas d'avoir des contacts). Mais les contacts peuvent expliciter les pertinentes du stage potentiel.
+		\item Repêche à Namur: plus facile si JY est mon superviseur (cf. système dual: tout le monde reçois, ainsi que les bons projets reçoivent, un financement)
+		\item Proposition de mettre JY comme superviseur ``temporaire'' pour la candidature FNRS. À voir avec JCD.
+	\end{itemize}
+\end{description}
+
+%----------------------------------------------------------------------------------------
+%	Bibliographie
+%----------------------------------------------------------------------------------------
+
+\newpage
+
+\addcontentsline{toc}{section}{References}\vspace*{-.4em}
+\bibliographystyle{te}
+%\bibliographystyle{unsrtnatcustom}
+\bibliography{bibliographie} 
+
+\end{document}

@@ -1,0 +1,170 @@
+\documentclass[12pt]{article}
+
+% DEFAULT PACKAGE SETUP
+
+\usepackage[english]{babel}
+
+\usepackage{setspace,graphicx,epstopdf,amsmath,amsfonts,amssymb,amsthm}
+\usepackage{marginnote,datetime,enumitem,subfigure,rotating,fancyvrb}
+\usepackage{hyperref,float,lipsum,lmodern}
+\usepackage{natbib}
+
+
+\newcommand*{\BibPath}{/home/benjamin/Documents/academico_prof/thesis/}
+\newcommand*{\FigPath}{/home/benjamin/Documents/academico_prof/thesis/figures/}
+
+\usepackage[numbib,notlof,notlot,nottoc]{tocbibind}
+
+\usepackage[margin=1in]{geometry}
+
+
+% Number paragraphs and subparagraphs and include them in TOC
+\setcounter{tocdepth}{2}
+
+% Indent first sentence of a new section.
+\usepackage{indentfirst} 
+
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{assumption}{Assumption}
+\newtheorem{proposition}{Proposition}
+\newtheorem{conjecture}{Conjecture}
+\newtheorem{lemma}{Lemma}
+\newtheorem{corollary}{Corollary}
+\newtheorem{condition}{Condition}
+\newtheorem{defi}{Definition}
+\newtheorem{chan}{Channel}
+
+\newcommand{\definition}[1]{\defi{#1} \normalfont }
+\newcommand{\channel}[1]{\chan{#1} \normalfont }
+
+\usepackage{xcolor}
+\hypersetup{
+    colorlinks,
+%    linkcolor={black},citecolor={black}, urlcolor={black}
+    linkcolor={red!50!black},citecolor={blue!50!black}, urlcolor={blue!80!black}
+}
+
+\usepackage{titlesec}
+\titleformat*{\section}{\Large\bfseries}
+\titleformat*{\subsection}{\large\bfseries\itshape}
+\titleformat*{\subsubsection}{\normalsize\bfseries\itshape}
+
+%== math symbol
+
+\usepackage{cancel}
+\newcommand{\bs}[1]{\boldsymbol{#1}}
+% = \newcommand{\bs}{\boldsymbol}
+
+\newcommand{\argmin}{\arg\!\min}
+\newcommand{\argmax}{\arg\!\max}
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\FG}{Financial Globalization}
+\newcommand{\MP}{Monetary Policy}
+\newcommand{\CB}{Central Bank}
+\newcommand{\CBs}{Central Banks}
+\newcommand{\PIR}{policy interest rate}
+\newcommand{\PIRs}{policy interest rates}
+\newcommand{\FER}{foreign exchange rate}
+\newcommand{\FERs}{foreign exchange rates}
+
+\usepackage{nicefrac}
+
+\setlist{noitemsep}  % Reduce space between list items (itemize, enumerate, etc.)
+\onehalfspacing      % Use 1.5 spacing
+
+\title{Technical Specific Issues}
+%\author{
+%	Alexandre Girard\footnote{CEREC - Center fro Research in Economics - Universit\'{e} Saint-Louis (Brussels, Belgium)} 
+%	\and Jean-Yves Gnabo\footnote{CeReFiM - Center for Research in Finance and Management - Université de Namur (Namur, Belgium)}
+%	\and Benjamin Peeters\footnote{CEREC - Center fro Research in Economics - Universit\'{e} Saint-Louis (Brussels, Belgium)}}
+\date{\today}   
+
+
+% Create title page with no page number
+\renewcommand{\thefootnote}{\fnsymbol{footnote}}
+
+
+%\singlespacing
+
+%==================================== DOCUMENT ================================================
+
+\begin{document}
+
+\maketitle
+
+\section{Zeros in rows and columns in weight matrices}
+
+\begin{itemize}
+	\item If only country $k$'s monetary policy impacts other ($n-1$) countries' monetary policy:
+	In this case, we have that $ W_{ij} = 0 $ for all $ i $ if $j=k$ (none impacts country $k$) and for all $ j $ if $i \neq k$ (none impacts country $j$ except $k$). Then we directly have that the matrix multiplication of W by W is $ WW = 0 $.
+	We can prove easily that, in this context, $I_n + \rho W$ is an inverse of $I_n - \rho W$.
+		\[ A = I_n - \rho W \hspace{3em} \Rightarrow \hspace{3em} A^{-1} \text{ is such that } AA^{-1}  = I_n  \]
+	Assume $A^{-1} = I_n + \rho W$, then:
+	\[  AA^{-1}  = (I_n - \rho W)(I_n + \rho W) = I_n - \cancel{\rho W} + \cancel{\rho W}  - \rho^2 \underbrace{WW}_{=0} = I_n.  \]
+	So $I_n + \rho W$ is an inverse of $I_n - \rho W$.
+	\item If more than one country impact countries' monetary policy:
+	In this case, no row but a lot of columns are full-zeros. However, in all situation where sparsity is imposed (for instance, by KNN methods), we use method to delete some insignificant values in the weight matrices. Doing so often create multiple columns of zeros. This situation does not formally differ from situations with sparsity method is imposed - which are current in spatial analysis and does not seem to create singularity of the $ A = I_n - \rho W $.
+\end{itemize}
+
+\newpage
+
+\section{Normalization}
+
+The standard model and the data-generating process are defined in the spatial econometric literature as
+\begin{equation}
+	y_t = Z_t^{-1} \alpha_t + \rho_t \bar{W}_t y_t + \epsilon_t
+\end{equation}
+where $Z_t = (I_n - \rho_t \bar{W}_t)^{-1}$.
+Here, $\rho_t$ is the time-varying unknown cross-sectional spatial dependence parameter and $\bar{W}_t$ is the time-varying normalized transmission-channel matrix. Once estimated,  $\rho_t$ is a interdependence estimator.
+An principal empirical issue is that we don't know that is the real transmission-channel, nor the most adapted normalization. In order to have the property that the total spillovers ($= \rho_t \sum_{ij} \bar{W}_{tij} $) are proportional to $\rho_t$, an relevant assumption is that $\sum_{ij} \bar{W}_{tij} = c$, where $c$ is a constant. 
+Therefore, if we suspect that these transmission can be well modeled by time-varying empirical economic measure, we can based the assessment as a approximated normalized matrix $\hat{W}_t$.
+
+
+Our estimation procedure will then be based on the model
+\begin{equation}
+y_t = Z_t^{-1} \alpha_t + \rho_t \hat{W}_t y_t + \epsilon_t
+\end{equation}
+
+
+Directly based on empirical data, we can build the time-varying unnormalized transmission-channel matrix $W^*_t$ (for instance, $W^*_{tij}$ equals the addition of imports and exports between the country $i$ and the country $j$ at time $t$). Three possible strategies exist to normalize $W^*_t$ (in order to have $\hat{W}_t$):
+\begin{description}
+	\item[sum-normalization:] $\hat{W}^{sn}_t = W^*_t/ s_t $ where $s_t = \sum_{ij} W^*_{tij} / n $. Then $\sum_{ij} \hat{W}^{sn}_{tij} = n$;
+	\item[row-normalization:] $\hat{W}^{rn}_t$ is such that $\sum_{j=1}^n \hat{W}^{rn}_{tij} = 1, ~ \forall ~ i \in \{1, \dots, n\} $. The row-normalized matrix relies on different normalizing factors for each row in order to obtain this property: $\hat{W}^{rn}_{tij} = W^*_{tij}/r_{it}, ~ \forall ijt $. Then $\sum_{ij} \hat{W}^{rn}_{tij} = n$
+	\item[eigenvalues-normalization:]  $\hat{W}^{en}_t = W^*_t/\tau_t $ where $  \tau_t = \max \{ \mid \nu_{t1} \mid , \dots , \mid \nu_{tn} \mid \}$, where $\nu_{t1}, \dots, \nu_{tn}$ denote the eigenvalues of $W^*_t$.
+\end{description}
+
+Thanks to these notations, we can rewrite the model as follow:
+%\begin{align}
+%	y_t &= Z_t^{-1} \alpha_t + \rho_t^{sn} \hat{W}^{sn}_t y_t + \epsilon_t \\
+%	 &= Z_t^{-1} \alpha_t + \rho_t^{en} \hat{W}^{en}_t y_t + \epsilon_t \\ 
+%	 &= Z_t^{-1} \alpha_t + \theta_t W^{*}_t y_t + \epsilon_t 
+%\end{align}
+\begin{equation}
+y_t = Z_t^{-1} \alpha_t + \rho_t^{sn} \hat{W}^{sn}_t y_t + \epsilon_t = Z_t^{-1} \alpha_t + \rho_t^{en} \hat{W}^{en}_t y_t + \epsilon_t = Z_t^{-1} \alpha_t + \theta_t W^{*}_t y_t + \epsilon_t 
+\end{equation}
+with $\theta_t$ is the sensitiveness, that means the level of the interdependence divided by a scale factor:
+\begin{equation}
+\theta_t = \dfrac{\rho_t^{en}}{\tau_t} = \dfrac{\rho_t^{sn}}{s_t}
+\end{equation}
+
+\ \\ \
+
+
+%A l'instar des modèles en forme réduite et forme structurelle, le paramètre estimé n'est plus directement le paramètre recherché, mais ceci n'a rien à voir avec le bruit d'estimation. Ceci provient de la réécriture du modèle.
+%Theta != rho
+%rho-> agressivité/sensibilité
+%W*-> integration
+%theta=rho.s -> interdependence
+%Theta=rho.s
+%-> Rho=Theta/s
+%-> taille du biais lié à la non prise en cause de la normalisation=>Theta-rho = rho.(s-1)
+%On propose une correction ex-post pour retrouver le paramètre recherché, rho : Paramètre estimé . 1/s
+
+
+\paragraph*{If row-normalization instead of eigenvalues-normalization ?}
+
+\newpage
+
+\section{How create Monte Carlo simulations to assess eigenvalues-normalization?}
+
+\end{document}

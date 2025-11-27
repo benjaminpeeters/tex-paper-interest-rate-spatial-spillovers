@@ -1,0 +1,7 @@
+IFS
+Datastream: http://www.bibeco.ulb.ac.be/database/global_financial_data.html
+Bloomberg
+FRED
+GlobalFinancialData
+BIS: https://www.bis.org/statistics/cbpol.htm
+https://blog.quandl.com/api-for-interest-rate-data

@@ -1,0 +1,166 @@
+% This file was created with JabRef 2.10.
+% Encoding: UTF8
+
+
+@Article{andree2017,
+  Title                    = {Smooth Transition Spatial Autoregressive Models},
+  Author                   = {Andree, Bo Pieter Johannes and Blasques, Francisco and Koomen, Eric},
+  Year                     = {2017}
+}
+
+@Article{blasques2016,
+  Title                    = {Spillover dynamics for systemic risk measurement using spatial financial time series models},
+  Author                   = {Francisco Blasques and Siem Jan Koopman and Andre Lucas and Julia Schaumburg},
+  Journal                  = {Journal of Econometrics},
+  Year                     = {2016},
+  Number                   = {2},
+  Pages                    = {211 - 223},
+  Volume                   = {195},
+
+  Doi                      = {https://doi.org/10.1016/j.jeconom.2016.09.001},
+  ISSN                     = {0304-4076},
+  Keywords                 = {Spatial correlation, Time-varying parameters, Systemic risk, European debt crisis, Generalized autoregressive scores},
+  Url                      = {http://www.sciencedirect.com/science/article/pii/S0304407616301609}
+}
+
+@Article{catania2017,
+  Title                    = {Dynamic spatial autoregressive models with autoregressive and heteroskedastic disturbances},
+  Author                   = {Catania, Leopoldo and Billé, Anna Gloria},
+  Journal                  = {Journal of Applied Econometrics},
+  Year                     = {2017},
+  Note                     = {jae.2565},
+  Number                   = {6},
+  Pages                    = {1178--1196},
+  Volume                   = {32},
+
+  Doi                      = {10.1002/jae.2565},
+  ISSN                     = {1099-1255},
+  Url                      = {http://dx.doi.org/10.1002/jae.2565}
+}
+
+@Article{debarsy2017,
+  Title                    = {Measuring sovereign risk spillovers and assessing the role of transmission channels: A spatial econometrics approach },
+  Author                   = {Nicolas Debarsy and Cyrille Dossougoin and Cem Ertur and Jean-Yves Gnabo},
+  Journal                  = {Journal of Economic Dynamics and Control },
+  Year                     = {2017},
+  Pages                    = { - },
+
+  Abstract                 = {Abstract We contribute to the literature on international risk spillovers by developing a unified framework based on spatial econometrics that enables us to address the following questions: (i) what are the effective transmission channels - real linkages and informational channels - of international risk spillovers across countries and/or regions, (ii) what are the most dominant ones, and (iii) which countries are most at risk for their environment and which are suffering the most from international exposure. Our analysis, based on 41 advanced and emerging economies from 2008Q1 to 2012Q4, shows that among the considered channels for explaining international spillovers of sovereign bond spreads, the informational channel is of utmost importance. Our results challenge previous findings from the literature in which the empirical strategy did not accommodate altogether important features of country spillovers, such as the co-existence of multiple transmission channels in the presence of contemporaneous and time-lagged interactions. Ultimately, our stress-testing analysis reveals important insights on countries prone either to international spillovers, international exposure or both at the regional and the worldwide level. },
+  Doi                      = {https://doi.org/10.1016/j.jedc.2017.11.005},
+  ISSN                     = {0165-1889},
+  Keywords                 = {Sovereign risk},
+  Url                      = {https://www.sciencedirect.com/science/article/pii/S0165188917302385}
+}
+
+@Article{favero2013,
+  Title                    = {Modelling and forecasting government bond spreads in the euro area: A GVAR model},
+  Author                   = {Carlo A. Favero},
+  Journal                  = {Journal of Econometrics},
+  Year                     = {2013},
+  Note                     = {Dynamic Econometric Modeling and Forecasting},
+  Number                   = {2},
+  Pages                    = {343 - 356},
+  Volume                   = {177},
+
+  Abstract                 = {Abstract This paper proposes an extension to Global Vector Autoregressive (GVAR) models to capture time-varying interdependence among financial variables. Government bond spreads in the euro area feature a time-varying pattern of co-movement that poses a serious challenge for econometric modelling and forecasting. This pattern of the data is not captured by the standard specification that model spreads as persistent processes reverting to a time-varying mean determined by two factors: a local factor, driven by fiscal fundamentals and growth, and a global world factor, driven by the marketâs appetite for risk. This paper argues that a third factor, expectations of exchange rate devaluation, gained traction during the crises. This factor is well captured via a GVAR that models the interdependence among spreads by making each countryâs spread function of global European spreads. Global spreads capture the exposure of each countryâs spread to other spreads in the euro area in terms of the time-varying âdistanceâ between their fiscal fundamentals. This new specification dominates the standard one in modelling the time-varying pattern of co-movements among spreads and the response of euro area spreads to the Greek debt crisis.},
+  Doi                      = {https://doi.org/10.1016/j.jeconom.2013.04.004},
+  ISSN                     = {0304-4076},
+  Keywords                 = {Global VAR, Bond spreads in the euro-area, Exchange rate premium},
+  Url                      = {http://www.sciencedirect.com/science/article/pii/S030440761300081X}
+}
+
+@Article{georgiadis2017,
+  Title                    = {Financial Globalisation, Monetary Policy Spillovers and Macro-modelling: Tales from 1001 Shocks},
+  Author                   = {Georgiadis, Georgios and Jancokova, Martina},
+  Year                     = {2017}
+}
+
+@Article{lee2012,
+  Title                    = {QML estimation of spatial dynamic panel data models with time varying spatial weights matrices},
+  Author                   = {Lee, Lung-fei and Yu, Jihai},
+  Journal                  = {Spatial Economic Analysis},
+  Year                     = {2012},
+  Number                   = {1},
+  Pages                    = {31--74},
+  Volume                   = {7},
+
+  Publisher                = {Taylor \& Francis}
+}
+
+@Article{qu2015,
+  Title                    = {Estimating a spatial autoregressive model with an endogenous spatial weight matrix},
+  Author                   = {Xi Qu and Lee, Lung-fei},
+  Journal                  = {Journal of Econometrics},
+  Year                     = {2015},
+  Number                   = {2},
+  Pages                    = {209 - 232},
+  Volume                   = {184},
+
+  Abstract                 = {Abstract The spatial autoregressive (SAR) model is a standard tool for analyzing data with spatial correlation. Conventional estimation methods rely on the key assumption that the spatial weight matrix is strictly exogenous, which would likely be violated in some empirical applications where spatial weights are determined by economic factors. This paper presents model specification and estimation of the SAR model with an endogenous spatial weight matrix. We provide three estimation methods: two-stage instrumental variable (2SIV) method, quasi-maximum likelihood estimation (QMLE) approach, and generalized method of moments (GMM). We establish the consistency and asymptotic normality of these estimators and investigate their finite sample properties by a Monte Carlo study.},
+  Doi                      = {https://doi.org/10.1016/j.jeconom.2014.08.008},
+  ISSN                     = {0304-4076},
+  Keywords                 = {Spatial autoregressive model, Endogenous spatial weight matrix, 2SIV, QMLE, GMM},
+  Url                      = {http://www.sciencedirect.com/science/article/pii/S0304407614001870}
+}
+
+@Article{qu2017,
+  Title                    = {QML estimation of spatial dynamic panel data models with endogenous time varying spatial weights matrices},
+  Author                   = {Xi Qu and Lee, Lung-fei and Yu, Jihai},
+  Journal                  = {Journal of Econometrics},
+  Year                     = {2017},
+  Number                   = {2},
+  Pages                    = {173 - 201},
+  Volume                   = {197},
+
+  Abstract                 = {Abstract In spatial panel data models, when a spatial weights matrix is constructed from economic or social distance, spatial weights could be endogenous and also time varying. This paper presents model specification and proposes QMLE estimation of spatial dynamic panel data models with endogenous time varying spatial weights matrices. Asymptotic properties of the proposed QMLE are rigorously established. We extend the notion of spatial near-epoch dependence to allow time dependence. By using spatial-time LLN for near-epoch dependence process and CLT for martingale difference sequence, we establish the consistency and asymptotic normality of QMLE. Monte Carlo experiments show that the proposed estimators have satisfactory finite sample performance.},
+  Doi                      = {https://doi.org/10.1016/j.jeconom.2016.11.004},
+  ISSN                     = {0304-4076},
+  Keywords                 = {Spatial autoregression, Dynamic panels, Fixed effects, Endogenous spatial weights matrix, QMLE},
+  Url                      = {http://www.sciencedirect.com/science/article/pii/S0304407616302147}
+}
+
+@Article{qu2016,
+  Title                    = {Instrumental variable estimation of a spatial dynamic panel model with endogenous spatial weights when T is small},
+  Author                   = {Qu, Xi and Wang, Xiaoliang and Lee, Lung-fei},
+  Journal                  = {The Econometrics Journal},
+  Year                     = {2016},
+  Number                   = {3},
+  Pages                    = {261--290},
+  Volume                   = {19},
+
+  Publisher                = {Wiley Online Library}
+}
+
+@TechReport{rey2015,
+  Title                    = {Dilemma not Trilemma: The global Financial Cycle and Monetary Policy Independence},
+  Author                   = {Hélène Rey},
+  Institution              = {National Bureau of Economic Research},
+  Year                     = {2015},
+  Month                    = {May},
+  Number                   = {21162},
+  Type                     = {Working Paper},
+
+  Abstract                 = {There is a global financial cycle in capital flows, asset prices and in credit growth. This cycle co‐moves with the VIX, a measure of uncertainty and risk aversion of the markets. Asset markets in countries with more credit inflows are more sensitive to the global cycle. The global financial cycle is not aligned with countries’ specific macroeconomic conditions. Symptoms can go from benign to large asset price bubbles and excess credit creation, which are among the best predictors of financial crises. A VAR analysis suggests that one of the determinants of the global financial cycle is monetary policy in the centre country, which affects leverage of global banks, capital flows and credit growth in the international financial system. Whenever capital is freely mobile, the global financial cycle constrains national monetary policies regardless of the exchange rate regime.
+
+For the past few decades, international macroeconomics has postulated the “trilemma”: with free capital mobility, independent monetary policies are feasible if and only if exchange rates are floating. The global financial cycle transforms the trilemma into a “dilemma” or an “irreconcilable duo”: independent monetary policies are possible if and only if the capital account is managed. 
+
+So should policy restrict capital mobility? Gains to international capital flows have proved elusive whether in calibrated models or in the data. Large gross flows disrupt asset markets and financial intermediation, so the costs may be very large. To deal with the global financial cycle and the “dilemma”, we have the following policy options: ( a) targeted capital controls; (b) acting on one of the sources of the financial cycle itself, the monetary policy of the Fed and other main central banks; (c) acting on the transmission channel cyclically by limiting credit growth and leverage during the upturn of the cycle, using national macroprudential policies; (d) acting on the transmission channel structurally by imposing stricter limits on leverage for all financial intermediaries. },
+  Doi                      = {10.3386/w21162},
+  Series                   = {Working Paper Series},
+  Url                      = {http://www.nber.org/papers/w21162}
+}
+
+@comment{jabref-meta: groupsversion:3;}
+
+@comment{jabref-meta: groupstree:
+0 AllEntriesGroup:;
+1 ExplicitGroup:Indicators\;0\;;
+2 ExplicitGroup:FinancialLiberaliationIndicators\;0\;;
+2 ExplicitGroup:FinancialGlobalizationIndicators\;0\;;
+1 ExplicitGroup:SectorSize(wages, education, occupations, etc.)\;0\;;
+1 ExplicitGroup:Inequality\;0\;;
+2 ExplicitGroup:IncomeInequality\;0\;;
+1 ExplicitGroup:Growth\;0\;;
+1 ExplicitGroup:CausesOfFinancialGlobalization\;0\;;
+}
+

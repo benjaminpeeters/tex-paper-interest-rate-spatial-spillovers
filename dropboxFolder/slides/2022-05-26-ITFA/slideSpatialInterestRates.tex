@@ -1,0 +1,874 @@
+\documentclass[24pt]{beamer}
+
+%--------------------------------------
+% printable version
+%\documentclass[handout]{beamer}
+%\usepackage{pgfpages}
+%\pgfpagesuselayout{4 on 1}[a4paper,border shrink=5mm,landscape]
+%--------------------------------------
+
+
+\usepackage[T1]{fontenc}	 % For correct hyphenation and T1 encoding
+\usepackage{lmodern} % Default font: latin modern font
+
+\usepackage[utf8]{inputenc}
+\usepackage[english]{babel}
+
+\usepackage{color}
+
+\usepackage{url}
+\usepackage{natbib}
+\usepackage{xcolor}
+\usepackage{hyperref}
+%
+\hypersetup{
+	colorlinks,
+%	linkcolor={black},citecolor={black}, urlcolor={black}
+	linkcolor={blue!40!black},citecolor={blue!90!black}, urlcolor={blue!40!black}
+}
+
+\usepackage[absolute,showboxes,overlay]{textpos}   
+\textblockorigin{0pt}{0pt} 
+%\TPshowboxestrue                                  % affiche le contour des textblock
+\TPshowboxesfalse                                % n'affiche pas le contour des textblock
+  
+\usepackage{movie15}
+
+\usepackage{ulem}
+
+
+% ------ theme --------------------  
+
+%\usetheme{Antibes}
+%\usetheme{Berkeley}
+%%\usetheme{Dresden}  
+%\usetheme{Frankfurt}
+%\usetheme{Boadilla}
+%\usetheme{Pittsburgh}
+
+\usetheme{Singapore}
+
+  
+
+\setbeamercolor{normal text}{fg=blue!40!black,bg=white}
+%\setbeamercolor{alerted text}{fg=red}
+%\setbeamercolor{example text}{fg=green!50!black}
+%\setbeamercolor{structure}{fg=black} 
+%\setbeamercolor{palette primary}{parent=normal text,fg=white,bg=green_s!90!black}
+%\setbeamercolor{background canvas}{parent=normal text}
+%\setbeamercolor{titlelike}{parent=structure,bg=blue!70!black,fg=white} 
+
+%\setbeamertemplate{itemize item}{\grandefeuilleverte \hspace*{-0.4em} }
+%\setbeamertemplate{itemize subitem}{\moyennefeuille \hspace*{-0.4em} }
+%\setbeamertemplate{itemize subsubitem}{-}
+%\setbeamertemplate{section in toc}{\grandefeuillebrune \hspace*{0.4em} \inserttocsection }
+%\setbeamertemplate{subsection in toc}{\hspace*{1em} \moyennefeuille \hspace*{0.2em} \inserttocsubsection \\ }
+%\setbeamertemplate{subsubsection in toc}{\hspace*{3em} - \hspace*{-.2em} \inserttocsubsubsection \\ }
+%
+%\setbeamerfont{block title}{size={}}
+   
+\useinnertheme{circles}   
+
+% \renewcommand{\labelitemi}{\textgreater}
+% \renewcommand{\FrenchLabelItem}{\textgreater} 
+   
+% \setbeamertemplate{tableofcontents item}[triangle]   
+   
+% ---------------------------------  
+  
+  \usepackage[absolute,showboxes,overlay]{textpos}     % déclaration du package
+	\textblockorigin{0pt}{0pt}                           %origine des positions (coin gauche) attention, axe y vers le bas !!
+%\TPshowboxestrue                                  % affiche le contour des textblock
+%\TPshowboxesfalse                                % n'affiche pas le contour des textblock
+
+  \usepackage{tikz}
+  \usetikzlibrary{positioning}
+  %\usepackage{multimedia}
+  \usepackage{movie15}
+  \usepackage{graphicx}
+  \usepackage{xcolor}
+  \setbeamertemplate{caption}[numbered]
+  
+  \title[]{Monetary policy response or globalization: \\
+  		 what drives monetary policy rates spillovers ?}
+%  \subtitle{subtitle}
+  \author{\textbf{\underline{Benjamin Peeters}}, Alexandre Girard, \& Jean-Yyves Gnabo}
+  \institute{ITFA 32nd Annual Conference}
+
+\setcounter{tocdepth}{1}
+
+
+\setbeamercolor{titlelike}{fg=blue!50!black}
+
+
+%\setbeamercolor*{separation line}{bg=\vskip10pt}
+\setbeamercolor{item projected}{use=item,fg=white,bg=blue!50!black}
+
+
+%\setbeamertemplate{headline}
+%{
+%		\vskip8pt
+%		\insertnavigation{\paperwidth}
+%		\vskip8pt
+%		\rule{\paperwidth}{0.5pt}
+%}
+
+
+%\setbeamercovered{transparent}
+% dé/commenter pour ne pas/ afficher le text en transparent
+
+\setbeamercolor{section in head/foot}{fg = white, bg = white}
+
+\makeatletter
+\beamer@compressfalse
+\makeatother
+
+\makeatletter
+\let\beamer@writeslidentry@miniframeson=\beamer@writeslidentry
+\def\beamer@writeslidentry@miniframesoff{%
+	\expandafter\beamer@ifempty\expandafter{\beamer@framestartpage}{}% does not happen normally
+	{%else
+		% removed \addtocontents commands
+		\clearpage\beamer@notesactions%
+	}
+}
+\newcommand*{\miniframeson}{\let\beamer@writeslidentry=\beamer@writeslidentry@miniframeson}
+\newcommand*{\miniframesoff}{\let\beamer@writeslidentry=\beamer@writeslidentry@miniframesoff}
+\makeatother
+
+\definecolor{mygreen}{rgb}{0.,0.7,0.}
+\definecolor{myorange}{rgb}{0.8,0.35,0}
+\definecolor{myred}{rgb}{0.8,0.,0.35}
+
+\newcommand{\bs}[1]{\boldsymbol{#1}}
+
+\begin{document}
+
+
+% ----------- Plan de la présentation ----------------
+
+  	\begin{frame}{ \ }
+		\begin{textblock*}{1em}(0.32\textwidth,2.5em)
+			\includegraphics[scale=0.07]{../img/UCLouvain_Saint-Louis_-_Bruxelles.png}
+		\end{textblock*}
+		\vspace*{3em}
+		\date{May 26, 2022}
+		\maketitle
+	\end{frame}
+
+
+
+ 	
+	\begin{frame}{Outline}
+		\vspace{-.5em}
+		
+		\tableofcontents
+	\end{frame}
+
+\setbeamercolor{section in head/foot}{fg = black, bg = white}
+%\section{concepts clés}
+
+\section{Introduction}
+
+	\begin{frame}{Motivation: comovements}
+		\begin{center}
+			\vspace*{-2.7em}
+			\hspace*{-1.9em}
+			\includegraphics[scale=0.22]{../img/interestCommonTrends.png}
+		\end{center}
+		\vspace*{-1.2em}
+		\begin{itemize}
+			\item common trends: are monetary policies independent?
+			\item policy implications
+		\end{itemize}
+	\end{frame}
+	
+
+	\begin{frame}{Central banks' policies: based on...}
+			
+			\textbf{Domestic factors...} \\ 
+			 {\small Major central bankers claim to disregard any international economic development, that would not influence their domestic economy \\ \ \\}
+			
+			\textbf{taking into account international cooperation...} \\ 
+			\small{The Bank of Canada, the ECB, the SNB, the Fed and the BoE jointly announced exceptional measures to restore the money market liquidity on December $12^{th}$, 2007 \ \\ \ }
+			
+			\textbf{or international strategic reactions ?} \\ 
+			\small{Donald Trump's tweet on September 12, 2019: \\
+			\textit{European Central Bank, acting quickly, cuts rates 10 basis points. They are trying and succeeding, in depreciating the euro against the very strong dollar, hurting us exports... and the FED sits, and sits, and sits.} }
+			
+%			\pause
+%			$\Rightarrow$ discrepancy between de facto policy rate comovement and de jure monetary policy autonomy
+	\end{frame}
+
+	\begin{frame}{Research Question and literature}
+	\onslide<1->
+	\begin{itemize}
+		\item[-] changes in central banks' strategies VS economic integration
+		\item[-] driven by the US MP VS multipolar interactions
+	\end{itemize}
+	
+	
+	\rule[0pt]{\hsize}{0.6pt}
+	
+	\onslide<2-> 
+	1. Theoretical and empirical debate on the Mundell trilemma: \\[.6em]
+	\begin{minipage}{0.43\textwidth}
+%						Mundell's trilemma \\
+		{\scriptsize
+			\cite{obstfeld2015}, \cite{disyatat2017} }%, \cite{bekaert2017}}
+	\end{minipage} 
+	\begin{minipage}{0.1\textwidth}
+		\hspace*{0.01\textwidth}  
+	\end{minipage} 
+	\begin{minipage}{0.43\textwidth}
+%						Rey's dilemma \\ 
+		{\scriptsize 
+			\cite{rey2015}, \cite{passari2015}, \cite{rey2016}}
+	\end{minipage}
+
+	\rule[0pt]{\hsize}{0.6pt}
+		2. Empirical literature on monetary spillovers: \\[.6em]
+	\begin{minipage}{0.33\textwidth}
+		US centred \\
+		{\scriptsize
+			\cite{zorzi2021making, ca2020monetary}}
+%		\vspace{0.05em}
+	\end{minipage} 
+	\begin{minipage}{0.01\textwidth}
+		\hspace*{0.01\textwidth}  
+	\end{minipage} 
+	\begin{minipage}{0.62\textwidth}
+		ECB and major spillbacks \\ 
+		{\scriptsize 
+			\cite{breitenlechner2021goes,antonakakis2019international}}
+%		\vspace{0.05em}
+	\end{minipage}
+
+	\ \\[.3em]
+
+	\begin{minipage}{0.32\textwidth}
+		base-country \\
+	{\scriptsize
+		\cite{klein2015rounding,shambaugh2004effect}}
+%		\vspace{0.05em}
+	\end{minipage} 
+	\begin{minipage}{0.01\textwidth} \hspace*{0.01\textwidth}  \end{minipage} 
+	\begin{minipage}{0.32\textwidth}
+		bilateral VAR \\ 
+		{\scriptsize 
+			\cite{breitenlechner2021goes,zorzi2021making} }
+%		\vspace{0.05em}
+	\end{minipage}
+	\begin{minipage}{0.01\textwidth} \hspace*{0.01\textwidth}  \end{minipage} 
+	\begin{minipage}{0.27\textwidth}
+		multipolar \\ 
+		{\scriptsize 
+			\cite{montecino2018international, DEES2021} }
+%		\vspace{0.05em}
+	\end{minipage}
+	
+	\ \\[.3em]	
+
+	\begin{minipage}{0.43\textwidth}
+	Weakened after GFC \\
+	{\scriptsize
+		\cite{crespo2019spillovers}}
+		\ \\ \
+	\end{minipage} 
+	\begin{minipage}{0.1\textwidth}
+		\hspace*{0.01\textwidth}  
+	\end{minipage} 
+	\begin{minipage}{0.43\textwidth}
+		Increased after GFC \\ 
+		{\scriptsize 
+			\cite{antonakakis2019international}}
+		\ \\ \
+	\end{minipage}
+
+	%	\end{enumerate}
+	\end{frame}
+
+
+
+
+%	\begin{frame}{Macroeconomic interdependencies}
+%			\begin{minipage}{0.4\textwidth}
+%				\onslide<1-> 
+%				core-countries-centered approach \\
+%				{\scriptsize
+%					\cite{obstfeld2015}, \cite{aizenman2016}, \cite{rey2016}}
+%			\end{minipage} 
+%			\begin{minipage}{0.13\textwidth}
+%				\hspace*{0.01\textwidth}  
+%			\end{minipage} 
+%			\begin{minipage}{0.4\textwidth}
+%				\onslide<1->
+%				network/spatial approach \\ 
+%				{\scriptsize
+%					\cite{montecino2018international}}
+%			\end{minipage}
+%		\begin{center}
+%			%			\vspace*{-1em}
+%%			\hspace*{-2.5em}
+%			\begin{tikzpicture}[scale=0.75, every node/.style={scale=.75}]
+%			\onslide<1->
+%			\node[draw=black, fill=black!20] (USA) {USA};
+%			\node[draw=black, fill=black!20, text width=2em] (euro) [above right=3em of USA] {Euro};
+%			\node[draw=black, fill=black!20] (MEX) [left=3em of USA] {MEX};
+%			\node[draw=black, fill=black!20] (JAP) [above left=3em of USA] {JAP};
+%			\node[draw=black, fill=black!20] (CAN) [below left=3em of USA] {CAN};
+%			\node[draw=black, fill=black!20] (BRA) [below=3em of USA] {BRA};
+%			\node[draw=black, fill=black!20] (CHN) [above=3em of USA] {CHN};
+%			\node[draw=black, fill=black!20] (IND) [below right=3em of USA] {IND};
+%			\node[draw=black, fill=black!20] (GBR) [right=3em of USA] {GBR};
+%			\draw[->,>=stealth] (USA) edge (euro);
+%			\draw[->,>=stealth] (USA) edge (GBR);
+%			\draw[->,>=stealth] (USA) edge (JAP);
+%			\draw[->,>=stealth] (USA) edge (CAN);
+%			\draw[->,>=stealth] (USA) edge (CHN);
+%			\draw[->,>=stealth] (USA) edge (BRA);
+%			\draw[->,>=stealth] (USA) edge (IND);
+%			\draw[->,>=stealth] (USA) edge (MEX);
+%			%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%			\onslide<1->
+%			\node[draw=white, fill=white, text width=2em] (core2) [right=13em of USA] {};
+%			\node[draw=black, fill=black!20, text width=2em] (euro2) [above right=3.5em of core2] {Euro};
+%			\node[draw=black, fill=black!20] (MEX2) [left=3.5em of core2] {MEX};
+%			\node[draw=black, fill=black!20] (JAP2) [above left=3.5em of core2] {JAP};
+%			\node[draw=black, fill=black!20] (BRA2) [below left=3.5em of core2] {BRA};
+%			\node[draw=black, fill=black!20] (CAN2) [below=3.5em of core2] {CAN};
+%			\node[draw=black, fill=black!20] (USA2) [above=3.5em of core2] {USA};
+%			\node[draw=black, fill=black!20] (IND2) [below right=3.5em of core2] {IND};
+%			\node[draw=black, fill=black!20] (GBR2) [right=3.5em of core2] {GBR};
+%			\draw[<->,>=stealth, very thick] (USA2) edge (euro2);
+%			\draw[<->,>=stealth, very thick] (GBR2) edge (euro2);
+%			\draw[<->,>=stealth, very thick] (USA2) edge (GBR2);
+%			\draw[->,>=stealth] (GBR2) edge (CAN2);
+%			\draw[->,>=stealth] (euro2) edge (CAN2);
+%			\draw[->,>=stealth] (GBR2) edge (IND2);
+%			\draw[<->,>=stealth, very thick] (USA2) edge (JAP2);
+%			\draw[<->,>=stealth] (GBR2) edge (JAP2);
+%			\draw[->,>=stealth, thick] (USA2) edge (CAN2);
+%			\draw[->,>=stealth] (JAP2) edge (CAN2);
+%			\draw[->,>=stealth] (USA2) edge (BRA2);
+%			\draw[->,>=stealth] (euro2) edge (BRA2);
+%			\draw[<->,>=stealth, thick] (MEX2) edge (BRA2);
+%			\draw[->,>=stealth] (USA2) edge (IND2);
+%			\draw[->,>=stealth] (USA2) edge (MEX2);
+%			\draw[<->,>=stealth, dashed] (JAP2) edge (MEX2);
+%			\draw[<->,>=stealth, dashed] (CAN2) edge (MEX2);
+%			\draw[->,>=stealth, dashed] (GBR2) edge (BRA2);
+%			\end{tikzpicture}
+%		\end{center}
+%	\end{frame}
+
+
+
+	\begin{frame}{Contribution}
+%		\begin{description}
+%			\item[Research Questions] \ \\ \
+%			\textbf{Research Question}
+%			\begin{itemize}
+%				\item Does globalization accentuate monetary policy interdependencies?
+%			\end{itemize}
+%		
+%			\ 
+			
+			\textbf{Contributions:} % We aim to address these 3 main issues at once}
+			\begin{enumerate}
+				\item Capturing the evolution of monetary spillovers through globalization over time
+%				Significant and increasing monetary spillovers
+				\item Identification strategy to disentangle
+				\begin{itemize}
+					\item[-] the scale factor, related to the development of globalization over time
+					\item[-] the sensitiveness : policy response to other central banks’ strategies 
+%					Importance of the economic integration (identification strategies)
+				\end{itemize}
+				\item Examine whether we observe US-Centered or multilateral spillovers
+%				 From US-centered to multilateral spillovers
+			\end{enumerate}
+%			\pause \textbf{This Contribution}
+%			\begin{itemize}
+%				\item First paper to assess Rey's hypothesis 
+%				\item New methodology: time-varying score-driven and local-kernel spatial regressions
+%			\end{itemize}
+%		\end{description}
+	\end{frame}
+
+%	\begin{frame}{Contribution II}
+%		\textbf{Results}
+%		\begin{itemize}
+%			\item[-] significant and increasing monetary policy spillovers
+%			\item[-] scale factor is important in size
+%			\item[-] sensitiveness decreases and varies over time
+%			\item[-] less US-centered
+%		\end{itemize}
+%	\end{frame}
+
+\section{Methodology}
+
+
+	\begin{frame}{Empirical Strategy}
+		\begin{itemize}
+			\item Time-varying spatial regression capturing
+			 evolution of the spillovers through time \\ \ \\
+			\item Spillovers through the trade matrix  \\ \ \\
+			\item Estimated with a local-kernel procedure \\ 
+			$\Rightarrow$ simple and robust \\ \ \\
+			\item Identification strategy to distinguish the scale factor and the sensitiveness
+		\end{itemize}
+	\end{frame}
+
+
+	\begin{frame}{Basics of Spatial Panel Regressions}
+		\textbf{Spatial lag model}
+		\[ {\Large \bs{y_t = \textcolor{myorange}{\rho} \textcolor{mygreen}{W y_t} + X_t \beta  + e_t}} \]
+		values of the dependent variable in neighboring locations $\bs{\textcolor{mygreen}{W y_t}}$ are included as an extra explanatory  variable
+		\pause
+		\begin{center}
+			aim: $\bs{\textcolor{myorange}{\rho}} \Rightarrow $ spatial autocorrelation coefficient
+		\end{center}
+		\ \\ \
+		$\textcolor{myorange}{\bs{\rho}} \in [-1,1] $:
+		\begin{itemize}
+			\item if $\textcolor{myorange}{\bs{\rho}} \approx 0$ then there is no spillovers towards $\bs{W}$ (but potentially strong commonalities)
+			\item if $\textcolor{myorange}{\bs{\rho}} \gtrsim 0.5$ then there are strong spillovers towards $\bs{W}$
+		\end{itemize}
+%		\pause
+		spatial weights matrix $\bs{W}$ could be geographic, but also economic  
+	\end{frame} 
+
+	\begin{frame}[label=lksr]{}
+		Complete model:
+		\[ {\Large \bs{y_t^{\textcolor{mygreen}{*}} = \textcolor{myorange}{\rho_t} W_t y_t^{\textcolor{mygreen}{*}} + X_t \textcolor{cyan}{\beta_t}  + \textcolor{myred}{e_t}}} \]
+		\[\textcolor{mygreen}{y^*_t =  y_t - \alpha_t} ~~~~~~~~~~~~~  \textcolor{myred}{e_t \sim \mathcal{N} (e_t; \sigma_t I_n)}\]
+		\pause
+%		\vspace*{-1.5em} 
+		\rule[0pt]{\hsize}{0.6pt} %\\[0.5em]
+		Local-Kernel Spatial Regressions:
+		\[ \{ \hat{\rho}_{\textcolor{myred}{t}}, \hat{\beta}_{\textcolor{myred}{t}}, \hat{\alpha}_{\textcolor{myred}{t}}, \hat{\sigma}_{\textcolor{myred}{t}} \}   = \arg\max_{\rho, \beta, \alpha, \sigma} \sum_{\textcolor{mygreen}{i}} l(\rho, \beta, \alpha, \sigma | y_{\textcolor{mygreen}{i}}, x_{\textcolor{mygreen}{i}}) K_h\left( \textcolor{myred}{t}-\textcolor{mygreen}{i} \right) ~~~~ \forall \, \textcolor{myred}{t}  \]
+		with \\ 
+		\begin{itemize}
+			\item[-] normalization : $ \sum_{i} K_h(i) = 1 $
+			\item[-] scale : bandwidth $h$
+			\item[-] symmetry : $ K_h(-x)  =  K_h(x)  ~~~~  \forall \, x$ 
+		\end{itemize}
+		\ \\ 
+		$h$ is determined by cross-validation process \hyperlink{cv}{\beamerbutton{cv}}
+	\end{frame} 
+
+	\begin{frame}[label=identification]{Identification Strategy}
+		We can rewrite the model as...
+		\begin{align*}
+		y_t &= Z_t^{-1} \alpha_t + \bs{\rho_t W_t y_t} + \epsilon_t \\
+		&= Z_t^{-1} \alpha_t + \bs{\theta_t W^{*}_t y_t} + \epsilon_t 
+		\end{align*}
+		\vspace*{-.7em}
+		where 
+		\begin{align*}
+			W^{*}_t &= W_t . s_t =  \text{time-varying unnormalized transmission matrix} \\
+			\Rightarrow w^{*}_{ijt}	&= \text{imports + exports between the country $i$ } \\
+			& \hspace*{2em} \text{and the country $j$ at time $t$}
+		\end{align*}
+		
+		\pause
+		\vspace*{-1em} 
+		\rule[0pt]{\hsize}{0.6pt}
+		
+		\begin{equation*}
+			\text{sensitiveness} = \theta_t = \dfrac{\rho_t}{s_t} = \dfrac{\text{spatial correlation}}{\text{scale factor}}
+		\end{equation*}
+	\end{frame} 
+
+\section{Data}
+
+	\begin{frame}[label=data]{Data}
+%	\textbf{Two samples}
+%		\begin{itemize}
+%		\item[-] set 1: 
+		\textbf{Baseline sample: 29 countries, from 1982 to 2021} \\ \ \\
+%		\item[-] set 2: 33 countries, from 1996 to 2018
+%		\end{itemize}
+		$\mathbf{y}$
+		\begin{itemize}
+			\item[-] monthly monetary policy interest rates (BIS, OECD, Central Banks, etc.) + shadow rates 
+		\end{itemize}		
+		$\mathbf{W}$ 
+		\begin{itemize}
+			\item[-] International trade: indicator of economic integration
+			\item[-] Comtrade dataset %(similar result with an older NBER dataset) 
+			\item[-] annual with linear interpolation
+%			\item[-] Capital flows (ongoing): locational banking BIS, Felipa
+			\item[-] normalization with eigenvalues
+%			\item[-] weak potential endogeneity bias \hyperlink{similarityGraph}{\beamerbutton{time-varying matrices}}
+		\end{itemize}
+	\end{frame}	
+
+	\begin{frame}[label=data]{Why international trade?}
+	\begin{enumerate}
+		\item good indicator of economic integration
+		\ \\ \
+		\item more data than financial flows
+		\ \\ \
+		\item avoid issues coming from financial hubs
+		\ \\ \
+		\item strong correlation with financial integration
+		\ \\ \
+		\item smooth time-varying changes  \hyperlink{matrixSimiIndicators}{\beamerbutton{Indicators}}
+	\end{enumerate}	
+	\end{frame}	
+
+
+
+
+	
+\section{Empirical Results}
+
+
+	\begin{frame}{International Monetary Policy Spillovers}
+	\vspace*{-1.5em}
+		\begin{center}
+			\hspace*{-2em}
+			\includegraphics[scale=0.18]{../img/main2.png}
+		\end{center}
+	\end{frame} 
+
+	\begin{frame}[label=robustness]{Robustness checks}
+		\begin{itemize}
+			\item similar results with alternative samples \hyperlink{set2}{\beamerbutton{set2}} \\ \ \\
+%			better than geographical matrix \hyperlink{geographical}{\beamerbutton{geographical}} \\ \ \\
+%			\item similar results with financial matrices (only based on subsample)
+			\item similar trends with Score-Driven Spatial Regression \hyperlink{sdsr}{\beamerbutton{SDSR}} \\ \ \\
+			\item alternative specification for W \\ \ \\
+			\item similar results with different metaparameters
+		\end{itemize}
+	\end{frame} 
+
+	\begin{frame}{Different samples}
+	\vspace*{-1.5em}
+	\begin{center}
+		\hspace*{-2em}
+		\includegraphics[scale=0.18]{../img/superposition-SETI-VII-nOpt5_2.png}
+	\end{center}
+	\end{frame} 
+
+\section{Unipolar VS Multipolar}
+
+
+	\begin{frame}[label=mutliVsCore]{Multipolar hypothesis}
+	\vspace{-1.5em}
+	\begin{figure}[htb!]
+	{\hspace*{-2em}
+		\begin{tikzpicture}[scale=0.3, every node/.style={scale=.5}]
+		\node[draw=white, fill=white!20] (core) {};
+		\node[draw=black, fill=black!20] (euro) [above right=3em of core] {EMU};
+		\node[draw=black, fill=black!20] (MEX) [left=3em of core] {MEX};
+		\node[draw=black, fill=black!20] (JPN) [above left=3em of core] {JPN};
+		\node[draw=black, fill=black!20] (CAN) [below left=3em of core] {CAN};
+		\node[draw=black, fill=black!20] (BRA) [below=3em of core] {BRA};
+		\node[draw=black, fill=black!20] (USA) [above=3em of core] {USA};
+		\node[draw=white, fill=white] (title) [above=5.5em of core] {US-CENTERED APPROACH};
+		\node[draw=black, fill=black!20] (CHE) [below right=3em of core] {CHE};
+		\node[draw=black, fill=black!20] (GBR) [right=3em of core] {ALG};
+		\draw[->,>=stealth] (USA) edge (euro);
+		\draw[->,>=stealth] (USA) edge (GBR);
+		\draw[->,>=stealth] (USA) edge (JPN);
+		\draw[->,>=stealth] (USA) edge (CAN);
+		% 	\draw[->,>=stealth] (USA) edge (AUS);
+		\draw[->,>=stealth] (USA) edge (BRA);
+		\draw[->,>=stealth] (USA) edge (CHE);
+		\draw[->,>=stealth] (USA) edge (MEX);
+		%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+		\node[draw=white, fill=white] (core2) [right=10.5em of core] {};
+		\node[draw=black, fill=black!20] (euro2) [above right=3.5em of core2] {EMU};
+		\node[draw=black, fill=black!20] (MEX2) [left=3.5em of core2] {MEX};
+		\node[draw=black, fill=black!20] (JPN2) [above left=3.5em of core2] {JPN};
+		\node[draw=black, fill=black!20] (BRA2) [below left=3.5em of core2] {BRA};
+		\node[draw=black, fill=black!20] (CAN2) [below=3.5em of core2] {CAN};
+		\node[draw=black, fill=black!20] (USA2) [above=3.5em of core2] {USA};
+		\node[draw=white, fill=white] (title2) [above=5.5em of core2] {BASE COUNTRY APPROACH};
+		\node[draw=black, fill=black!20] (CHE2) [below right=3.5em of core2] {CHE};
+		\node[draw=black, fill=black!20] (GBR2) [right=3.5em of core2] {ALG};
+		% 	\draw[<->,>=stealth, very thick] (USA2) edge (euro2);
+		\draw[<-,>=stealth,  thick] (GBR2) edge (euro2);
+		% 	\draw[<->,>=stealth, very thick] (USA2) edge (GBR2);
+		% 	\draw[->,>=stealth] (GBR2) edge (CAN2);
+		% 	\draw[->,>=stealth] (euro2) edge (CAN2);
+		% 	\draw[->,>=stealth] (USA2) edge (CHE2);
+		\draw[->,>=stealth,  thick] (USA2) edge (JPN2);
+		% 	\draw[<->,>=stealth] (GBR2) edge (JPN2);
+		\draw[->,>=stealth, thick] (USA2) edge (CAN2);
+		% 	\draw[->,>=stealth] (JPN2) edge (CAN2);
+		\draw[->,>=stealth, thick] (USA2) edge (BRA2);
+		% 	\draw[->,>=stealth] (euro2) edge (BRA2);
+		% 	\draw[<->,>=stealth, thick] (MEX2) edge (BRA2);
+		\draw[->,>=stealth, thick] (euro2) edge (CHE2);
+		\draw[->,>=stealth, thick] (USA2) edge (MEX2);
+		% 	\draw[<->,>=stealth, dashed] (JPN2) edge (MEX2);
+		% 	\draw[<->,>=stealth, dashed] (CAN2) edge (MEX2);
+		% 	\draw[->,>=stealth, dashed] (GBR2) edge (BRA2);
+		%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+		\node[draw=white, fill=white] (core3) [right=11em of core2] {};
+		\node[draw=black, fill=black!20] (euro3) [above right=3.5em of core3] {EMU};
+		\node[draw=black, fill=black!20] (MEX3) [left=3.5em of core3] {MEX};
+		\node[draw=black, fill=black!20] (JPN3) [above left=3.5em of core3] {JPN};
+		\node[draw=black, fill=black!20] (BRA3) [below left=3.5em of core3] {BRA};
+		\node[draw=black, fill=black!20] (CAN3) [below=3.5em of core3] {CAN};
+		\node[draw=black, fill=black!20] (USA3) [above=3.5em of core3] {USA};
+		\node[draw=white, fill=white] (title3) [above=5.5em of core3] {MULTIPOLAR APPROACH};
+		\node[draw=black, fill=black!20] (CHE3) [below right=3.5em of core3] {CHE};
+		\node[draw=black, fill=black!20] (GBR3) [right=3.5em of core3] {ALG};
+		\draw[<->,>=stealth, very thick] (USA3) edge (euro3);
+		\draw[<->,>=stealth, very thick] (GBR3) edge (euro3);
+		\draw[<->,>=stealth] (USA3) edge (GBR3);
+		\draw[->,>=stealth] (GBR3) edge (CAN3);
+		\draw[->,>=stealth] (euro3) edge (CHE3);
+		\draw[->,>=stealth] (GBR3) edge (CHE3);
+		\draw[<->,>=stealth, very thick] (USA3) edge (JPN3);
+		\draw[<->,>=stealth] (CHE3) edge (JPN3);
+		\draw[<->,>=stealth, thick] (euro3) edge (JPN3);
+		\draw[->,>=stealth, thick] (USA3) edge (CAN3);
+		\draw[->,>=stealth] (JPN3) edge (CAN3);
+		\draw[->,>=stealth] (USA3) edge (BRA3);
+		\draw[->,>=stealth] (euro3) edge (BRA3);
+		\draw[<->,>=stealth, thick] (MEX3) edge (BRA3);
+		\draw[->,>=stealth] (USA3) edge (CHE3);
+		\draw[->,>=stealth] (USA3) edge (MEX3);
+		\draw[<->,>=stealth, dashed] (JPN3) edge (MEX3);
+		\draw[<->,>=stealth, dashed] (CAN3) edge (MEX3);
+		\draw[->,>=stealth, dashed] (GBR3) edge (BRA3);
+		\end{tikzpicture}
+	}
+	\end{figure}
+	\vspace{-1.5em}
+	multipolar hypothesis = monetary spillovers are \\ \hspace{5em} (i) resulting from global interdependencies + \\ \hspace{5em} (ii) are better represented by a multipolar approach
+	\end{frame} 
+
+
+	\begin{frame}[label=mutliVsCore]{More multilateral than US-centered !}
+		\vspace*{-1em}
+		\[ W^{\bs{\textcolor{myred}{\gamma}}}_{t} = \bs{\textcolor{myred}{\gamma}} W^{US}_{t} + (1-\bs{\textcolor{myred}{\gamma}}) W^{\text{multi}}_{t} \]
+		\[ \bs{\textcolor{myred}{\gamma_{opt}}} = \arg\max_{\bs{\textcolor{myred}{\gamma}}} \sum^T_{t=1} \log \left[ p(y_t \mid \bs{\textcolor{myred}{\gamma}} ; \rho_t, \beta_t, \alpha_t, \sigma_t)  \right] \]
+		\hspace{3em} $\Rightarrow$ mutlipolar hypothesis: $\gamma_{opt} << 1 $  
+		\vspace*{-0.5em}
+		\begin{center}
+			\includegraphics[scale=0.22]{../img/USvsMultiAll-MatrixUSA_2-by001_2.png}
+		\end{center}
+		\vspace*{-1em}
+	\end{frame} 
+
+	\begin{frame}[label=mutliVsCore]{What about the influence of the US over time?}
+		\[ W^{\bs{\textcolor{myred}{\gamma}}}_{t} = \bs{\textcolor{myred}{\gamma}} W^{US}_{t} + (1-\bs{\textcolor{myred}{\gamma}}) W^{\text{multi}}_{t} \]
+		
+		\hspace{3em} $\Rightarrow \gamma_t$ represents the ``US monetary singularity''
+		
+		\ \\ \
+		
+		\[
+		\mu_t~=~\rho_t \dfrac{\left( \gamma_t \sum_{\forall i,j} w^{US}_{t; i,j} +  (1-\gamma_t) \sum_{i = 1, j=j_{US}}^{n} w^{\text{multi}}_{t; i,j} \right)}{\sum_{\forall i,j} w^{\text{multi}}_{t; i,j}}
+		\]
+		
+		\hspace{3em} $\Rightarrow \mu_t$ represents the ``US monetary influence''
+		
+		\ \\ \
+		
+		with $\mu_t/\rho_t$ = share of US spillovers
+		
+	\end{frame} 
+
+	\begin{frame}[label=mutliVsCore]{Changes over time of the US influence}
+
+		\begin{center}
+			\hspace*{-2em}
+			\includegraphics[scale=0.22]{../img/USvsMultiRhoAndMu_6.png}
+		\end{center}
+%		\vspace*{-1em}
+%		Based on subperiod estimations, we find a shift in 2005 from US-centered to multipolar spillovers 
+	\end{frame} 
+
+
+%\section{Work in Progress}
+
+
+\section{Conclusion}
+
+
+	\begin{frame}{Take home messages}
+		\begin{enumerate}
+%			\item \textbf{Monetary autonomy thanks to floating exchange rate} 
+%			\begin{itemize}
+%			\item[-] Empirical evidence of strong complementarities
+%			\item[-] On-going: fixed vs floating exch. rate / capital control
+%			\end{itemize}
+			
+%			\
+			
+%			\pause 
+			\item \textbf{Importance of the economic integration and spillovers} 
+			\begin{itemize}
+				\item[-] The increasing scale factor larger than the decrease of the sensitiveness 
+				\item[-] This trend in the scale factor increased the monetary spillovers 
+			\end{itemize}	
+			
+			\
+			
+%			\pause 	
+			\item \textbf{Macroeconomic interdependencies} 
+			\begin{itemize}
+				\item Spatial approach allow to catch strong effect
+				\item Most countries very much depend on the US interest rate in the 1990s and 2000s
+				\item Spillovers are better modeled by multipolar interactions 
+				\item Decrease in US influence after the GFC
+%				\item On-going: formally compare network and core-countries approaches: \\ 
+%				$y_t = \rho_t \left( \alpha_t W_{core} + \left[ 1-\alpha_t \right] W_{spatial} \right) y_t + \dots $
+			\end{itemize}
+		\end{enumerate}
+%		\pause 
+%		\textbf{Contribution}
+%		\begin{itemize}
+%			\item formal empirical test of Rey's hypothesis
+%			\item new methodology
+%		\end{itemize}
+	\end{frame}
+
+%	\begin{frame}{Take home messages}
+%		\begin{itemize}
+%			\item Empirical evidence of strong complementarities 
+%			\begin{itemize}
+%				\item[-] if the ECB increases its policy rate, there are large probabilities that the Fed, the BoE and the BoJ do the same
+%			\end{itemize}
+%			\item Strong spatial effect
+%			\item Usefulness of local kernel spatial regressions (LKSR)
+%			\item Evidence that capital controls increase policy autonomy; Exchange rate policies does it less efficiently
+%		\end{itemize}
+%		\ \\ \
+%		\pause
+%		On-going research:
+%		\begin{itemize}
+%			\item financial flows matrices 
+%			\item 
+%			\item time-varying regressors
+%		\end{itemize}
+%	\end{frame}
+
+\appendix
+\setbeamercolor{section in head/foot}{fg = white, bg = white}
+
+	\begin{frame}
+		\begin{center}
+		Thank you very much for listening !
+		
+		\vspace*{3em}
+		
+		Do you have questions and suggestions ?
+		\end{center}
+	\end{frame}
+
+
+
+	\begin{frame}[allowframebreaks]
+		\scriptsize
+%		\cite{*}
+		%\addcontentsline{toc}{section}{References}
+		\bibliographystyle{../te}
+		\bibliography{../bibliographie} 
+	\end{frame}
+
+\setbeamercolor{section in head/foot}{fg = white, bg = white}
+\section*{ \ }
+
+%	\begin{frame}{Appendix}
+%		....
+%	\end{frame}
+
+	\begin{frame}[label=cv]{Cross-validation}
+		= a popular data-driven class of method to gauge model's predictive performance \\
+		The optimal bandwidth = trade-off bias vs. variance \\
+		%for (i) assessing how the results can be generalized to an independent dataset or (ii) fixing an additional parameter of statistical analysis.It is mainly used to estimate how accurately a predictive model will perform in practice. 
+		= the value $h$ that minimizes 
+		\[ \hat{h} = \arg\min_h CV(h) ~~~~ \text{where} ~~~~\]
+		\[ CV(h) =  \dfrac{1}{(T-1-h)n}  \sum_{t = 1+h/2}^{T-h/2}   \sum_{i=1}^{n}  \left( y_{it} - \hat{y}_{it}^{-t}(h) \right)^2 \]
+		where $\hat{y}_{it}^{-t}(h)$ is a "leave-one-out" estimate of $y_{it}$\footnote{This is based on periods $\tau~\in~\{t -h/2, \dots , t-1, t+1, \dots, t + h/2\}$. } 
+		
+		\
+		
+		Back to \hyperlink{lksr}{\beamerbutton{lksr}}
+	\end{frame}
+
+	\begin{frame}[label=timeVaryingTrendVariance]{Why time-varying trend and variance are important?}
+		\begin{description}
+			\item[trend] $ y_t = \textcolor{mygreen}{\alpha_t} +  y^*_t $ :
+			\begin{align*}
+			y_t &= \rho W y_t + e_t \\
+			\textcolor{mygreen}{\alpha_t} + y^*_t &= \rho W \left(\textcolor{mygreen}{\alpha_t} + y^*_t \right) + e_t \\
+			\textcolor{mygreen}{\alpha_t} + y^*_t &= \rho \left(\textcolor{mygreen}{\alpha_t} + W y^*_t \right) + e_t ~~~~~~ \textrm{if row-norm.} \\
+			\textcolor{mygreen}{\alpha_t} &\simeq \rho \,
+			\textcolor{mygreen}{\alpha_t}  + e_t ~~~~~~~~~~ \textrm{ if } \alpha_t \gg y^*_t 
+			\end{align*}
+			if $ \alpha_t \gg y^*_t $ then $ \rho \longrightarrow 1  $ \\ \ \\
+%			\pause
+			\item[variance] $ \sigma^2_t $ :
+			\[  \sigma^{TRUE}_t > \hat{\sigma}_t ~~~~ \Rightarrow ~~~~ \rho^{TRUE}_t < \hat{\rho}_t  \]
+			so, if $\sigma^{TRUE}_t$ widely varies, some periods will be overestimated, others will be underestimated
+		\end{description}
+		Back to \hyperlink{sdsr}{\beamerbutton{sdsr}}
+	\end{frame}
+
+	\begin{frame}[label=matrixSimiIndicators]{Three indicators to compare matrices}
+		\begin{description}
+%			\item[NMI] Normalised Mutual Information
+%				\[ I_{NMI} = ... \]
+			\item[SSIM] Structural similarity index 
+				\[ I_{SSIM} = \dfrac{ \left( 2 \mu_1 \mu_2  + c_1 \right) \left( 2 \sigma_{1,2} + c_2 \right) }{ \left( \mu_1^2 + \mu_2^2 + c_1 \right) \left( \sigma^2_{1} + \sigma^2_{2} + c_2 \right) } \]
+			\item[multiNorm] mean correlation between products with a white noise vector
+				\[ I_{multiNorm} = \mathbb{E}\{ corr( W_1. u, W_2. u ) \} ~~~~~ \text{with} ~~~~ u \sim \mathcal{N} (0; 1) \]
+			\item[SumSquared] normalised sum of squared differences
+				\[ I_{SumSquared} = 1 - \dfrac{ \sum_{ij} \left( W_{1,ij} - W_{2,ij} \right)^2  }{ \sum_{ij} W_{1,ij}^2  + \sum_{ij} W_{2,ij}^2} \]	
+		\end{description}
+		
+		Back to \hyperlink{data}{\beamerbutton{data}}
+	\end{frame}
+
+	\begin{frame}[label=similarityGraph]{Similarity between time-varying trade matrices  }
+	%	\hyperlink{data}{\beamerbutton{data}} }
+	endogeneity bias ?
+	\[ y_t = \rho_t \bs{W(y_t)} y_t + Z_t^{-1} \alpha_t + \epsilon_t \]
+	\begin{center}
+		\vspace*{-1.9em}
+		\hspace*{-2.1em}
+		\includegraphics[scale=0.24]{../img/comtradeMatricesCorrelationIndexes.pdf}
+	\end{center}
+	
+	\end{frame} 
+
+	\begin{frame}[label=sdsr]{Comparison LKSR and SDSR \hyperlink{robustness}{\beamerbutton{robustness}}}
+		\vspace*{-1.5em}
+		\begin{center}
+		\hspace*{-2em}
+		\includegraphics[scale=0.21]{../img/SET2-lastResults2.png}
+		\end{center}
+	\end{frame} 
+
+	\begin{frame}[label=set2]{Alternative sample I (33 countries) \hyperlink{robustness}{\beamerbutton{robustness}}}
+		\vspace*{-1.5em}
+		\begin{center}
+		\hspace*{-2em}
+		\includegraphics[scale=0.18]{../img/SET2-result-decomposeW.png}
+		\end{center}
+	\end{frame} 
+
+	\begin{frame}{Alternative sample II (33 countries) \hyperlink{robustness}{\beamerbutton{robustness}}}
+		\vspace*{-1.5em}
+		\begin{center}
+		\hspace*{-2em}
+		\includegraphics[scale=0.21]{../img/SET1-lastResults2.png}
+		\end{center}
+	\end{frame} 
+
+%			\item better than geographical matrix \hyperlink{geographical}{\beamerbutton{geographical}}}
+%%			\item similar results with financial matrices (only based on subsample)
+%\item similar trends with Score-Driven Spatial Regression \hyperlink{sdsr}{\beamerbutton{SDSR}}}
+%\item similar results with alternative samples \hyperlink{set2}{\beamerbutton{set2}}}
+
+
+\end{document}
