@@ -1,0 +1,76 @@
+% shared.tex - Metadata and frontmatter shared between main and supplement
+% Loaded by both main.tex and supplement.tex after \begin{document}
+
+%=====================================================================
+% METADATA
+%=====================================================================
+
+\author{
+    Benjamin Peeters\footnote{CEREC - Center for Research in Economics - UCLouvain - Saint-Louis - Bruxelles (Brussels, Belgium), Fonds de la Recherche Scientifique (FNRS, Belgium), and National Chengchi University (NCCU, Taipei, Taiwan). Corresponding author. E-mail address: \href{mailto:benjaminpeeters@protonmail.com}{benjaminpeeters@protonmail.com}.}
+    \and
+    Alexandre Girard\footnote{CEREC - Center for Research in Economics - UCLouvain - Saint-Louis - Bruxelles (Brussels, Belgium).}
+}
+
+% Title (conditional: different for supplement)
+\ifonlineappendix
+    \title{Online Supplement \\ Monetary policy response or economic integration: what drives international monetary policy spillovers?}
+\else
+    \title{Monetary policy response or economic integration: what drives international monetary policy spillovers?}
+\fi
+
+\date{\today}
+
+%=====================================================================
+% TITLE AND ABSTRACT (main only)
+%=====================================================================
+
+\ifonlineappendix
+    \maketitle
+\else
+    \singlespacing
+    \maketitle
+
+    \begin{abstract}
+    \noindent
+    This study examines international monetary policy spillovers over the past four decades.
+    Specifically, we are able under reasonable assumptions, to disentangle the evolution of spillovers  (i) driven by changes in the economic relationship between countries
+    from those (ii) driven by changes in how these countries react to foreign factors. We do so  by estimating a time-varying spatial regression model based on maximum likelihood and local kernel techniques.
+    Overall, our results indicate that spillovers are sizable and have increased considerably since the 1980s, suggesting that countries have partially lost their monetary autonomy. However, this result hides heterogeneous patterns. While economic integration increased markedly during this period,  central banks  tended to react less, for a given level of integration, to foreign policies.
+    Exploring the role of the Federal Reserve, our results support the existence of a multipolar, rather than unipolar, system  over the entire period, on average.
+    We show that the US interest rate was a major source of monetary spillovers in the 2000s. However, its influence has declined since the  global financial crisis.
+    \end{abstract}
+
+    \medskip
+    \noindent \textit{JEL classification}: C14, C23, E43, E58, F36, F38, F41, F65
+
+    \medskip
+    \noindent \textbf{Keywords}: economic integration, monetary policy autonomy, interest rates comovement, international spillovers, time-varying spatial regression, kernel regression
+
+    \thispagestyle{empty}
+
+    \clearpage
+
+    \doublespacing
+    \setcounter{footnote}{0}
+    \renewcommand{\thefootnote}{\arabic{footnote}}
+    \setcounter{page}{1}
+    \newpage
+\fi
+
+%=====================================================================
+% BACKMATTER CONFIGURATION
+% (auto-printed by bp-article at document end)
+%=====================================================================
+
+% Bibliography file (without .bib extension)
+\bpbibfile{bibliographie}
+
+% Declaration of interest
+\bpdeclaration{The authors declare no conflict of interest.}
+
+% Acknowledgments
+\bpacknowledgments{%
+    Benjamin Peeters acknowledges the financial support of the FRS-FNRS. We would like to thank participants at the conference entitled ''Financial and Economic integration: challenges and prospects,'' organised by the CEREC and the CEREFIM, the 18th workshop in Econometrics - recent developments in econometrics applied to finance (University Paris-Nanterre), and Doctoral workshops of UCLouvain Saint-Louis Brussels. We also thank Jean-Yves Gnabo for his contributions to an earlier version of this paper. All remaining errors are ours.%
+}
+% Original acknowledgements (for journal submission):
+% Benjamin Peeters acknowledges the financial support of the FRS-FNRS. We would like to thank the editor and anonymous referees, as well as participants at the conference entitled ''Financial and Economic integration: challenges and prospects,'' organised by the CEREC and the CEREFIM, the 18th workshop in Econometrics - recent developments in econometrics applied to finance (University Paris-Nanterre), and Doctoral workshops of UCLouvain Saint-Louis Brussels. All remaining errors are ours.

@@ -1,0 +1,100 @@
+\glossarysection[\glossarytoctitle]{\glossarytitle}\glossarypreamble
+\begin{theglossary}\glossaryheader
+\glsgroupheading{B}\relax \glsresetentrylist %
+\glossentry{boe}{\glossaryentrynumbers{\relax 
+		\setentrycounter[]{page}\glsnumberformat{xlii\delimN xliii}\delimN 
+		\setentrycounter[]{page}\glsnumberformat{lxv}\delimN 
+		\setentrycounter[]{page}\glsnumberformat{lxxix\delimN lxxx}\delimN 
+		\setentrycounter[]{page}\glsnumberformat{lxxxiii}}}%
+\glossentry{boj}{\glossaryentrynumbers{\relax 
+		\setentrycounter[]{page}\glsnumberformat{xlii}\delimN 
+		\setentrycounter[]{page}\glsnumberformat{lxv}\delimN 
+		\setentrycounter[]{page}\glsnumberformat{lxxix\delimN lxxx}\delimN 
+		\setentrycounter[]{page}\glsnumberformat{lxxxiii}}}\glsgroupskip
+\glsgroupheading{D}\relax \glsresetentrylist %
+\glossentry{dgp}{\glossaryentrynumbers{\relax 
+		\setentrycounter[]{page}\glsnumberformat{xix}\delimN 
+		\setentrycounter[]{page}\glsnumberformat{xxvi\delimR xxviii}\delimN 
+		\setentrycounter[]{page}\glsnumberformat{lv}}}\glsgroupskip
+\glsgroupheading{E}\relax \glsresetentrylist %
+\glossentry{ecb}{\glossaryentrynumbers{\relax 
+		\setentrycounter[]{page}\glsnumberformat{xlii\delimN xliii}\delimN 
+		\setentrycounter[]{page}\glsnumberformat{lxv}\delimN 
+		\setentrycounter[]{page}\glsnumberformat{lxxix\delimR lxxxi}\delimN 
+		\setentrycounter[]{page}\glsnumberformat{lxxxiii}}}\glsgroupskip
+\glsgroupheading{F}\relax \glsresetentrylist %
+\glossentry{fdi}{\glossaryentrynumbers{\relax 
+		\setentrycounter[]{page}\glsnumberformat{lxi\delimR lxiii}}}%
+\glossentry{fed}{\glossaryentrynumbers{\relax 
+		\setentrycounter[]{page}\glsnumberformat{xvi}\delimN 
+		\setentrycounter[]{page}\glsnumberformat{xviii}\delimN 
+		\setentrycounter[]{page}\glsnumberformat{xlii\delimN xliii}\delimN 
+		\setentrycounter[]{page}\glsnumberformat{lxv}\delimN 
+		\setentrycounter[]{page}\glsnumberformat{lxxix\delimR lxxxi}\delimN 
+		\setentrycounter[]{page}\glsnumberformat{lxxxiii}}}\glsgroupskip
+\glsgroupheading{G}\relax \glsresetentrylist %
+\glossentry{gfc}{\glossaryentrynumbers{\relax 
+		\setentrycounter[]{page}\glsnumberformat{xvi}\delimN 
+		\setentrycounter[]{page}\glsnumberformat{xviii}\delimN 
+		\setentrycounter[]{page}\glsnumberformat{xlii}\delimN 
+		\setentrycounter[]{page}\glsnumberformat{xlvii}\delimN 
+		\setentrycounter[]{page}\glsnumberformat{xlix}\delimN 
+		\setentrycounter[]{page}\glsnumberformat{li}\delimN 
+		\setentrycounter[]{page}\glsnumberformat{liv}\delimN 
+		\setentrycounter[]{page}\glsnumberformat{lvii\delimN lviii}\delimN 
+		\setentrycounter[]{page}\glsnumberformat{lxxx\delimN lxxxi}}}\glsgroupskip
+\glsgroupheading{I}\relax \glsresetentrylist %
+\glossentry{isi}{\glossaryentrynumbers{\relax 
+		\setentrycounter[]{page}\glsnumberformat{xlv}}}\glsgroupskip
+\glsgroupheading{L}\relax \glsresetentrylist %
+\glossentry{lksr}{\glossaryentrynumbers{\relax 
+		\setentrycounter[]{page}\glsnumberformat{xxxii}\delimN 
+		\setentrycounter[]{page}\glsnumberformat{xlii}\delimN 
+		\setentrycounter[]{page}\glsnumberformat{xlvii}\delimN 
+		\setentrycounter[]{page}\glsnumberformat{xlix}\delimN 
+		\setentrycounter[]{page}\glsnumberformat{liii\delimN liv}\delimN 
+		\setentrycounter[]{page}\glsnumberformat{lvi\delimR lx}\delimN 
+		\setentrycounter[]{page}\glsnumberformat{lxviii\delimN lxix}\delimN 
+		\setentrycounter[]{page}\glsnumberformat{lxxi}\delimN 
+		\setentrycounter[]{page}\glsnumberformat{lxxix}\delimN 
+		\setentrycounter[]{page}\glsnumberformat{lxxxiii}}}\glsgroupskip
+\glsgroupheading{M}\relax \glsresetentrylist %
+\glossentry{mena}{\glossaryentrynumbers{\relax 
+		\setentrycounter[]{page}\glsnumberformat{xlviii\delimR l}}}%
+\glossentry{ml}{\glossaryentrynumbers{\relax 
+		\setentrycounter[]{page}\glsnumberformat{xxxvi\delimN xxxvii}\delimN 
+		\setentrycounter[]{page}\glsnumberformat{lv\delimN lvi}}}\glsgroupskip
+\glsgroupheading{N}\relax \glsresetentrylist %
+\glossentry{nber}{\glossaryentrynumbers{\relax 
+		\setentrycounter[]{page}\glsnumberformat{lxi}}}\glsgroupskip
+\glsgroupheading{S}\relax \glsresetentrylist %
+\glossentry{sdsr}{\glossaryentrynumbers{\relax 
+		\setentrycounter[]{page}\glsnumberformat{xlvii}\delimN 
+		\setentrycounter[]{page}\glsnumberformat{liii\delimN liv}\delimN 
+		\setentrycounter[]{page}\glsnumberformat{lvi\delimR lx}}}\glsgroupskip
+\glsgroupheading{U}\relax \glsresetentrylist %
+\glossentry{uk}{\glossaryentrynumbers{\relax 
+		\setentrycounter[]{page}\glsnumberformat{ii}\delimN 
+		\setentrycounter[]{page}\glsnumberformat{xiii}\delimN 
+		\setentrycounter[]{page}\glsnumberformat{xv}\delimN 
+		\setentrycounter[]{page}\glsnumberformat{xlvi}\delimN 
+		\setentrycounter[]{page}\glsnumberformat{lii}}}%
+\glossentry{un}{\glossaryentrynumbers{\relax 
+		\setentrycounter[]{page}\glsnumberformat{lxi}}}%
+\glossentry{us}{\glossaryentrynumbers{\relax 
+		\setentrycounter[]{page}\glsnumberformat{ii}\delimN 
+		\setentrycounter[]{page}\glsnumberformat{xv\delimR xviii}\delimN 
+		\setentrycounter[]{page}\glsnumberformat{xxiii\delimN xxiv}\delimN 
+		\setentrycounter[]{page}\glsnumberformat{xxxi\delimN xxxii}\delimN 
+		\setentrycounter[]{page}\glsnumberformat{l}\delimN 
+		\setentrycounter[]{page}\glsnumberformat{lii}\delimN 
+		\setentrycounter[]{page}\glsnumberformat{lxxix\delimN lxxx}}}%
+\glossentry{ussr}{\glossaryentrynumbers{\relax 
+		\setentrycounter[]{page}\glsnumberformat{xlviii}}}\glsgroupskip
+\glsgroupheading{V}\relax \glsresetentrylist %
+\glossentry{var}{\glossaryentrynumbers{\relax 
+		\setentrycounter[]{page}\glsnumberformat{xlii}}}\glsgroupskip
+\glsgroupheading{W}\relax \glsresetentrylist %
+\glossentry{wto}{\glossaryentrynumbers{\relax 
+		\setentrycounter[]{page}\glsnumberformat{xlv}}}%
+\end{theglossary}\glossarypostamble

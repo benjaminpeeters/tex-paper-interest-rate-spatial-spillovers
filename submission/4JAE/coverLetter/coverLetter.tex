@@ -1,0 +1,71 @@
+\documentclass[12pt, a4paper, classic]{bp-letter}
+
+%----------------------------------------------------------------------------------------
+% AUTHOR INFORMATION
+%----------------------------------------------------------------------------------------
+
+\firstname{Benjamin}
+\familyname{Peeters}
+
+\address{Postdoctoral Researcher \\ Potsdam Institute for Climate Impact Research (PIK)}
+{Telegrafenberg A31 \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ 14473 Potsdam, Germany}
+\email{benjaminpeeters@protonmail.com}
+\homepage{benjaminpeeters.com}
+
+%----------------------------------------------------------------------------------------
+% LETTER CONTENT
+%----------------------------------------------------------------------------------------
+
+\begin{document}
+
+\recipient{To the editorial board}{\textit{Journal of Applied Econometrics}}
+\date{\today}
+\opening{Dear Editors,}
+\closing{We thank you very much in advance for considering our submission. We look forward to hearing from you. \\ \ \\ Yours sincerely, \vspace*{-2em}}
+
+\makelettertitle
+
+\justifying
+
+Alexandre Girard and I have the pleasure to submit our contribution entitled ``Monetary policy response or economic integration: what drives international monetary policy spillovers?'' to be considered for publication in the \textit{Journal of Applied Econometrics}.
+
+\medskip
+
+\textbf{Methodological contribution.} Our study develops a novel semi-parametric estimator -- the Local Kernel Spatial Regression (LKSR) -- to estimate time-varying parameters in spatial autoregressive models. The method adapts the local kernel regression framework to the spatial maximum likelihood problem, yielding smooth, time-varying estimates of the spatial dependence parameter, intercept, and variance via kernel-weighted log-likelihood maximization. Building on a spectral radius normalization of the time-varying spatial weighting matrix, we propose an identification strategy that decomposes the evolution of spatial dependence into two components: changes driven by the network structure (economic integration) and changes driven by agents' sensitivity to their peers' actions. This decomposition, to our knowledge, is new and can be applied in any spatial panel setting where the weighting matrix evolves over time. We validate the estimator through extensive Monte Carlo experiments under diverse data generating processes, including non-normal error distributions, and compare its performance with a score-driven spatial regression (SDSR) alternative.
+
+\medskip
+
+\textbf{Empirical application.} We apply the LKSR to the study of international monetary policy spillovers across 29 monetary areas over the period 1982--2021, using bilateral trade flows as the basis for the spatial weighting matrix. The empirical application is substantive and yields three key findings. First, international monetary policy spillovers have risen considerably over the past four decades. Second, the decomposition reveals that economic integration is the dominant driver of the increase, while central banks' sensitivity to their peers' policies has not followed a monotonic trend. Third, the international system is better characterized as multipolar rather than US-centric, though US influence peaked in the 2000s and has declined since the global financial crisis.
+
+\medskip
+
+\textbf{Relevance to the journal.}
+The \textit{Journal of Applied Econometrics} has a strong tradition of publishing novel econometric methods demonstrated through substantive empirical applications. We believe that the dual contribution of our paper -- a new estimator for time-varying spatial models, validated by Monte Carlo simulations and applied to an important question in international macroeconomics -- fits this tradition well. Recent work on dynamic spatial models (e.g., Catania and Bill\'{e}, 2017), score-driven spatial methods (e.g., Blasques, Koopman, Lucas, and Schaumburg, 2016), and time-varying parameter estimation (e.g., Creal, Koopman, and Lucas, 2013) provides a natural intellectual environment for our contribution. Data and replication code are available in an R package on GitHub.
+
+\medskip
+
+The paper is 34 pages long. A comprehensive online supplement of 89 pages provides additional material, including detailed data descriptions, robustness checks, and Monte Carlo simulation results.
+
+\
+
+Benjamin Peeters, on behalf of all coauthors
+
+\pagebreak
+
+References
+
+\medskip
+
+Blasques, Francisco, Siem Jan Koopman, Andr\'{e} Lucas, and Julia Schaumburg (2016), ``Spillover dynamics for systemic risk measurement using spatial financial time series models.'' \textit{Journal of Econometrics}, 195, 2, 211--223.
+
+Catania, Leopoldo and Anna Gloria Bill\'{e} (2017), ``Dynamic spatial autoregressive models with autoregressive and heteroskedastic disturbances.'' \textit{Journal of Applied Econometrics}, 32, 6, 1178--1196.
+
+Creal, Drew, Siem Jan Koopman, and Andr\'{e} Lucas (2013), ``Generalized autoregressive score models with applications.'' \textit{Journal of Applied Econometrics}, 28, 5, 777--795.
+
+Crespo Cuaresma, Jesus, Gernot Doppelhofer, Martin Feldkircher, and Florian Huber (2019), ``Spillovers from US monetary policy: evidence from a time varying parameter global vector auto-regressive model.'' \textit{Journal of the Royal Statistical Society: Series A (Statistics in Society)}, 182, 831--861.
+
+Elhorst, J. Paul, Marco Gross, and Eugen Tereanu (2021), ``Cross-sectional dependence and spillovers in space and time: Where spatial econometrics and global VAR models meet.'' \textit{Journal of Economic Surveys}, 35, 1, 192--226.
+
+Montecino, Juan Antonio (2018), ``International strategic spillovers of monetary policy.'' Unpublished paper.
+
+\end{document}
